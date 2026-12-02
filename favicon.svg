@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="추억의 만화방">
+  <rect width="64" height="64" rx="14" fill="#0B0C10"/>
+  <path d="M16 9H48A10 10 0 0 1 58 19V38A10 10 0 0 1 48 48H30L19 57V48H16A10 10 0 0 1 6 38V19A10 10 0 0 1 16 9Z" fill="#FF3B57"/>
+  <path d="M32 17.4L35.6 25L43.8 25.9L37.8 31.5L39.4 39.6L32 35.7L24.6 39.6L26.2 31.5L20.2 25.9L28.4 25Z" fill="#0B0C10"/>
+  <circle cx="51" cy="16.5" r="4" fill="#35E0C0"/>
+</svg>
