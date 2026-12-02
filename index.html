@@ -743,7 +743,7 @@ function cardHTML(e){
       ${e.dur ? `<span class="dur">${e.dur}</span>` : ''}
     </div>
     <div class="cmeta"><span class="pill ${e.status}">${e.st}</span><span class="cat">${e.series}</span></div>
-    <h3><span class="no">${e.no}</span>${e.title}</h3>
+    <h3><span class="no" aria-hidden="true">${e.no}</span>${e.title}</h3>
     <p>${e.singer} · ${e.note}</p>`;
 }
 
