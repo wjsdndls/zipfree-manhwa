@@ -190,14 +190,10 @@ h1 span{color:var(--red)}
 .char .role{font-size:10.5px;font-weight:900;letter-spacing:.16em;color:var(--teal)}
 .char h3{margin:4px 0 8px;font-size:25px;font-weight:900}
 .char p{margin:0;font-size:14px;color:#B7BDCA;line-height:1.68;max-width:46em}
-.songs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.song{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;color:#D5DAE3;font-family:inherit;font-size:11.5px;font-weight:600;padding:5px 11px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:.18s}
-.song i{font-style:normal;color:var(--teal);font-weight:900;font-size:10px;letter-spacing:.04em}
-.song:hover{background:rgba(255,255,255,.11);color:#fff;border-color:rgba(255,255,255,.24)}
-.song:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.trait{background:rgba(255,59,87,.09);border:1px solid rgba(255,59,87,.3);border-radius:999px;color:#F2BFC6;font-size:11.5px;font-weight:700;padding:5px 12px;display:inline-flex;align-items:center}
+.char.b .trait{background:rgba(53,224,192,.08);border-color:rgba(53,224,192,.28);color:#BFE9E1}
 .char .idx{position:absolute;right:30px;top:50%;transform:translateY(-50%);font-family:"Black Han Sans",sans-serif;font-size:126px;line-height:1;color:rgba(255,255,255,.05);letter-spacing:-.02em;pointer-events:none;user-select:none}
-.char .tag{margin-top:12px;font-size:11.5px;color:#8E96A6;border-top:1px solid var(--line);padding-top:10px}
-.char .tag b{color:#E4E8EF;font-weight:700}
 .voice-note{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:rgba(255,255,255,.02);font-size:13px;color:#AEB5C3;display:flex;gap:12px;align-items:flex-start}
 .voice-note b{color:#fff}
 .voice-note .k{color:var(--red);font-weight:900;font-size:10.5px;letter-spacing:.14em;flex:0 0 auto;padding-top:3px}
@@ -446,7 +442,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
     <div class="sec-head">
       <div>
         <span class="lbl">THE VOICES</span>
-        <h2>만화방을 지키는 두 목소리</h2>
+        <h2>만화방을 노래하는 두 목소리</h2>
         <p>7080 만화방의 가수, 강철호와 윤보라. 모든 주제가는 이 두 목소리를 고정으로 씁니다.</p>
       </div>
     </div>
@@ -457,13 +453,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
         <div>
           <div class="role">남자의 목소리</div>
           <h3>강철호</h3>
-          <p>열혈 야구, 장터의 꼬마장사, 조선 힙합의 랩. 국악풍 조선 힙합 104 BPM 위에 거친 목소리를 얹습니다.</p>
-          <div class="songs" aria-label="강철호가 부른 곡">
-            <button class="song" data-open="01" type="button"><i>01</i>9회말 투 아웃</button>
-            <button class="song" data-open="10" type="button"><i>10</i>무쇠주먹 꼬마장사</button>
-            <button class="song" data-open="11" type="button"><i>11</i>한바탕 풍류 · 듀엣</button>
+          <p>7080 만화방의 뜨거운 열혈 보이스. 단단하고 거친 허스키 톤에 묵직한 리듬감을 얹어 스포츠·액션·모험은 물론 조선 힙합까지 힘 있게 끌어올리는 남자 주제가 보컬입니다. 목이 쉬어도 끝까지 질러 주는, 만화방 아이들이 제일 먼저 따라 부르는 목소리.</p>
+          <div class="traits" aria-label="강철호 목소리의 특징">
+            <span class="trait">열혈 액션 · 스포츠</span>
+            <span class="trait">조선 힙합 · 묵직한 저음</span>
+            <span class="trait">파워풀한 합창 · 듀엣</span>
           </div>
-          <div class="tag">단독 <b>#01 · #10</b> · 듀엣 <b>#02 · #11</b></div>
         </div>
       </article>
       <article class="char b">
@@ -472,13 +467,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
         <div>
           <div class="role">여자의 목소리</div>
           <h3>윤보라</h3>
-          <p>봄비 내리던 만화방 창가, 교실 소동, 골목길 명탐정. 맑은 가요와 판소리를 오갑니다.</p>
-          <div class="songs" aria-label="윤보라가 부른 곡">
-            <button class="song" data-open="04" type="button"><i>04</i>만화방 창가에서</button>
-            <button class="song" data-open="06" type="button"><i>06</i>교실 소동 대작전</button>
-            <button class="song" data-open="08" type="button"><i>08</i>골목길 명탐정</button>
+          <p>맑고 투명한 서정성과 톡톡 튀는 생동감을 함께 지닌 여자 주제가 보컬. 아련한 7080 가요 감성부터 유쾌한 명랑·추리물, 구수한 판소리 가락까지 폭넓게 소화합니다. 앞줄을 웃게 하다가 어느새 조용하게 만드는, 만화방 창가의 맑은 목소리.</p>
+          <div class="traits" aria-label="윤보라 목소리의 특징">
+            <span class="trait">7080 서정 가요</span>
+            <span class="trait">명랑 코믹 · 추리물</span>
+            <span class="trait">맑은 고음 · 판소리 듀엣</span>
           </div>
-          <div class="tag">단독 <b>#06 · #08</b> · 듀엣 <b>#02 · #04 · #11</b></div>
         </div>
       </article>
     </div>
