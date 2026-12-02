@@ -365,7 +365,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
     <nav class="menu" aria-label="주요 메뉴">
       <a href="#home" data-nav="home" aria-current="page"><span class="lg">홈</span><span class="sm">홈</span></a>
       <a href="#lineup" data-nav="lineup"><span class="lg">상영작 라인업</span><span class="sm">라인업</span></a>
-      <a href="#people" data-nav="people"><span class="lg">만화방 지기</span><span class="sm">지기</span></a>
+      <a href="#people" data-nav="people"><span class="lg">만화방 가수</span><span class="sm">가수</span></a>
       <a href="#archive" data-nav="archive"><span class="lg">원본 아카이브</span><span class="sm">아카이브</span></a>
       <a href="#about" data-nav="about"><span class="lg">원칙</span><span class="sm">원칙</span></a>
     </nav>
@@ -447,13 +447,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <div>
         <span class="lbl">THE VOICES</span>
         <h2>만화방을 지키는 두 목소리</h2>
-        <p>7080 만화방의 지기, 강철호와 윤보라. 모든 주제가는 이 두 목소리를 고정으로 씁니다.</p>
+        <p>7080 만화방의 가수, 강철호와 윤보라. 모든 주제가는 이 두 목소리를 고정으로 씁니다.</p>
       </div>
     </div>
     <div class="char-grid">
       <article class="char">
         <span class="idx" aria-hidden="true">01</span>
-        <div class="pic"><img src="./assets/images/char_kang.png" alt="만화방 지기 강철호" width="150" height="190" loading="lazy" decoding="async"></div>
+        <div class="pic"><img src="./assets/images/char_kang.png" alt="만화방 가수 강철호" width="150" height="190" loading="lazy" decoding="async"></div>
         <div>
           <div class="role">남자의 목소리</div>
           <h3>강철호</h3>
@@ -468,7 +468,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       </article>
       <article class="char b">
         <span class="idx" aria-hidden="true">02</span>
-        <div class="pic"><img src="./assets/images/bora.jpg" alt="만화방 지기 윤보라" width="150" height="190" loading="lazy" decoding="async"></div>
+        <div class="pic"><img src="./assets/images/bora.jpg" alt="만화방 가수 윤보라" width="150" height="190" loading="lazy" decoding="async"></div>
         <div>
           <div class="role">여자의 목소리</div>
           <h3>윤보라</h3>
@@ -709,7 +709,7 @@ function showView(name, opts = {}){
   footer.hidden = name !== 'about';
   document.title = (name === 'home' ? '' : ({
     lineup: '상영작 라인업 · ',
-    people: '만화방 지기 · ',
+    people: '만화방 가수 · ',
     archive: '원본 아카이브 · ',
     about: '원칙 · '
   }[name] || '')) + '추억의 만화방 zipfree';
