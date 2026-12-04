@@ -774,13 +774,13 @@ const EPS = [
    기존 상영관과 동일하게 모달에서 바로 재생됩니다. */
 const ADULT_EPS = [
   { no:'제1화', cat:'adult', adult:true, series:'B급 성인 연재', title:'고시방 303호',
-    status:'adult19', st:'유튜브 공개 준비 중',
-    img:null, yt:null, dur:null, release:'유튜브 공개 준비 중',
+    status:'live', st:'공개 중',
+    img:null, yt:'JaxfRtfQJTs', dur:'3:33', release:'2026.12.04',
     singer:'만 19세 이상',
     mark:'303', markSub:'고시방',
     note:'만화 컷 · 대사 보이스 · 효과음',
     src:'B급 성인 연재 · 제1화 — 그림에 대사 보이스와 효과음을 얹은 긴 호흡 연재',
-    desc:'고시방 303호, 문이 닫힌 방에서 시작되는 B급 성인 연재 제1화. 만화 컷 한 장 한 장 위에 대사 보이스와 효과음이 얹혀 긴 호흡으로 이어집니다. 유튜브에 공개되면 이 자리에서 바로 재생됩니다.',
+    desc:'고시방 303호, 문이 닫힌 방에서 시작되는 B급 성인 연재 제1화. 만화 컷 한 장 한 장 위에 대사 보이스와 효과음이 얹혀 긴 호흡으로 이어집니다. 유튜브에 공개된 영상이 이 자리에서 바로 재생됩니다.',
     lyrics:'대사 보이스 · 효과음 — 한 화가 길게 이어지는 연재' }
 ];
 
@@ -964,7 +964,7 @@ function adultCardHTML(e){
     : `<span class="pill adult19">${e.st}</span>`;
   const shot = e.img
     ? `<img src="./assets/images/${e.img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async">${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
-    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. 01 · COMING TO YOUTUBE</em></span>`;
+    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. 01 · ${live ? 'ON YOUTUBE' : 'COMING TO YOUTUBE'}</em></span>`;
   return `
     <div class="adult-shot">${shot}</div>
     <div class="adult-info">
