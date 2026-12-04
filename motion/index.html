@@ -409,12 +409,13 @@ function chromaShift(W,H,off,alpha){
 }
 /* 메탈릭 골드 세로 그라디언트 */
 function goldGrad(c,y,size,id){
-  const g=c.createLinearGradient(0,y-size*.62,0,y+size*.62);
+  const g=c.createLinearGradient(0,y-size*.44,0,y+size*.44);
   if(id==="rose"){
-    g.addColorStop(0,"#fff3e6");g.addColorStop(.34,"#ffd8a8");g.addColorStop(.55,"#e0a05a");g.addColorStop(.75,"#b06a2a");g.addColorStop(1,"#7a4210");
+    g.addColorStop(0,"#fff6ea");g.addColorStop(.3,"#ffd8a8");g.addColorStop(.5,"#d98f4a");g.addColorStop(.62,"#ffdcb0");g.addColorStop(.8,"#a85a1e");g.addColorStop(1,"#6e3810");
   }else{
-    g.addColorStop(0,"#fffbe2");g.addColorStop(.28,"#ffe89a");g.addColorStop(.46,"#f6c64e");
-    g.addColorStop(.58,"#c98f22");g.addColorStop(.74,"#ffe9a6");g.addColorStop(.9,"#b8791a");g.addColorStop(1,"#7a4a08");
+    g.addColorStop(0,"#fffdf2");g.addColorStop(.24,"#ffe79a");g.addColorStop(.42,"#f0b83c");
+    g.addColorStop(.53,"#a96e12");g.addColorStop(.63,"#ffe29a");g.addColorStop(.78,"#c98f22");
+    g.addColorStop(.9,"#8a5510");g.addColorStop(1,"#4e2f04");
   }
   return g;
 }
@@ -482,33 +483,35 @@ function particles(key,count,seed,mk){
 }
 
 /* ================= Lottie ================= */
-const LOT={anim:null,canvas:null,ctx:null,holder:null,err:null};
-function lotCanvas(){
-  if(!LOT.canvas){
-    const n=document.createElement("canvas");
-    n.width=1080;n.height=1080;
-    n.style.cssText="position:fixed;left:-10000px;top:0;width:4px;height:4px;opacity:.01";
-    document.body.appendChild(n);
-    LOT.canvas=n;LOT.ctx=n.getContext("2d");
+/* lottie-web은 컨테이너가 display:none이면 크기 0으로 멈춰 버리므로
+   화면 밖(-20000px)에 실제 크기의 홀더를 두고, 재생은 우리가 직접
+   프레임 단위로 돌려 영상 타임라인과 정확히 맞춘다. */
+const LOT={anim:null,canvas:null,holder:null,w:0,h:0,fr:30,total:0,lastFrame:-1,err:null};
+function lotHolder(w,h){
+  if(!LOT.holder){
+    LOT.holder=document.createElement("div");
+    LOT.holder.style.cssText="position:fixed;left:-20000px;top:0;pointer-events:none;opacity:0";
+    document.body.appendChild(LOT.holder);
   }
-  return LOT.canvas;
+  LOT.holder.style.width=w+"px";LOT.holder.style.height=h+"px";
+  return LOT.holder;
 }
 function lotLoad(data,name){
   if(!window.lottie){showErr("Lottie 엔진(lottie.min.js)을 찾지 못했어요. index.html과 같은 폴더에 lottie.min.js가 있어야 합니다.");return false}
   try{
-    lotCanvas();
     if(LOT.anim){try{LOT.anim.destroy()}catch(e){}LOT.anim=null}
-    if(!LOT.holder){
-      LOT.holder=document.createElement("div");
-      LOT.holder.style.display="none";
-      document.body.appendChild(LOT.holder);
-    }
+    LOT.canvas=null;LOT.lastFrame=-1;
+    const w=Math.max(16,data.w||1080), h=Math.max(16,data.h||1080);
+    const holder=lotHolder(w,h);
+    holder.innerHTML="";
     LOT.anim=window.lottie.loadAnimation({
-      container:LOT.holder, renderer:"canvas", loop:true, autoplay:true,
+      container:holder, renderer:"canvas", loop:true, autoplay:false,
       animationData:data,
-      rendererSettings:{context:LOT.ctx,clearCanvas:true,preserveAspectRatio:"xMidYMid meet",progressiveLoad:false}
+      rendererSettings:{clearCanvas:true,preserveAspectRatio:"xMidYMid meet",progressiveLoad:false}
     });
-    LOT.anim.addEventListener("data_failed",()=>{LOT.err="데이터를 읽지 못했어요";});
+    LOT.canvas=holder.querySelector("canvas");
+    LOT.w=w;LOT.h=h;LOT.fr=data.fr||30;LOT.total=Math.max(1,data.op||90);
+    LOT.anim.addEventListener("data_failed",()=>{LOT.err="데이터를 읽지 못했어요"});
     S.lot.on=true;S.lot.loaded=true;S.lot.name=name||"Lottie";
     return true;
   }catch(err){
@@ -516,71 +519,68 @@ function lotLoad(data,name){
     return false;
   }
 }
-function drawLottie(c,W,H,stage){
-  if(!S.lot.on||!LOT.canvas||!LOT.anim)return;
+function drawLottie(c,W,H,stage,t){
+  if(!S.lot.on||!LOT.anim||!LOT.canvas)return;
   const want=stage==="bg"?"bg":"overlay";
   if(S.lot.mode!==want)return;
   const src=LOT.canvas;
   if(!src.width||!src.height)return;
+  // 영상 시간에 맞춰 프레임 이동(자동재생 대신 직접 구동 → 녹화와 정확히 동기)
+  const dur=Math.max(.001,LOT.total/LOT.fr);
+  const frame=Math.floor(((t%dur)/dur)*LOT.total)%LOT.total;
+  if(frame!==LOT.lastFrame){
+    try{LOT.anim.goToAndStop(frame,true);}catch(e){}
+    LOT.lastFrame=frame;
+  }
   const s=Math.max(W/src.width,H/src.height);
   const dw=src.width*s,dh=src.height*s;
   c.save();
-  if(want==="overlay"){
-    c.globalAlpha=.95;
-    c.globalCompositeOperation="lighter";
-  }else{
-    c.globalAlpha=.5;
-  }
+  if(want==="overlay"){c.globalAlpha=.85;c.globalCompositeOperation="lighter";}
+  else{c.globalAlpha=.5;}
   c.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
   c.restore();
 }
-/* 간단 샘플 Lottie (3초 · 골드 링 + 별) */
+/* 간단 샘플 Lottie (3초 · 골드 링 + 별)
+   ※ lottie-web은 변환(scale) 애니메이션에 i/o 이징값이 빠지면 NaN으로 그려지지 않는다.
+     그래서 링은 그룹 변환 스케일(i/o 포함), 별은 레이어 회전으로 움직인다. */
 function sampleLottie(){
   const gold=[1,.78,.28,1], ice=[.72,.88,1,1];
-  const ring=(ind,delay,col,sc)=>{
-    return {ddd:0,ind:ind,ty:4,nm:"ring"+ind,sr:1,
-      ks:{
-        o:{a:1,k:[
-          {t:delay,s:[0],i:{x:[.5],y:[1]},o:{x:[.5],y:[0]}},
-          {t:delay+8,s:[85]},
-          {t:delay+44,s:[0]}]},
-        r:{a:0,k:0},p:{a:0,k:[540,540,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}
-      },
-      ao:0,
-      shapes:[{ty:"gr",nm:"g",it:[
-        {ty:"el",p:{a:0,k:[0,0]},s:{a:0,k:[300,300]},nm:"e"},
-        {ty:"st",c:{a:0,k:col},o:{a:0,k:100},w:{a:0,k:9},lc:2,lj:2,nm:"st"},
-        {ty:"tr",p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},
-          s:{a:1,k:[
-            {t:delay,s:[25,25],i:{x:[.2],y:[1]},o:{x:[.4],y:[0]}},
-            {t:delay+48,s:[sc,sc]}]},
-          r:{a:170,k:0},o:{a:0,k:100},sk:{a:0,k:0},sa:{a:0,k:0},nm:"tr"}
-      ]}],
-      ip:0,op:90,st:0,bm:0};
-  };
-  const starL=(ind,size,dir,col)=>{
-    return {ddd:0,ind:ind,ty:4,nm:"star"+ind,sr:1,
-      ks:{o:{a:0,k:100},
-        r:{a:1,k:[{t:0,s:[0]},{t:90,s:[360*dir]}]},
-        p:{a:0,k:[540,540,0]},a:{a:0,k:[0,0,0]},
+  const EASE=(x1,y1,x2,y2)=>({i:{x:[x1,x1],y:[y1,y1]},o:{x:[x2,x2],y:[y2,y2]}});
+  const ring=(ind,delay,col,sc)=>({
+    ddd:0,ind:ind,ty:4,nm:"ring"+ind,sr:1,
+    ks:{
+      o:{a:1,k:[{t:delay,s:[0]},{t:delay+8,s:[85]},{t:delay+48,s:[0]}]},
+      r:{a:0,k:0},p:{a:0,k:[540,540,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}
+    },
+    ao:0,
+    shapes:[{ty:"gr",nm:"g",it:[
+      {ty:"el",p:{a:0,k:[0,0]},s:{a:0,k:[300,300]},nm:"e"},
+      {ty:"st",c:{a:0,k:col},o:{a:0,k:100},w:{a:0,k:9},lc:2,lj:2,nm:"st"},
+      {ty:"tr",p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},
         s:{a:1,k:[
-          {t:0,s:[size*.85,size*.85],i:{x:[.4],y:[1]},o:{x:[.6],y:[0]}},
-          {t:45,s:[size*1.12,size*1.12],i:{x:[.4],y:[1]},o:{x:[.6],y:[0]}},
-          {t:90,s:[size*.85,size*.85]}]}},
-      ao:0,
-      shapes:[{ty:"gr",nm:"g",it:[
-        {ty:"sr",sy:1,pt:{a:0,k:5},p:{a:0,k:[0,0]},r:{a:0,k:0},
-          or:{a:0,k:110},ir:{a:0,k:46},os:{a:0,k:0},is:{a:0,k:0},nm:"sr"},
-        {ty:"fl",c:{a:0,k:col},o:{a:0,k:100},r:1,nm:"fl"},
-        {ty:"tr",p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},
-          r:{a:0,k:0},o:{a:0,k:100},sk:{a:0,k:0},sa:{a:0,k:0},nm:"tr"}
-      ]}],
-      ip:0,op:90,st:0,bm:0};
-  };
+          Object.assign({t:delay,s:[25,25]},EASE(.2,1,.4,0)),
+          {t:delay+48,s:[sc,sc]}
+        ]},
+        r:{a:0,k:0},o:{a:0,k:100},sk:{a:0,k:0},sa:{a:0,k:0},nm:"tr"}
+    ]}],
+    ip:0,op:90,st:0,bm:0});
+  const starL=(ind,scale,dir,col)=>({
+    ddd:0,ind:ind,ty:4,nm:"star"+ind,sr:1,
+    ks:{o:{a:0,k:100},
+      r:{a:1,k:[{t:0,s:[0]},{t:90,s:[360*dir]}]},
+      p:{a:0,k:[540,540,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},
+    ao:0,
+    shapes:[{ty:"gr",nm:"g",it:[
+      {ty:"sr",sy:1,pt:{a:0,k:5},p:{a:0,k:[0,0]},r:{a:0,k:0},
+        or:{a:0,k:110},ir:{a:0,k:46},os:{a:0,k:0},is:{a:0,k:0},nm:"sr"},
+      {ty:"fl",c:{a:0,k:col},o:{a:0,k:100},r:1,nm:"fl"},
+      {ty:"tr",p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[scale,scale]},r:{a:0,k:0},o:{a:0,k:100},sk:{a:0,k:0},sa:{a:0,k:0},nm:"tr"}
+    ]}],
+    ip:0,op:90,st:0,bm:0});
   return {v:"5.7.4",fr:30,ip:0,op:90,w:1080,h:1080,nm:"sample-gold",ddd:0,assets:[],
     layers:[
-      ring(1,0,gold,240), ring(2,10,ice,190), ring(3,20,gold,150),
-      starL(4,1,gold), starL(5,.55,-1,ice)
+      ring(1,0,gold,240), ring(2,12,ice,190), ring(3,24,gold,150),
+      starL(4,100,1,gold), starL(5,55,-1,ice)
     ]};
 }
 
@@ -602,7 +602,7 @@ function pRetro(c,W,H,t,D){
     gg.addColorStop(0,"#ffb248");gg.addColorStop(.6,"#3a2a12");gg.addColorStop(1,"#12202e");
     c.fillStyle=gg;c.fillRect(0,0,W,H);c.restore();
   }
-  drawLottie(c,W,H,"bg");
+  drawLottie(c,W,H,"bg",t);
 
   /* 필름 라이트릭 */
   const leak=1+Math.sin(t*1.3)*.35;
@@ -672,24 +672,27 @@ function pRetro(c,W,H,t,D){
     if(prog<=0)return;
     const track=tr*(1-prog)*3.2;
     const ly=cy+i*lh;
+    // 줄 단위 네온 글로우(글자별 블러보다 가볍고 고르잡음)
+    c.save();c.globalAlpha=prog*.95;
+    c.font="900 "+size+"px "+SERIF;c.textAlign="center";c.textBaseline="middle";
+    c.shadowColor="rgba(255,170,50,.75)";c.shadowBlur=size*.3*(1+.3*m);
+    c.fillStyle="rgba(255,196,96,.3)";c.fillText(ln,W/2,ly);c.restore();
     c.save();c.globalAlpha=prog;
     trackedLine(c,ln,W/2,ly,size,900,SERIF,track,(ch,px,py,k)=>{
       c.save();c.translate(px,py+Math.sin(t*1.15+k*.7)*size*.014);
       c.textAlign="center";c.textBaseline="middle";
       c.font="900 "+size+"px "+SERIF;
       // 3D 압출 그림자
-      for(let dz=Math.round(4+3*m);dz>=1;dz--){
-        c.fillStyle="rgba(58,32,2,"+(0.30+0.05*i).toFixed(2)+")";
-        c.fillText(ch,dz*.9,dz*1.15);
+      for(let dz=Math.round(2+2*m);dz>=1;dz--){
+        c.fillStyle="rgba(58,32,2,"+(0.34+0.06*i).toFixed(2)+")";
+        c.fillText(ch,dz*1.1,dz*1.4);
       }
-      c.shadowColor="rgba(255,170,50,.55)";c.shadowBlur=size*.26*(1+.4*m);
       c.fillStyle=goldGrad(c,0,size);
       c.fillText(ch,0,0);
-      c.shadowBlur=0;
       c.lineWidth=Math.max(1,size*.018);c.strokeStyle="rgba(120,74,14,.85)";
       c.strokeText(ch,0,0);
       // 상단 하이라이트
-      c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.22*prog;
+      c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.2*prog;
       c.fillStyle="rgba(255,250,214,.9)";c.fillText(ch,0,-size*.03);c.restore();
       c.restore();
     });
@@ -734,13 +737,13 @@ function pCyber(c,W,H,t,D){
   c.fillStyle="#050310";c.fillRect(0,0,W,H);
   const has=sceneImage(c,W,H,1.06+.05*(t/D),0);
   if(has){
-    c.fillStyle="rgba(5,3,16,.62)";c.fillRect(0,0,W,H);
+    c.fillStyle="rgba(5,3,16,.72)";c.fillRect(0,0,W,H);
     c.save();c.globalCompositeOperation="overlay";c.globalAlpha=.5;
     const gg=c.createLinearGradient(0,0,W,H);
     gg.addColorStop(0,"#3a0f6e");gg.addColorStop(.5,"#061a3a");gg.addColorStop(1,"#b00a5e");
     c.fillStyle=gg;c.fillRect(0,0,W,H);c.restore();
   }
-  drawLottie(c,W,H,"bg");
+  drawLottie(c,W,H,"bg",t);
 
   const hy=H*.62;
   /* 원근 네온 그리드 바닥 */
@@ -749,15 +752,15 @@ function pCyber(c,W,H,t,D){
   for(let i=0;i<gs;i++){
     const p=(i+off)/gs,y=hy+Math.pow(p,2.1)*(H-hy);
     const fade=clamp((y-hy)/(H-hy),0,1);
-    c.globalAlpha=(.10+.32*fade)*m;
+    c.globalAlpha=(.07+.26*fade)*m;
     c.strokeStyle="#7a3cff";c.lineWidth=Math.max(3,(3+fade*7)*m);
     c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();
-    c.globalAlpha=(.22+.5*fade)*m;c.strokeStyle="#b07bff";c.lineWidth=Math.max(1,1.4+fade*1.6);
+    c.globalAlpha=(.16+.4*fade)*m;c.strokeStyle="#b07bff";c.lineWidth=Math.max(1,1.4+fade*1.6);
     c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();
   }
   const cols=Math.round(8+4*m);
   for(let i=-cols;i<=cols;i++){
-    c.globalAlpha=.26*m;c.strokeStyle=i%2?"#29e6ff":"#8a5cff";
+    c.globalAlpha=.2*m;c.strokeStyle=i%2?"#29e6ff":"#8a5cff";
     c.lineWidth=Math.max(1.5,2);
     c.beginPath();c.moveTo(W/2+i*W*.035,hy);c.lineTo(W/2+i*W*.30,H);c.stroke();
   }
@@ -862,7 +865,7 @@ function pCyber(c,W,H,t,D){
       c.fillStyle="rgba(138,92,255,"+(.4*gp).toFixed(3)+")";c.fillText(ch,0,size*.03*gp);
       c.globalCompositeOperation="source-over";
       // 네온 글로우
-      const passes=[["#ff2fb3",size*.34*(1+.5*m),0],["#29e6ff",size*.32*(1+.5*m),size*.05],["#8a5cff",size*.24*(1+.5*m),-size*.05]];
+      const passes=[["#ff2fb3",size*.3*(1+.5*m)*(.55+u*.45),0],["#29e6ff",size*.28*(1+.5*m)*(.55+u*.45),size*.05],["#8a5cff",size*.2*(1+.5*m)*(.55+u*.45),-size*.05]];
       passes.forEach(p=>{c.shadowColor=p[0];c.shadowBlur=p[1]*flick;c.fillStyle=p[0];c.fillText(ch,0,p[2])});
       c.shadowColor="#fff";c.shadowBlur=size*.16*flick;
       c.fillStyle="#ffffff";c.fillText(ch,0,0);
@@ -898,7 +901,7 @@ function pSpectrum(c,W,H,t,D){
     c.fillStyle="rgba(6,8,18,.6)";
     c.globalAlpha=.6+.25*S.bass;c.fillRect(0,0,W,H);c.globalAlpha=1;
   }
-  drawLottie(c,W,H,"bg");
+  drawLottie(c,W,H,"bg",t);
 
   const peak=peakHit(t);
   if(peak>0&&m>.5){
@@ -922,8 +925,8 @@ function pSpectrum(c,W,H,t,D){
   /* 3중 원형 스펙트럼 */
   const rings=[
     {R:R,N:96,dir:1,base:200,span:170,w:1.0,a:.95},
-    {R:R*1.2,N:72,dir:-1,base:280,span:120,w:.62,a:.62},
-    {R:R*.78,N:64,dir:1,base:160,span:190,w:.5,a:.5}
+    {R:R*1.22,N:72,dir:-1,base:280,span:120,w:.62,a:.85},
+    {R:R*.76,N:64,dir:1,base:160,span:190,w:.5,a:.75}
   ];
   rings.forEach((rg,ri)=>{
     if(ri>0&&m<.7&&ri===2)return;
@@ -933,7 +936,7 @@ function pSpectrum(c,W,H,t,D){
     for(let i=0;i<N;i++){
       const fi=Math.floor(i/N*64);
       const v=F[fi]/255;
-      const len=rg.R*v*.95*(ri===0?1:.55);
+      const len=rg.R*v*.95*(ri===0?1:.7);
       const a0=i/N*TAU-Math.PI/2;
       const hue=(rg.base+i/N*rg.span)%360;
       const x1=Math.cos(a0)*rg.R,y1=Math.sin(a0)*rg.R;
@@ -1007,6 +1010,11 @@ function pSpectrum(c,W,H,t,D){
   const lay=layoutTitle(c,main,W*.62,Math.min(W*.062,H*.085),900,SANS,.02);
   const size=lay.size;
   const cy=H/2-size*.1;
+  // 어두운 받침(밝은 링 위에서도 글자가 흭히 보이도록)
+  const back=c.createRadialGradient(W/2,cy,0,W/2,cy,size*(2.4+lay.lines.length*.5));
+  back.addColorStop(0,"rgba(3,8,22,.45)");back.addColorStop(.65,"rgba(3,8,22,.24)");back.addColorStop(1,"rgba(3,8,22,0)");
+  c.save();c.fillStyle=back;
+  c.fillRect(W/2-size*3,cy-size*2.6,size*6,size*5.2);c.restore();
   lay.lines.forEach((ln,i)=>{
     const u=clamp((t-i*.1)/.65,0,1);
     if(u<=0)return;
@@ -1048,7 +1056,7 @@ function pKinetic(c,W,H,t,D){
   c.fillStyle=g;c.fillRect(0,0,W,H);
   const has=sceneImage(c,W,H,1.05+.07*(t/D),0);
   if(has){c.fillStyle="rgba(10,8,26,.58)";c.fillRect(0,0,W,H)}
-  drawLottie(c,W,H,"bg");
+  drawLottie(c,W,H,"bg",t);
 
   /* 떠다니는 컬러 블롭 */
   const ps=particles("kin",Math.round(5+8*m),11,rr=>({x:rr(),y:rr(),r:.05+rr()*.13,v:.03+rr()*.05,h:rr()}));
@@ -1080,22 +1088,25 @@ function pKinetic(c,W,H,t,D){
 
   /* 다이나믹 스플릿 바 */
   const slats=Math.round(5+3*m);
+  const halfSlat=Math.ceil(slats/2);
   for(let i=0;i<slats;i++){
     const dir=i%2?1:-1;
     const u=clamp((t-.05-i*.06)/.5,0,1);
     const ep=easeOutBack(u);
-    const y=H*(.12+i*.19);
-    const th=H*.012*(1+.4*m);
-    const len=W*(1.05)*ep;
-    const x0=dir>0?W*(1-ep)-W*.05:W*.05;
+    const y=(i<halfSlat? H*(.07+(i/halfSlat)*.15) : H*(.8+((i-halfSlat)/Math.max(1,halfSlat))*.13))
+      +Math.sin(t*.75+i*1.3)*H*.01;
+    const th=H*.007*(1+.5*m);
+    const len=W*.55*ep;
+    const drift=Math.sin(t*.85+i*1.1)*W*.08;
+    const x0=dir>0?lerp(W,W*.35,easeOut(u))+drift:lerp(0,W*.65,easeOut(u))+drift;
     c.save();
-    c.globalAlpha=.55*ep;
-    const bg=c.createLinearGradient(x0,y,x0+len,y);
-    bg.addColorStop(0,"rgba(255,255,255,0)");
-    bg.addColorStop(.2,"rgba(255,255,255,.85)");
-    bg.addColorStop(.55,"rgba(255,190,255,.5)");
+    c.globalAlpha=.5*ep;
+    c.globalCompositeOperation="lighter";
+    const bg=c.createLinearGradient(x0,y,x0+len*dir,y);
+    bg.addColorStop(0,"rgba(255,255,255,.9)");
+    bg.addColorStop(.25,"rgba(255,190,255,.45)");
     bg.addColorStop(1,"rgba(255,255,255,0)");
-    c.fillStyle=bg;c.fillRect(x0,y,len,th);
+    c.fillStyle=bg;c.fillRect(Math.min(x0,x0+len*dir),y,len,th);
     c.restore();
   }
 
@@ -1186,7 +1197,7 @@ function pFantasy(c,W,H,t,D){
   c.fillStyle=g;c.fillRect(0,0,W,H);
   const has=sceneImage(c,W,H,1.07+.06*(t/D),0);
   if(has){c.fillStyle="rgba(14,10,40,.52)";c.fillRect(0,0,W,H)}
-  drawLottie(c,W,H,"bg");
+  drawLottie(c,W,H,"bg",t);
 
   /* 은하수 띠 */
   c.save();c.translate(W/2,H/2);c.rotate(-.34);
@@ -1337,7 +1348,7 @@ function pEmblem(c,W,H,t,D){
   c.fillStyle=rg;c.fillRect(0,0,W,H);
   const has=sceneImage(c,W,H,1.05+.05*(t/D),0);
   if(has){c.fillStyle="rgba(12,9,4,.6)";c.fillRect(0,0,W,H)}
-  drawLottie(c,W,H,"bg");
+  drawLottie(c,W,H,"bg",t);
 
   const pulse=1+S.bass*.05;
   const ecx=W/2, ecy=H*(has?.39:.37);
@@ -1530,7 +1541,7 @@ function frame(now){
   try{DRAWERS[S.preset](cx,W,H,t,D);}catch(err){S.lastErr=err&&err.message||String(err);}
   cx.restore();
   // Lottie 오버레이(제목 위, 후처리 아래)
-  if(S.lot.on&&S.lot.mode==="overlay")drawLottie(cx,W,H,"overlay");
+  if(S.lot.on&&S.lot.mode==="overlay")drawLottie(cx,W,H,"overlay",t);
   // 페이드 인/아웃
   const fin=clamp(t/.32,0,1),fout=clamp((D-t)/.5,0,1);
   const f=1-Math.min(fin,fout);
