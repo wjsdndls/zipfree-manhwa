@@ -291,9 +291,65 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .mactions .ghost{border:1px solid var(--line);color:#E4E8EF;background:transparent;cursor:pointer}
 .mactions .ghost:hover{background:rgba(255,255,255,.06)}
 
+/* ---------- adult hall ---------- */
+.menu a[data-nav="adult"]{color:#FFAEB9}
+.menu a[data-nav="adult"]:hover{color:#fff;background:rgba(255,59,87,.2)}
+.menu a[data-nav="adult"][aria-current="page"]{background:var(--red);color:#fff}
+.pill.adult19{background:rgba(255,59,87,.14);color:#FF93A3;border:1px solid rgba(255,59,87,.45)}
+.adult-legend{display:inline-flex;align-items:center;gap:9px;margin-left:auto;font-size:12px;font-weight:700;color:#C9CFDA;border:1px solid rgba(255,59,87,.32);border-radius:999px;padding:6px 14px 6px 9px;background:rgba(255,59,87,.07);white-space:nowrap}
+.adult-legend .n19{display:inline-grid;place-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:0}
+.adult-card{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(18px,2.6vw,36px);align-items:center;width:100%;text-align:left;color:inherit;font-family:inherit;cursor:pointer;border:1px solid rgba(255,59,87,.3);border-radius:16px;padding:clamp(14px,1.8vw,24px);background:linear-gradient(140deg,rgba(255,59,87,.1),rgba(16,18,25,.94) 44%,#101219);position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.adult-card:hover{border-color:rgba(255,59,87,.55);transform:translateY(-2px);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.adult-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.adult-card .bgno{position:absolute;right:-8px;bottom:-48px;font-family:"Black Han Sans",sans-serif;font-size:clamp(120px,14vw,190px);line-height:1;color:rgba(255,59,87,.08);pointer-events:none;user-select:none;letter-spacing:-.02em}
+.adult-shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.13);aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#1A1D27 0 12px,#20242F 12px 24px)}
+.adult-shot img{width:100%;height:100%;object-fit:cover}
+.adult-shot .ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:5px;text-align:center;padding:0 18px;background:linear-gradient(160deg,rgba(255,59,87,.14),rgba(8,9,12,.6))}
+.adult-shot .ph b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(30px,3.8vw,46px);line-height:1;letter-spacing:.06em;color:#FFE7EC;text-shadow:0 8px 26px rgba(0,0,0,.6)}
+.adult-shot .ph i{font-style:normal;font-size:13.5px;font-weight:800;color:#F3D7DD;letter-spacing:.02em}
+.adult-shot .ph em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.2em;color:#FF8FA0}
+.adult-info{position:relative;min-width:0}
+.adult-info .kicker{font-size:10.5px;font-weight:900;letter-spacing:.18em;color:#FF8FA0}
+#adult h2:focus{outline:none}
+.adult-info .cmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px;min-height:0}
+.adult-info h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(23px,2.8vw,34px);line-height:1.2;margin:9px 0 8px;letter-spacing:-.005em}
+.adult-info p{margin:0;font-size:13.5px;color:#B9C0CD;line-height:1.68;max-width:36em}
+.adult-traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.adult-traits span{font-size:11.5px;font-weight:700;color:#F2C7CE;background:rgba(255,59,87,.1);border:1px solid rgba(255,59,87,.3);border-radius:999px;padding:5px 11px}
+.adult-go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;font-weight:800;color:#fff;border-bottom:1px solid rgba(255,255,255,.32);padding-bottom:2px}
+.adult-foot{margin-top:18px;font-size:12px;color:#7E8697;line-height:1.75;border-top:1px solid var(--line);padding-top:14px;max-width:72em}
+.adult-foot b{color:#C9CFDA;font-weight:800}
+
+/* ---------- gate (19+) ---------- */
+.gate{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px;background:rgba(5,6,9,.94);backdrop-filter:blur(10px)}
+.gate.open{display:grid}
+.gate-in{position:relative;width:min(470px,100%);background:#12141B;border:1px solid rgba(255,59,87,.4);border-radius:18px;padding:clamp(24px,5vw,36px);text-align:center;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.72);animation:pop .22s ease-out}
+.gate-in:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -12%,rgba(255,59,87,.26),transparent 62%);pointer-events:none}
+.gate-19{position:relative;display:inline-grid;place-content:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--red);color:#FFE7EC;background:rgba(255,59,87,.16);font-family:"Black Han Sans",sans-serif;font-size:26px;line-height:1;margin-bottom:16px}
+.gate-k{position:relative;margin:0;font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--teal)}
+.gate-in h2{position:relative;margin:6px 0 12px;font-size:clamp(22px,4vw,27px);font-weight:900;letter-spacing:-.02em}
+.gate-in p{position:relative;margin:0;font-size:14px;color:#D3D8E2;line-height:1.7}
+.gate-in p.gate-sub{margin-top:8px;font-size:12.5px;color:#9BA2B2}
+.gate-actions{position:relative;display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.gate-actions button{flex:1 1 160px;font-family:inherit;font-size:13.5px;font-weight:800;padding:13px 16px;border-radius:9px;cursor:pointer;transition:background .2s}
+.gate-actions .ghost{background:transparent;border:1px solid var(--line);color:#E4E8EF}
+.gate-actions .ghost:hover{background:rgba(255,255,255,.07)}
+.gate-actions .primary{background:var(--red);border:1px solid var(--red);color:#fff}
+.gate-actions .primary:hover{background:#ff2f4d}
+.gate-actions button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .chip{display:none}
+  .menu a{padding:8px 12px;font-size:13px}
+}
+@media (max-width:1080px) and (min-width:901px){
+  .menu .lg{display:none}
+  .menu .sm{display:inline}
+}
+@media (max-width:620px){
+  .menu .lg{display:none}
+  .menu .sm{display:inline}
 }
 @media (max-width:1000px){
   .char-grid,.arch{grid-template-columns:1fr}
@@ -324,6 +380,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .char .pic img{object-position:50% 22%}
   .channel-card .cc-actions{margin-left:0;width:100%}
   .arch-steps{grid-template-columns:1fr;margin-top:22px}
+  .adult-card{grid-template-columns:1fr;align-items:start;gap:16px}
+  .adult-legend{display:none}
+  .adult-info h3{font-size:23px}
   .mtxt{padding:18px 18px 22px}
   .mfacts div{grid-template-columns:1fr;gap:5px}
   .mfacts dt{padding-top:0}
@@ -340,8 +399,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   h1{font-size:26px;line-height:1.14;word-break:keep-all}
   h1 br{display:none}
   .showbar .item.now{display:none}
-  .menu .lg{display:none}
-  .menu .sm{display:inline}
   .menu a{padding:8px 10px;font-size:12px}
   .btn-play,.btn-line{padding:11px 16px;font-size:13.5px}
   .stat{padding:12px 14px}
@@ -364,6 +421,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <a href="#people" data-nav="people"><span class="lg">만화방 가수</span><span class="sm">가수</span></a>
       <a href="#archive" data-nav="archive"><span class="lg">원본 아카이브</span><span class="sm">아카이브</span></a>
       <a href="#about" data-nav="about"><span class="lg">원칙</span><span class="sm">원칙</span></a>
+      <a href="#adult" data-nav="adult"><span class="lg">성인 만화방</span><span class="sm">성인관</span></a>
     </nav>
     <div class="right">
       <span class="chip">7080 만화 주제가 · 희귀만화 해설</span>
@@ -565,6 +623,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
     </div>
   </div>
 </section>
+
+<!-- ================= ADULT ================= -->
+<section class="view center" data-view="adult" id="adult">
+  <div class="wrap view-pad">
+    <div class="sec-head">
+      <div>
+        <span class="lbl">ADULT SERIAL · 19</span>
+        <h2 tabindex="-1">B급 성인 연재관</h2>
+        <p>그림에 대사 보이스와 효과음이 담긴 긴 호흡 연재 — 만 19세 이상 성인만 이용할 수 있습니다.</p>
+      </div>
+      <div class="adult-legend"><span class="n19">19</span>성인 취향 연재</div>
+    </div>
+    <div id="adultRow"></div>
+    <p class="adult-foot"><b>B급 성인 연재관</b>은 본편 만화방과 따로 도는 성인 취향 연재 코너입니다. 한 화가 길게 이어지고, 만화 컷 위에 대사 보이스와 효과음이 얹혀 영상으로 올라갑니다. 공개된 화는 유튜브에서 바로 재생되고, 올리기 전 화는 <b>유튜브 공개 준비 중</b>으로 표시됩니다.</p>
+    <noscript><p class="empty">연재관을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+  </div>
+</section>
 </main>
 
 <footer id="ftr" hidden>
@@ -603,10 +678,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       </div>
       <p class="desc" id="mDesc"></p>
       <dl class="mfacts">
-        <div><dt>작품 · 모티브</dt><dd id="mSrc"></dd></div>
-        <div><dt>가사 · 해설</dt><dd class="quote" id="mNote"></dd></div>
+        <div><dt id="mDt1">작품 · 모티브</dt><dd id="mSrc"></dd></div>
+        <div><dt id="mDt2">가사 · 해설</dt><dd class="quote" id="mNote"></dd></div>
       </dl>
       <div class="mactions" id="mActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GATE (19+) ================= -->
+<div class="gate" id="gate" aria-hidden="true">
+  <div class="gate-in" role="dialog" aria-modal="true" aria-labelledby="gateH" aria-describedby="gateD">
+    <span class="gate-19" aria-hidden="true">19</span>
+    <p class="gate-k">ADULT · AGE CHECK</p>
+    <h2 id="gateH">성인 만화방</h2>
+    <p id="gateD">만 19세 이상 성인만 이용할 수 있는 B급 성인 연재관입니다</p>
+    <p class="gate-sub">그림에 대사 보이스와 효과음이 담긴 성인 취향 연재가 올라갑니다. 입장하면 이 브라우저의 이번 방문 동안만 기억합니다.</p>
+    <div class="gate-actions">
+      <button class="ghost" id="gateHome" type="button">홈으로 돌아가기</button>
+      <button class="primary" id="gateEnter" type="button">만 19세 이상 · 입장하기</button>
     </div>
   </div>
 </div>
@@ -679,8 +769,23 @@ const EPS = [
     lyrics:'부천만화정보센터 『희귀만화모음집』(1999) 수록 / 발행 연도 미상' }
 ];
 
+/* 성인 만화방 — B급 성인 연재관 (만 19세 이상)
+   유튜브에 공개하면 아래 `yt`에 영상 ID만 넣으면 카드 배지가 '공개 중'으로 바뀌고
+   기존 상영관과 동일하게 모달에서 바로 재생됩니다. */
+const ADULT_EPS = [
+  { no:'제1화', cat:'adult', adult:true, series:'B급 성인 연재', title:'고시방 303호',
+    status:'adult19', st:'유튜브 공개 준비 중',
+    img:null, yt:null, dur:null, release:'유튜브 공개 준비 중',
+    singer:'만 19세 이상',
+    mark:'303', markSub:'고시방',
+    note:'만화 컷 · 대사 보이스 · 효과음',
+    src:'B급 성인 연재 · 제1화 — 그림에 대사 보이스와 효과음을 얹은 긴 호흡 연재',
+    desc:'고시방 303호, 문이 닫힌 방에서 시작되는 B급 성인 연재 제1화. 만화 컷 한 장 한 장 위에 대사 보이스와 효과음이 얹혀 긴 호흡으로 이어집니다. 유튜브에 공개되면 이 자리에서 바로 재생됩니다.',
+    lyrics:'대사 보이스 · 효과음 — 한 화가 길게 이어지는 연재' }
+];
+
 /* ---------- view router ---------- */
-const VIEWS = ['home', 'lineup', 'people', 'archive', 'about'];
+const VIEWS = ['home', 'lineup', 'people', 'archive', 'about', 'adult'];
 const views = Array.from(document.querySelectorAll('.view'));
 const navLinks = Array.from(document.querySelectorAll('.menu a'));
 const footer = document.getElementById('ftr');
@@ -694,6 +799,8 @@ function animateBars(){
 
 function showView(name, opts = {}){
   if (!VIEWS.includes(name)) name = 'home';
+  if (name !== 'adult' && gate.classList.contains('open')) closeGate(false);
+  if (name === 'adult' && !adultUnlocked()){ openGate(); return; }
   views.forEach(v => v.classList.toggle('active', v.dataset.view === name));
   navLinks.forEach(a => {
     if (a.dataset.nav === name) a.setAttribute('aria-current', 'page');
@@ -705,7 +812,8 @@ function showView(name, opts = {}){
     lineup: '상영작 라인업 · ',
     people: '만화방 가수 · ',
     archive: '원본 아카이브 · ',
-    about: '원칙 · '
+    about: '원칙 · ',
+    adult: '성인 만화방 · '
   }[name] || '')) + '추억의 만화방 zipfree';
   if (!opts.keepScroll) window.scrollTo(0, 0);
   if (name === 'archive') animateBars();
@@ -772,7 +880,7 @@ const modal = document.getElementById('modal');
 const mMedia = document.getElementById('mMedia');
 let lastFocus = null;
 
-function findEp(no){ return EPS.find(e => e.no === no); }
+function findEp(no){ return EPS.find(e => e.no === no) || ADULT_EPS.find(e => e.no === no); }
 function openByNo(no){ const e = findEp(no); if (e) openEp(e); }
 
 function openEp(e){
@@ -785,6 +893,8 @@ function openEp(e){
   document.getElementById('mMeta').textContent = meta.join(' · ');
 
   document.getElementById('mDesc').textContent = e.desc;
+  document.getElementById('mDt1').textContent = e.adult ? '연재 · 구성' : '작품 · 모티브';
+  document.getElementById('mDt2').textContent = e.adult ? '사운드 · 연출' : '가사 · 해설';
   document.getElementById('mSrc').textContent = e.src;
   document.getElementById('mNote').textContent = e.lyrics;
 
@@ -798,7 +908,7 @@ function openEp(e){
       : `<div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#191C25 0 14px,#20242F 14px 28px)"></div>`;
     mMedia.innerHTML = `<div class="poster">${bg}
       <div class="ov">
-        <em>${e.status === 'making' ? 'IN PRODUCTION' : 'COMING SOON'}</em>
+        <em>${e.adult ? 'ADULT SERIAL · COMING TO YOUTUBE' : (e.status === 'making' ? 'IN PRODUCTION' : 'COMING SOON')}</em>
         <b>${e.status === 'making' ? '지금 만드는 중' : e.release}</b>
         <span>${e.status === 'making' ? '완성되면 여기에서 바로 감상할 수 있습니다.' : '공개되면 여기에서 바로 감상할 수 있습니다.'}</span>
       </div></div>`;
@@ -844,7 +954,98 @@ document.querySelectorAll('[data-open]').forEach(el => {
   el.addEventListener('click', () => openByNo(el.dataset.open));
 });
 
+/* ---------- adult hall ---------- */
+const adultRow = document.getElementById('adultRow');
+
+function adultCardHTML(e){
+  const live = !!e.yt;
+  const badge = live
+    ? '<span class="pill live">공개 중</span>'
+    : `<span class="pill adult19">${e.st}</span>`;
+  const shot = e.img
+    ? `<img src="./assets/images/${e.img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async">${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
+    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. 01 · COMING TO YOUTUBE</em></span>`;
+  return `
+    <div class="adult-shot">${shot}</div>
+    <div class="adult-info">
+      <span class="kicker">B급 성인 연재 · ${e.no}</span>
+      <div class="cmeta">${badge}<span class="cat">${e.note}</span></div>
+      <h3>「${e.title}」</h3>
+      <p>${e.desc}</p>
+      <div class="adult-traits"><span>만화 컷 연재</span><span>대사 보이스</span><span>효과음</span><span>긴 호흡</span></div>
+      <span class="adult-go">${live ? '바로 재생' : '작품 정보 · 미리보기'} <span aria-hidden="true">→</span></span>
+    </div>`;
+}
+
+function renderAdult(){
+  adultRow.innerHTML = '';
+  ADULT_EPS.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'adult-card';
+    b.type = 'button';
+    b.dataset.adultNo = e.no;
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.setAttribute('aria-label', `「${e.title}」 — ${e.yt ? '공개 중, 재생' : e.st + ', 정보 보기'}`);
+    b.innerHTML = adultCardHTML(e);
+    b.addEventListener('click', () => openEp(e));
+    adultRow.appendChild(b);
+  });
+}
+
+/* ---------- 19+ gate ---------- */
+const ADULT_KEY = 'mh_adult_ok';
+const gate = document.getElementById('gate');
+
+function adultUnlocked(){
+  try { return sessionStorage.getItem(ADULT_KEY) === '1'; } catch (err) { return false; }
+}
+
+function openGate(){
+  if (gate.classList.contains('open')) return;
+  gate.classList.add('open');
+  gate.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  const btn = document.getElementById('gateEnter');
+  setTimeout(() => btn.focus({ preventScroll: true }), 60);
+}
+
+function closeGate(){
+  if (!gate.classList.contains('open')) return;
+  gate.classList.remove('open');
+  gate.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked');
+}
+
+function backToHome(){
+  closeGate();
+  if (location.hash.replace('#', '') === 'adult') location.hash = '#home';
+  else showView('home');
+}
+
+function enterAdult(){
+  try { sessionStorage.setItem(ADULT_KEY, '1'); } catch (err) {}
+  closeGate();
+  if (location.hash.replace('#', '') !== 'adult') history.replaceState(null, '', '#adult');
+  showView('adult');
+  const h = document.querySelector('#adult h2');
+  if (h) h.focus({ preventScroll: true });
+}
+
+document.getElementById('gateHome').addEventListener('click', backToHome);
+document.getElementById('gateEnter').addEventListener('click', enterAdult);
+gate.addEventListener('click', ev => { if (ev.target === gate) backToHome(); });
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && gate.classList.contains('open')) backToHome();
+  if (ev.key === 'Tab' && gate.classList.contains('open')){
+    const f = gate.querySelectorAll('button');
+    const first = f[0], last = f[f.length - 1];
+    if (ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+  }
+});
+
 render('all');
+renderAdult();
 route();
 </script>
 </body>
