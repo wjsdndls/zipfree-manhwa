@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wjsdndls.github.io/zipfree-manhwa/sitemap.xml
+Sitemap: https://manhwa.zipfree.net/sitemap.xml
