@@ -70,6 +70,8 @@ input[type=text]:focus{border-color:var(--acc)}
 .att input{display:none}
 .chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;background:#0f131a;border:1px solid var(--line);border-radius:20px;font-size:12px;color:var(--tx)}
 .chip button{background:none;border:0;color:#ff7b7b;cursor:pointer;font-size:13px;padding:0 2px}
+.attHint{margin-top:8px;font-size:11.5px;color:var(--tx2);line-height:1.55}
+@media(min-width:641px){.attHint{display:none}}
 
 /* 미리보기 */
 .stage{background:#000;border-radius:14px;border:1px solid var(--line);display:flex;justify-content:center;overflow:hidden;margin-bottom:12px}
@@ -133,14 +135,15 @@ canvas#cv{display:block;width:100%;height:auto;max-height:62vh}
   </div>
   <div class="optlbl" style="margin-top:16px">사진 · 음악 첨부 <span style="font-size:11px">(선택)</span></div>
   <div class="attach">
-    <label class="att" id="attImg">📷 <b>사진 첨부</b><span id="attImgTxt">배경으로 사용</span>
-      <input type="file" id="fileImg" accept="image/*">
+    <label class="att" id="attImg">📷 <b>사진 첨부</b><span id="attImgTxt">갤러리 · 내 파일에서 선택</span>
+      <input type="file" id="fileImg" accept="image/*,application/octet-stream">
     </label>
     <label class="att" id="attAud">🎵 <b>음악 첨부</b><span id="attAudTxt">파형이 반응하고 영상에 들어감</span>
       <input type="file" id="fileAud" accept="audio/*">
     </label>
   </div>
   <div id="chips"></div>
+  <div class="attHint">📱 휴대폰에서는 버튼을 누른 뒤 <b>'파일'</b>(또는 '사진 및 동영상')을 고르면 내 파일·갤러리 폴더를 전부 볼 수 있어요.</div>
 </section>
 
 <section class="card">
@@ -781,7 +784,7 @@ $("#sub").addEventListener("input",e=>S.sub=e.target.value);
 
 function chips(){
   const box=$("#chips");box.innerHTML="";
-  [["📷 사진",S.imgName,()=>{S.img=null;S.imgName="";$("#attImg").classList.remove("has");$("#attImgTxt").textContent="배경으로 사용"}],
+  [["📷 사진",S.imgName,()=>{S.img=null;S.imgName="";$("#attImg").classList.remove("has");$("#attImgTxt").textContent="갤러리 · 내 파일에서 선택"}],
    ["🎵 음악",S.audioName,()=>{S.audioBuf=null;S.audioName="";$("#attAud").classList.remove("has");$("#attAudTxt").textContent="파형이 반응하고 영상에 들어감"}]]
   .forEach(([lbl,name,rm])=>{
     if(!name)return;
@@ -790,11 +793,26 @@ function chips(){
     s.querySelector("button").onclick=rm;box.appendChild(s);
   });
 }
+/* 사진 판별: accept에 application/octet-stream을 넣어 안드로이드에서
+   구글 포토 선택기 대신 '내 파일 · 갤러리' 전체 선택기가 열리게 했으므로,
+   사진이 아닌 파일을 골랐을 때는 여기서 걸러 안내한다. */
+const IMG_EXT=/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|jfif)$/i;
+function isImageFile(f){
+  const t=(f.type||"").toLowerCase();
+  if(t.startsWith("image/"))return true;
+  return IMG_EXT.test(f.name||"");
+}
+function clearErr(){const e=$("#err");e.hidden=true;e.textContent=""}
 $("#fileImg").addEventListener("change",async e=>{
   const f=e.target.files[0];if(!f)return;
+  if(!isImageFile(f)){
+    showErr("사진 파일이 아니에요. JPG · PNG · WEBP · GIF · BMP 사진을 골라 주세요. (고른 파일: "+f.name+")");
+    e.target.value="";return;
+  }
   try{
     S.img=await createImageBitmap(f);
     S.imgName=f.name;$("#attImg").classList.add("has");$("#attImgTxt").textContent="첨부됨 ✓";
+    clearErr();
   }catch(err){showErr("사진을 열지 못했어요: "+err.message)}
   chips();e.target.value="";
 });
