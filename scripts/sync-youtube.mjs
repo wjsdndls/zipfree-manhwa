@@ -317,8 +317,8 @@ async function loadData() {
   return JSON.parse(await readFile(JSON_PATH, 'utf8'));
 }
 
-async function writeData(data) {
-  data.updated = new Date().toISOString();
+async function writeData(data, stamp = true) {
+  if (stamp) data.updated = new Date().toISOString();
   const json = JSON.stringify(data, null, 2) + '\n';
   const js = jsFor(data);
   if (DRY) {
@@ -336,7 +336,7 @@ async function writeData(data) {
 async function main() {
   const data = await loadData();
   if (BUILD_ONLY) {
-    const r = await writeData(data);
+    const r = await writeData(data, false);
     log(`data/episodes.js 재생성 — json:${r.jsonChanged ? 'o' : '='} js:${r.jsChanged ? 'o' : '='}`);
     return;
   }
@@ -355,7 +355,7 @@ async function main() {
   log(`확인 ${checked}편 · 신규 주제가 ${added.song} / 해설 ${added.explain} / 성인 ${added.adult} / 쇼츠 ${added.shorts}`);
   changes.forEach(c => log('  + ' + c));
 
-  const r = await writeData(data);
+  const r = await writeData(data, changes.length > 0);
   if (!changes.length) log('새 영상 없음 — 변경 없음');
   log(`json:${r.jsonChanged ? '갱신' : '그대로'} js:${r.jsChanged ? '갱신' : '그대로'}`);
   log(`CHANGED=${r.jsonChanged || r.jsChanged ? 1 : 0}`);
