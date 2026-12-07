@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방명록 관리 · 추억의 만화방</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0B0C10;--card:#12141B;--line:rgba(255,255,255,.12);--txt:#F3F4F7;--muted:#9BA2B2;--teal:#35E0C0;--red:#FF5C74}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:32px 18px 80px}
+h1{font-size:22px;margin:0 0 6px}
+p.lead{margin:0 0 22px;color:var(--muted);font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:#101219}
+input,textarea{background:#0E1017;border:1px solid rgba(255,255,255,.16);border-radius:9px;color:var(--txt);font:inherit;font-size:14px;padding:10px 12px}
+input:focus,textarea:focus{outline:none;border-color:rgba(53,224,192,.6);box-shadow:0 0 0 3px rgba(53,224,192,.12)}
+button{cursor:pointer;font:inherit;font-weight:800;font-size:13px;border-radius:9px;border:0;padding:10px 16px;background:var(--teal);color:#08110F}
+button.ghost{background:transparent;border:1px solid var(--line);color:#E4E8EF}
+button.danger{background:transparent;border:1px solid rgba(255,92,116,.5);color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:12.5px;color:#FFB4BE;flex:1 1 100%}
+.msg.ok{color:var(--teal)}
+ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.top b{font-size:14px}
+.top time{font-size:11.5px;color:#7D8493}
+.body{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-size:13.5px;color:#DDE1E9}
+.reply{margin-top:10px;padding:9px 11px;border-left:2px solid rgba(53,224,192,.55);background:rgba(53,224,192,.06);font-size:12.5px;color:#C9D1DC;white-space:pre-wrap}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts button{font-size:12px;padding:7px 12px}
+.replybox{display:none;margin-top:10px;gap:8px;flex-direction:column}
+.replybox.open{display:flex}
+.replybox textarea{min-height:74px;resize:vertical}
+.empty{padding:30px;text-align:center;color:#7D8493;border:1px dashed rgba(255,255,255,.14);border-radius:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>방명록 관리</h1>
+  <p class="lead">우인 님 전용 화면입니다. 관리자 비밀번호를 넣으면 글을 지우거나 답글을 달 수 있습니다.</p>
+
+  <div class="bar">
+    <input id="key" type="password" placeholder="관리자 비밀번호" autocomplete="off" style="flex:1 1 240px">
+    <button id="login" type="button">열기</button>
+    <button id="logout" class="ghost" type="button" hidden>닫기</button>
+    <span class="msg" id="msg" role="status" aria-live="polite"></span>
+  </div>
+
+  <ul id="list"></ul>
+  <p class="empty" id="empty" hidden>아직 남겨진 글이 없습니다.</p>
+</div>
+
+<script>
+const API = 'https://manhwa-visitor-counter.wooinzip.workers.dev/api/guestbook';
+const KEY_STORE = 'manhwa-gb-admin-key';
+
+const $ = id => document.getElementById(id);
+const keyEl = $('key'), listEl = $('list'), msgEl = $('msg'), emptyEl = $('empty');
+const loginBtn = $('login'), logoutBtn = $('logout');
+
+function msg(text, ok) {
+  msgEl.textContent = text || '';
+  msgEl.classList.toggle('ok', !!ok);
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmt(iso){
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const k = new Date(d.getTime() + 9*3600*1000);
+  return `${k.getUTCFullYear()}.${pad2(k.getUTCMonth()+1)}.${pad2(k.getUTCDate())} ${pad2(k.getUTCHours())}:${pad2(k.getUTCMinutes())}`;
+}
+function adminKey(){ return sessionStorage.getItem(KEY_STORE) || ''; }
+
+function itemNode(item){
+  const li = document.createElement('li');
+  li.dataset.id = item.id;
+
+  const top = document.createElement('div');
+  top.className = 'top';
+  const who = document.createElement('b'); who.textContent = item.name;
+  const when = document.createElement('time'); when.textContent = fmt(item.created_at);
+  top.append(who, when);
+
+  const body = document.createElement('p'); body.className = 'body'; body.textContent = item.body;
+  li.append(top, body);
+
+  if (item.reply) {
+    const rp = document.createElement('div'); rp.className = 'reply'; rp.textContent = item.reply;
+    li.append(rp);
+  }
+
+  const acts = document.createElement('div'); acts.className = 'acts';
+  const replyBtn = document.createElement('button');
+  replyBtn.type = 'button'; replyBtn.className = 'ghost'; replyBtn.textContent = item.reply ? '답글 고치기' : '답글 달기';
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button'; delBtn.className = 'danger'; delBtn.textContent = '삭제';
+  acts.append(replyBtn, delBtn);
+  li.append(acts);
+
+  const box = document.createElement('div'); box.className = 'replybox';
+  const ta = document.createElement('textarea'); ta.maxLength = 500; ta.value = item.reply || '';
+  ta.placeholder = '답글 내용 (비우고 저장하면 답글이 지워집니다)';
+  const save = document.createElement('button'); save.type = 'button'; save.textContent = '답글 저장';
+  box.append(ta, save);
+  li.append(box);
+
+  replyBtn.addEventListener('click', () => {
+    box.classList.toggle('open');
+    if (box.classList.contains('open')) ta.focus();
+  });
+
+  save.addEventListener('click', async () => {
+    save.disabled = true;
+    try {
+      const res = await fetch(`${API}/${item.id}/reply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': adminKey() },
+        body: JSON.stringify({ reply: ta.value })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'fail');
+      msg('답글을 저장했습니다.', true);
+      load();
+    } catch (e) {
+      msg('답글을 저장하지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
+    } finally {
+      save.disabled = false;
+    }
+  });
+
+  delBtn.addEventListener('click', async () => {
+    if (!confirm(`「${item.name}」 님의 글을 지울까요? 되돌릴 수 없습니다.`)) return;
+    delBtn.disabled = true;
+    try {
+      const res = await fetch(`${API}/${item.id}`, {
+        method: 'DELETE',
+        headers: { 'X-Admin-Key': adminKey() }
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'fail');
+      li.remove();
+      if (!listEl.children.length) emptyEl.hidden = false;
+      msg('글을 지웠습니다.', true);
+    } catch (e) {
+      msg('글을 지우지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
+      delBtn.disabled = false;
+    }
+  });
+
+  return li;
+}
+
+async function load(){
+  listEl.innerHTML = '';
+  try {
+    const res = await fetch(`${API}?limit=50`, { cache: 'no-store' });
+    const data = await res.json();
+    if (!data.ok) throw new Error();
+    data.items.forEach(it => listEl.appendChild(itemNode(it)));
+    emptyEl.hidden = data.items.length > 0;
+  } catch {
+    emptyEl.hidden = false;
+    emptyEl.textContent = '방명록을 불러오지 못했습니다.';
+  }
+}
+
+async function verifyKey(key){
+  // 없는 글에 답글을 시도해 인증만 확인한다 (401 = 키 불일치, 404 = 키 정상)
+  const res = await fetch(`${API}/probe0/reply`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+    body: JSON.stringify({ reply: '' })
+  });
+  if (res.status === 404) return true;
+  if (res.status === 401) return false;
+  return false;
+}
+
+async function openWith(key){
+  msg('확인 중…', true);
+  if (await verifyKey(key)) {
+    sessionStorage.setItem(KEY_STORE, key);
+    keyEl.value = '';
+    keyEl.hidden = true; loginBtn.hidden = true; logoutBtn.hidden = false;
+    msg('관리자로 열었습니다.', true);
+    load();
+  } else {
+    msg('관리자 비밀번호가 맞지 않습니다.');
+  }
+}
+
+loginBtn.addEventListener('click', () => openWith(keyEl.value.trim()));
+keyEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); openWith(keyEl.value.trim()); } });
+logoutBtn.addEventListener('click', () => {
+  sessionStorage.removeItem(KEY_STORE);
+  keyEl.hidden = false; keyEl.value = ''; loginBtn.hidden = false; logoutBtn.hidden = true;
+  listEl.innerHTML = ''; emptyEl.hidden = true; msg('');
+});
+
+if (adminKey()) openWith(adminKey()); else load();
+</script>
+</body>
+</html>
