@@ -106,7 +106,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,12,.9)
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:calc(100svh - var(--header-h) - var(--showbar-h));min-height:520px;display:flex;align-items:flex-end;padding:40px 0 44px;overflow:hidden;isolation:isolate}
-.hero .bg{position:absolute;inset:0;z-index:-2;background:url("./assets/images/still_01.jpg") center 34%/cover no-repeat;filter:saturate(1.03) brightness(.9)}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:url("./assets/images/thumb_04.jpg") center 34%/cover no-repeat;filter:saturate(1.03) brightness(.9)}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;opacity:0;transition:opacity .85s ease}
+.hero .bg img.on{opacity:1}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(90deg,rgba(11,12,16,.96) 0%,rgba(11,12,16,.9) 32%,rgba(11,12,16,.58) 58%,rgba(11,12,16,.3) 82%,rgba(11,12,16,.5) 100%),
   linear-gradient(0deg,var(--bg) 0%,rgba(11,12,16,.72) 26%,rgba(11,12,16,.18) 64%,rgba(11,12,16,.4) 100%)}
@@ -115,8 +117,11 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,12,.9)
 .eyebrow .dot{width:7px;height:7px;background:var(--teal);border-radius:50%;box-shadow:0 0 12px var(--teal);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 12px var(--teal)}50%{opacity:.55;box-shadow:0 0 4px var(--teal)}}
 h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(34px,4.7vw,66px);line-height:1.05;letter-spacing:-.015em;margin:14px 0 0;text-shadow:0 10px 44px rgba(0,0,0,.62)}
-h1 span{color:var(--red)}
-.hero .sub{font-size:clamp(14px,1.15vw,16px);color:#D5DAE4;max-width:34em;margin:16px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+h1 .ht-name{display:block}
+h1 .ht-tag{display:block;color:var(--red);margin-top:2px}
+.hero .sub{font-size:clamp(14px,1.15vw,16px);color:#D5DAE4;max-width:34em;margin:16px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero-copy{transition:opacity .28s ease,transform .28s ease}
+.hero.switching .hero-copy{opacity:0;transform:translateY(10px)}
 .meta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--muted)}
 .meta-row b{color:#fff;font-weight:700}
 .meta-row .sep{color:#5D6472}
@@ -135,6 +140,21 @@ h1 span{color:var(--red)}
 .next small{display:block;font-size:10.5px;color:var(--teal);font-weight:900;letter-spacing:.12em}
 .next b{font-size:14.5px;display:block;margin-top:1px}
 .next p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* hero 슬라이드 조작 — 점·좌우 버튼 */
+.hero-nav{display:flex;align-items:center;gap:8px;margin-top:18px}
+.hero-nav[hidden]{display:none}
+.hero-arrow{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,12,18,.55);color:#fff;display:inline-grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;backdrop-filter:blur(8px)}
+.hero-arrow:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);transform:translateY(-1px)}
+.hero-arrow:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero-arrow svg{width:13px;height:13px;fill:currentColor}
+.hero-dots{display:flex;align-items:center;gap:2px;margin:0 4px}
+.hero-dot{width:30px;height:30px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer}
+.hero-dot:before{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.34);transition:width .3s,background .3s}
+.hero-dot:hover:before{background:rgba(255,255,255,.72)}
+.hero-dot[aria-current="true"]:before{width:22px;background:var(--red);box-shadow:0 0 10px rgba(255,59,87,.5)}
+.hero-dot:focus-visible{outline:2px solid var(--teal);outline-offset:1px;border-radius:8px}
+.hero-count{font-size:11px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;margin-left:2px}
 
 /* showtime bar */
 .showbar{height:var(--showbar-h);background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
@@ -382,6 +402,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .hero{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:auto;min-height:0;padding:30px 0 34px}
   .view[data-view="home"] .hero{flex:1 0 auto}
   .hero .next{position:static;margin:20px var(--pad) 0;max-width:none;width:calc(100% - var(--pad) * 2)}
+  .hero-nav{margin-top:16px}
   .showbar{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .showbar::-webkit-scrollbar{display:none}
   .showbar .wrap{gap:16px;width:max-content;min-width:100%}
@@ -414,7 +435,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .hero .sub{font-size:13.5px}
   .meta-row{font-size:12px;gap:8px}
   h1{font-size:26px;line-height:1.14;word-break:keep-all}
-  h1 br{display:none}
+  h1 .ht-tag{display:inline;margin-left:.32em}
   .showbar .item.now{display:none}
   .menu a{padding:8px 10px;font-size:12px}
   .btn-play,.btn-line{padding:11px 16px;font-size:13.5px}
@@ -453,29 +474,42 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 <main>
 <!-- ================= HOME ================= -->
 <section class="view active" data-view="home" id="home">
-  <div class="hero">
-    <div class="bg" role="img" aria-label="노을 지는 마을 야구장, 마지막 타석에 선 소년"></div>
+  <!-- 히어로는 data/episodes.json의 최신 공개작에서 자동으로 그립니다.
+       아래 초기 마크업은 자바스크립트가 꺼졌을 때만 보이는 기본값입니다. -->
+  <div class="hero" id="hero" role="region" aria-label="이번 주 상영작">
+    <div class="bg" aria-hidden="true">
+      <img id="heroBgA" alt="" decoding="async" fetchpriority="high">
+      <img id="heroBgB" alt="" decoding="async">
+    </div>
     <div class="wrap">
-      <div class="eyebrow"><span class="dot"></span>만화방에서 지금 상영 중</div>
-      <h1>「9회말 투 아웃」<br><span>아직 끝난 게 아니야</span></h1>
-      <p class="sub">1978년 여름, 한 점 뒤진 9회말 투 아웃. 마지막 타석에 선 소년의 이야기를 54장의 그림과 말풍선으로 만화처럼 펼쳤습니다. 7080 만화 주제가 시리즈의 첫 곡.</p>
-      <div class="meta-row">
-        <span class="pill live">공개 중</span>
-        <b>강철호</b><span class="sep">·</span><span>6분 20초</span><span class="sep">·</span><span>7080 만화 주제가 #01</span>
+      <div class="hero-copy" id="heroCopy">
+        <div class="eyebrow"><span class="dot"></span><span id="heroKicker">만화방에서 지금 상영 중</span></div>
+        <h1><span class="ht-name" id="heroTitle">「만화방 창가에서」</span> <span class="ht-tag" id="heroTag">봄비 내리던 창가의 첫사랑</span></h1>
+        <p class="sub" id="heroSub">봄비가 내리던 오후, 연탄난로 곁의 작은 만화방. 한 권의 만화를 사이에 두고 나란히 앉았던 두 사람의 이야기입니다. “내가 가장 기다린 건 만화책이 아닌 너였어.”</p>
+        <div class="meta-row" id="heroMeta">
+          <span class="pill live">공개 중</span>
+          <b>윤보라 · 강철호</b><span class="sep">·</span><span>5분 27초</span><span class="sep">·</span><span>7080 만화 주제가 #04</span>
+        </div>
+        <div class="cta">
+          <button class="btn-play" id="heroPlay" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> <span id="heroPlayLabel">지금 재생</span>
+          </button>
+          <a class="btn-line" href="#lineup">라인업 보기</a>
+        </div>
       </div>
-      <div class="cta">
-        <button class="btn-play" data-open="01" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 지금 재생
-        </button>
-        <a class="btn-line" href="#lineup">라인업 보기</a>
+      <div class="hero-nav" id="heroNav" hidden>
+        <button class="hero-arrow" id="heroPrev" type="button" aria-label="이전 상영작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 3 6.5 11.9a.15.15 0 0 0 0 .2L15.4 21l1.6-1.5-7.8-7.6 7.8-7.4z"/></svg></button>
+        <div class="hero-dots" id="heroDots" role="group" aria-label="메인 상영작 선택"></div>
+        <button class="hero-arrow" id="heroNextArrow" type="button" aria-label="다음 상영작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3l-1.6 1.5 7.8 7.4-7.8 7.6L8.6 21l8.9-8.9a.15.15 0 0 0 0-.2z"/></svg></button>
+        <span class="hero-count" id="heroCount" aria-hidden="true">1 / 5</span>
       </div>
     </div>
-    <button class="next" data-open="04" type="button" aria-label="최신 공개 「만화방 창가에서」 12월 6일 공개">
-      <img src="./assets/images/thumb_04.jpg" alt="만화방 창가에서" width="104" height="62" decoding="async">
+    <button class="next" id="heroNextCard" type="button" aria-label="다음 상영작 「딱지대장 나가신다」 보기">
+      <img id="heroNextImg" src="./assets/images/thumb_03.jpg" alt="" width="104" height="62" decoding="async">
       <span class="nt">
-        <small>NEW · 12.06</small>
-        <b>만화방 창가에서</b>
-        <p>윤보라 · 강철호 듀엣 · 5분 27초</p>
+        <small id="heroNextSmall">NEXT · 12.04</small>
+        <b id="heroNextTitle">딱지대장 나가신다</b>
+        <p id="heroNextMeta">윤보라 · 5분 24초</p>
       </span>
     </button>
   </div>
@@ -1032,16 +1066,253 @@ function renderShowbar(){
   const liveLong = [...EPS, ...ADULT_EPS].filter(e => e.yt);
   const now = document.getElementById('sbNow');
   if (now) now.textContent = `공개 ${liveLong.length}편 · 쇼츠 ${SHORTS.length}편`;
-  const latest = liveLong.filter(e => !e.adult && e.published)
-    .sort((a, b) => (a.published < b.published ? 1 : -1))[0];
+  /* 성인 연재는 본편 상영 시간표에 올리지 않는다 */
+  const latest = liveLong.filter(e => e.cat !== 'adult' && e.published)
+    .sort(byLatest)[0];
   const lb = document.getElementById('sbLatest');
   if (lb && latest){
-    const d = (latest.release || '').replace('2026.', '');
-    lb.innerHTML = `<span class="k">${d || 'NEW'}</span> <b>「${latest.title}」</b> 공개`;
+    const k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = heroDate(latest) || 'NEW';
+    const b = document.createElement('b');
+    b.textContent = `「${latest.title}」`;
+    lb.textContent = '';
+    lb.append(k, document.createTextNode(' '), b, document.createTextNode(' 공개'));
   }
   if (!EPS.length){
     row.innerHTML = '<p class="empty">라인업 데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
   }
+}
+
+/* ---------- 홈 메인창 — 최신 공개작 자동 반영 + 자동 전환 ----------
+   data/episodes.json의 '공개된' 편을 최신순으로 HERO_MAX편 골라 히어로에 그립니다.
+   새 영상이 data에 들어오면 index.html을 고치지 않아도 첫 화면이 그 편으로 바뀝니다. */
+const HERO_MAX = 5;
+const HERO_EVERY = 7000; // 7초마다 다음 편으로
+
+const heroBox = document.getElementById('hero');
+const heroSlides = heroBox
+  ? EPS.filter(e => e.yt && e.cat !== 'adult' && !e.adult).sort(byLatest).slice(0, HERO_MAX)
+  : [];
+
+let heroAt = 0;
+let heroHold = false;
+let heroTimer = null;
+let heroSwapTimer = null;
+const heroEl = id => document.getElementById(id);
+
+/** 2026.12.06 / 2026-12-06T... → 12.06 */
+function heroDate(e){
+  const m = String(e.release || '').match(/(\d{4})[.\-](\d{2})[.\-](\d{2})/);
+  if (m) return `${m[2]}.${m[3]}`;
+  const p = String(e.published || '').match(/^\d{4}-(\d{2})-(\d{2})/);
+  return p ? `${p[1]}.${p[2]}` : '';
+}
+
+/** 5:27 → 5분 27초 */
+function durKo(d){
+  const m = String(d || '').match(/^(\d+):(\d{2})$/);
+  if (!m) return d || '';
+  const mi = Number(m[1]), s = Number(m[2]);
+  if (!mi) return `${s}초`;
+  return s ? `${mi}분 ${s}초` : `${mi}분`;
+}
+
+function heroSeries(e){
+  const no = String(e.no || '').trim();
+  if (!no) return e.series || '';
+  return /^\d+$/.test(no) ? `${e.series} #${no}` : `${e.series} · ${no}`;
+}
+
+/** 배경 후보 — 유튜브 최고화질부터, 로컬 스틸컷, 마지막은 기본 배경 */
+function heroImageUrls(e){
+  const urls = [];
+  if (e.yt){
+    urls.push(`https://i.ytimg.com/vi/${e.yt}/maxresdefault.jpg`);
+    urls.push(`https://i.ytimg.com/vi/${e.yt}/hq720.jpg`);
+    urls.push(`https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg`);
+  }
+  if (e.img) urls.push('./assets/images/' + e.img);
+  if (e.thumb && !/^https?:/i.test(e.thumb)) urls.push(e.thumb);
+  urls.push('./assets/images/still_01.jpg');
+  return urls;
+}
+
+/* 배경 두 장을 번갈아 채워 교차 페이드 */
+const heroBgs = [heroEl('heroBgA'), heroEl('heroBgB')];
+let heroBgFront = 0;
+let heroBgToken = 0;
+
+function heroPaintBg(e){
+  if (!heroBgs[0] || !heroBgs[1]) return;
+  const urls = heroImageUrls(e);
+  const back = heroBgs[1 - heroBgFront];
+  const front = heroBgs[heroBgFront];
+  const token = ++heroBgToken;
+  let i = 0;
+  const step = () => {
+    if (token !== heroBgToken || i >= urls.length) return;
+    back.onerror = () => { back.onerror = null; i += 1; step(); };
+    back.onload = () => {
+      if (token !== heroBgToken) return;
+      back.onload = back.onerror = null;
+      back.classList.add('on');
+      front.classList.remove('on');
+      heroBgFront = 1 - heroBgFront;
+    };
+    back.src = urls[i];
+  };
+  step();
+}
+
+function heroFill(e, i, n){
+  const kicker = heroEl('heroKicker');
+  if (kicker) kicker.textContent = e.cat === 'explain' ? '원본 만화 해설 · 지금 상영 중' : '만화방에서 지금 상영 중';
+
+  const title = heroEl('heroTitle');
+  if (title) title.textContent = '「' + (e.title || '') + '」';
+
+  const tag = heroEl('heroTag');
+  const line = String(e.note || '').trim();
+  if (tag){
+    tag.textContent = line.length > 46 ? line.slice(0, 45).trimEnd() + '…' : line;
+    tag.style.display = line ? '' : 'none';
+  }
+
+  const sub = heroEl('heroSub');
+  if (sub) sub.textContent = e.desc || '';
+
+  const meta = heroEl('heroMeta');
+  if (meta){
+    meta.textContent = '';
+    const pill = document.createElement('span');
+    pill.className = 'pill live';
+    pill.textContent = e.st || '공개 중';
+    meta.append(pill);
+    const items = [];
+    if (e.singer) items.push([e.singer, true]);
+    if (durKo(e.dur)) items.push([durKo(e.dur), false]);
+    if (heroSeries(e)) items.push([heroSeries(e), false]);
+    items.forEach(([text, strong], idx) => {
+      if (idx){
+        const sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.textContent = '·';
+        meta.append(sep);
+      }
+      const el = document.createElement(strong ? 'b' : 'span');
+      el.textContent = text;
+      meta.append(el);
+    });
+  }
+
+  const playLabel = heroEl('heroPlayLabel');
+  if (playLabel) playLabel.textContent = e.yt ? '지금 재생' : '정보 보기';
+
+  const count = heroEl('heroCount');
+  if (count) count.textContent = `${i + 1} / ${n}`;
+  const dots = heroEl('heroDots');
+  if (dots) Array.from(dots.children).forEach((d, k) => {
+    if (k === i) d.setAttribute('aria-current', 'true');
+    else d.removeAttribute('aria-current');
+  });
+
+  /* 오른쪽 카드 = 다음 상영작 */
+  const nx = heroSlides[(i + 1) % n];
+  const card = heroEl('heroNextCard');
+  if (card && nx){
+    card.setAttribute('aria-label', `다음 상영작 「${nx.title}」 보기`);
+    heroEl('heroNextSmall').textContent = 'NEXT · ' + (heroDate(nx) || '상영 중');
+    heroEl('heroNextTitle').textContent = nx.title;
+    heroEl('heroNextMeta').textContent = [nx.singer, durKo(nx.dur)].filter(Boolean).join(' · ');
+    const img = heroEl('heroNextImg');
+    const urls = heroImageUrls(nx).filter(u => !/still_01/.test(u));
+    let k = 0;
+    img.onerror = () => { k += 1; if (k < urls.length) img.src = urls[k]; else img.onerror = null; };
+    img.src = urls[0] || './assets/images/still_01.jpg';
+  }
+}
+
+function heroShow(i, opts = {}){
+  const n = heroSlides.length;
+  if (!n) return;
+  i = ((i % n) + n) % n;
+  const e = heroSlides[i];
+  heroAt = i;
+  heroPaintBg(e);
+  if (opts.instant){
+    heroFill(e, i, n);
+    return;
+  }
+  heroBox.classList.add('switching');
+  clearTimeout(heroSwapTimer);
+  heroSwapTimer = setTimeout(() => {
+    heroFill(e, i, n);
+    heroBox.classList.remove('switching');
+  }, 270);
+}
+
+function heroAuto(){
+  if (!heroBox || heroSlides.length < 2) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => {
+    if (heroHold || document.hidden) return;
+    if (document.body.classList.contains('locked')) return;
+    heroShow(heroAt + 1);
+  }, HERO_EVERY);
+}
+
+if (heroBox){
+  const dots = heroEl('heroDots');
+  if (dots) heroSlides.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hero-dot';
+    b.setAttribute('aria-label', `${i + 1}번째 상영작 — 「${e.title}」`);
+    b.addEventListener('click', ev => {
+      heroShow(i);
+      if (ev.detail) b.blur(); // 마우스로 누른 뒤엔 자동 전환을 다시 돌린다
+    });
+    dots.appendChild(b);
+  });
+
+  const nav = heroEl('heroNav');
+  if (nav) nav.hidden = heroSlides.length < 2;
+
+  const step = (ev, d) => { heroShow(heroAt + d); if (ev.detail) ev.currentTarget.blur(); };
+  if (heroEl('heroPrev')) heroEl('heroPrev').addEventListener('click', ev => step(ev, -1));
+  if (heroEl('heroNextArrow')) heroEl('heroNextArrow').addEventListener('click', ev => step(ev, 1));
+  if (heroEl('heroNextCard')) heroEl('heroNextCard').addEventListener('click', ev => step(ev, 1));
+  if (heroEl('heroPlay')) heroEl('heroPlay').addEventListener('click', () => {
+    const e = heroSlides[heroAt];
+    if (e) openEp(e);
+  });
+
+  /* 마우스를 올리거나 키보드 포커스가 들어오면 자동 전환을 잠시 멈춤 */
+  heroBox.addEventListener('mouseenter', () => { heroHold = true; });
+  heroBox.addEventListener('mouseleave', () => { heroHold = false; });
+  heroBox.addEventListener('focusin', () => { heroHold = true; });
+  heroBox.addEventListener('focusout', ev => { if (!heroBox.contains(ev.relatedTarget)) heroHold = false; });
+  heroBox.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowLeft') heroShow(heroAt - 1);
+    else if (ev.key === 'ArrowRight') heroShow(heroAt + 1);
+  });
+
+  /* 모바일 좌우 스와이프 */
+  let tx = 0, ty = 0;
+  heroBox.addEventListener('touchstart', ev => {
+    const t = ev.touches[0];
+    tx = t.clientX; ty = t.clientY;
+  }, { passive: true });
+  heroBox.addEventListener('touchend', ev => {
+    const t = ev.changedTouches[0];
+    const dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) heroShow(heroAt + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  if (heroSlides.length) heroShow(0, { instant: true });
+  heroAuto();
 }
 
 render('all');
