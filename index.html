@@ -1437,7 +1437,9 @@ function heroShow(i, opts = {}){
 
 function heroAuto(){
   if (!heroBox || heroSlides.length < 2) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* 애니메이션 최소화 설정(OS '애니메이션 효과 끄기')에서는 자동 전환 자체를 꺼 두었더니
+     PC에서 메인 슬라이드가 아예 넘어가지 않았다. 이제는 전환을 계속 돌리되,
+     아래 CSS(@media prefers-reduced-motion)가 교차 페이드를 없애므로 화면은 즉시 바뀐다. */
   clearInterval(heroTimer);
   heroTimer = setInterval(() => {
     if (heroHold || document.hidden) return;
@@ -1472,9 +1474,17 @@ if (heroBox){
     if (e) openEp(e);
   });
 
-  /* 마우스를 올리거나 키보드 포커스가 들어오면 자동 전환을 잠시 멈춤 */
-  heroBox.addEventListener('mouseenter', () => { heroHold = true; });
-  heroBox.addEventListener('mouseleave', () => { heroHold = false; });
+  /* 마우스가 '누를 수 있는 곳'(재생 버튼·라인업 링크·좌우 화살표·점·다음 상영작 카드)에
+     올라와 있을 때만 자동 전환을 잠시 멈춘다.
+     히어로 영역 전체(PC 화면의 대부분)에 mouseenter를 걸면 커서가 화면 가운데에
+     놓여 있기만 해도 7초 자동 전환이 계속 멈춰 있었다. */
+  const heroPauseTargets = document.querySelectorAll(
+    '#hero .cta > *, #hero .hero-nav, #hero .next'
+  );
+  heroPauseTargets.forEach(el => {
+    el.addEventListener('mouseenter', () => { heroHold = true; });
+    el.addEventListener('mouseleave', () => { heroHold = false; });
+  });
   heroBox.addEventListener('focusin', () => { heroHold = true; });
   heroBox.addEventListener('focusout', ev => { if (!heroBox.contains(ev.relatedTarget)) heroHold = false; });
   heroBox.addEventListener('keydown', ev => {
