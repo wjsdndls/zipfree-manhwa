@@ -98,6 +98,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,12,.9)
 /* ---------- views ---------- */
 .view{display:none;padding-top:var(--header-h)}
 .view.active{display:flex;flex-direction:column;animation:vfade .28s ease-out}
+/* 홈은 히어로 + 상영 시간표로 첫 화면(100svh)을 채우고, 푸터는 그 아래 스크롤에 붙는다 */
+.view[data-view="home"].active{min-height:100svh}
 @keyframes vfade{from{opacity:.4}to{opacity:1}}
 .view-pad{padding-block:34px 60px;width:100%}
 @media (min-width:901px){
@@ -214,6 +216,11 @@ h1 .ht-tag{display:block;color:var(--red);margin-top:2px}
 .scard b{display:block;margin-top:8px;font-size:12.5px;font-weight:800;line-height:1.35;color:#E7EAF0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .scard span.hk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;color:var(--muted);line-height:1.42;margin-top:2px}
 .view-hint{margin-top:26px;font-size:12px;color:#6F7787;display:flex;align-items:center;gap:8px}
+/* 쇼츠 탭 — 라인업 안에서 세로 카드로 한눈에 */
+.row.as-shorts{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:20px 16px}
+.thumb.short{aspect-ratio:9/16}
+.thumb.short img{object-fit:cover}
+.card .cmeta .cat.shorts-cat{color:#FF7386}
 
 /* ---------- characters ---------- */
 .char-grid{display:grid;grid-template-columns:1fr;gap:20px}
@@ -303,6 +310,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .mb button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .media{aspect-ratio:16/9;background:#000;position:relative}
 .media.poster-mode{aspect-ratio:auto;height:min(44vh,400px)}
+.media.short-mode{aspect-ratio:9/16;height:min(70vh,660px);width:auto;max-width:100%;margin:0 auto}
+.modal-in.is-short{max-width:520px}
 .media iframe{width:100%;height:100%;border:0;display:block}
 .media .poster{position:absolute;inset:0;overflow:hidden}
 .media .poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.9)}
@@ -426,6 +435,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .mfacts dt{padding-top:0}
   .media{aspect-ratio:16/10}
   .media.poster-mode{height:min(42vh,340px)}
+  .media.short-mode{aspect-ratio:9/16;height:min(64vh,560px)}
+  .row.as-shorts{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 12px}
 }
 @media (min-width:620px) and (max-width:900px){
   .row{grid-template-columns:1fr 1fr}
@@ -536,6 +547,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
         <button class="tab" role="tab" aria-selected="true" data-cat="all">전체 <span class="cnt">7</span></button>
         <button class="tab" role="tab" aria-selected="false" data-cat="song">7080 만화 주제가 <span class="cnt">5</span></button>
         <button class="tab" role="tab" aria-selected="false" data-cat="explain">희귀만화 시대 해설 <span class="cnt">2</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="shorts">한 컷 쇼츠 <span class="cnt">13</span></button>
       </div>
     </div>
     <div class="row" id="row" role="tabpanel" aria-live="polite"></div>
@@ -701,7 +713,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 </section>
 </main>
 
-<footer id="ftr" hidden>
+<footer id="ftr">
   <div class="wrap">
     <div class="foot">
       <div class="about">
@@ -792,7 +804,6 @@ function epImage(e){
 const VIEWS = ['home', 'lineup', 'people', 'archive', 'about', 'adult'];
 const views = Array.from(document.querySelectorAll('.view'));
 const navLinks = Array.from(document.querySelectorAll('.menu a'));
-const footer = document.getElementById('ftr');
 const bars = document.getElementById('bars');
 
 function animateBars(){
@@ -811,7 +822,6 @@ function showView(name, opts = {}){
     else a.removeAttribute('aria-current');
   });
   document.body.dataset.view = name;
-  footer.hidden = name !== 'about';
   document.title = (name === 'home' ? '' : ({
     lineup: '상영작 라인업 · ',
     people: '만화방 가수 · ',
@@ -838,6 +848,7 @@ addEventListener('hashchange', route);
 /* ---------- lineup ---------- */
 const row = document.getElementById('row');
 const tabs = Array.from(document.querySelectorAll('.tab'));
+const shortsBlock = document.querySelector('#lineup .shorts-block');
 
 function cardHTML(e){
   const src = epImage(e);
@@ -855,8 +866,35 @@ function cardHTML(e){
     <p>${[e.singer, e.note].filter(Boolean).join(' · ')}</p>`;
 }
 
+function shortCardHTML(x){
+  return `
+    <div class="thumb short">
+      <img src="${ytPortrait(x.id)}" alt="" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${ytFallback(x.id)}'">
+    </div>
+    <div class="cmeta"><span class="pill live">공개 중</span><span class="cat shorts-cat">한 컷 쇼츠</span></div>
+    <h3>${x.work || ''}</h3>
+    <p>${x.hook || ''}</p>`;
+}
+
 function render(cat){
   row.innerHTML = '';
+  const isShorts = cat === 'shorts';
+  row.classList.toggle('as-shorts', isShorts);
+  /* 전체 탭에서만 하단 쇼츠 줄을 보여 주고, 쇼츠 탭에서는 위 목록으로만 보여 준다 */
+  if (shortsBlock) shortsBlock.hidden = cat !== 'all';
+  if (isShorts){
+    SHORTS.forEach(x => {
+      const b = document.createElement('button');
+      b.className = 'card';
+      b.type = 'button';
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-label', `${x.work} — ${x.hook}, 쇼츠 재생`);
+      b.innerHTML = shortCardHTML(x);
+      b.addEventListener('click', () => openShort(x));
+      row.appendChild(b);
+    });
+    return;
+  }
   EPS.filter(e => cat === 'all' || e.cat === cat).forEach(e => {
     const b = document.createElement('button');
     b.className = 'card';
@@ -871,7 +909,9 @@ function render(cat){
 
 tabs.forEach(t => {
   const c = t.dataset.cat;
-  const n = c === 'all' ? EPS.length : EPS.filter(e => e.cat === c).length;
+  const n = c === 'all' ? EPS.length
+    : c === 'shorts' ? SHORTS.length
+    : EPS.filter(e => e.cat === c).length;
   const el = t.querySelector('.cnt');
   if (el) el.textContent = n;
 });
@@ -883,6 +923,7 @@ tabs.forEach(t => t.addEventListener('click', () => {
 
 /* ---------- modal ---------- */
 const modal = document.getElementById('modal');
+const modalIn = modal.querySelector('.modal-in');
 const mMedia = document.getElementById('mMedia');
 let lastFocus = null;
 
@@ -891,6 +932,8 @@ function openByNo(no){ const e = findEp(no); if (e) openEp(e); }
 
 function openEp(e){
   lastFocus = document.activeElement;
+  modalIn.classList.remove('is-short');
+  mMedia.classList.remove('short-mode');
   document.getElementById('mSeries').textContent = e.series + ' · ' + e.no;
   document.getElementById('mH').textContent = '「' + e.title + '」';
 
@@ -926,10 +969,35 @@ function close(){
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('locked');
   mMedia.innerHTML = '';
+  mMedia.classList.remove('short-mode');
+  modalIn.classList.remove('is-short');
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
 document.getElementById('mClose').addEventListener('click', close);
+
+/* 한 컷 쇼츠 — 모달에서 세로 영상 그대로 재생 */
+function openShort(x){
+  lastFocus = document.activeElement;
+  modalIn.classList.add('is-short');
+  mMedia.classList.add('short-mode');
+  document.getElementById('mSeries').textContent = '한 컷 쇼츠 · SHORTS';
+  document.getElementById('mH').textContent = '「' + (x.work || '') + '」';
+  document.getElementById('mMeta').textContent = '한 컷 쇼츠';
+  document.getElementById('mDesc').textContent = x.hook || '';
+  document.getElementById('mDt1').textContent = '작품';
+  document.getElementById('mDt2').textContent = '영상';
+  document.getElementById('mSrc').textContent = x.work || '';
+  document.getElementById('mNote').textContent = '유튜브 쇼츠 · 세로 9:16 한 컷';
+  mMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${x.id}?rel=0&modestbranding=1" title="「${x.work}」 쇼츠 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  const actions = document.getElementById('mActions');
+  actions.innerHTML = `<a class="primary" href="https://www.youtube.com/shorts/${x.id}" target="_blank" rel="noopener">유튜브 쇼츠에서 보기 ↗</a>
+     <a class="ghost" href="https://www.youtube.com/playlist?list=${PLAY.shorts}" target="_blank" rel="noopener">쇼츠 재생목록</a>`;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  document.getElementById('mClose').focus();
+}
 modal.addEventListener('click', ev => { if (ev.target === modal) close(); });
 modal.addEventListener('click', ev => { if (ev.target.closest('[data-close]')) close(); });
 document.addEventListener('keydown', ev => {
