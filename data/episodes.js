@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-07T10:28:53.064Z",
+  "updated": "2026-12-07T23:59:45.094Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -233,6 +233,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "FdTdcStIkdU",
+      "work": "바람을 가르는 검",
+      "hook": "목검 한 번에 두목의 칼이 하늘로",
+      "title": "'바람을 가르는 검' | 강철호 | 목검 한 번에 두목의 칼이 하늘로 #shorts #강철호",
+      "published": "2026-12-07T13:00:34+00:00"
+    },
     {
       "id": "uIHPeX5hnnE",
       "work": "바람을 가르는 검",
