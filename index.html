@@ -358,6 +358,34 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .gb-empty{margin:0;padding:26px 18px;text-align:center;font-size:13.5px;color:#DCC9A6;border:1px dashed rgba(245,181,68,.45);border-radius:12px;background:rgba(245,181,68,.05)}
 .gb-more{display:block;margin:12px auto 0;border:1px solid rgba(245,181,68,.5);background:rgba(245,181,68,.08);color:var(--gb-soft);font-size:12.5px;font-weight:800;padding:10px 18px;border-radius:9px;cursor:pointer}
 .gb-more:hover{background:rgba(245,181,68,.18);border-color:var(--gb);color:#FFF3DC}
+/* 방문자 댓글 — 글 카드 아래 */
+.gb-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.gb-cbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(245,181,68,.45);background:rgba(245,181,68,.07);color:#F6D9A4;font:inherit;font-size:12px;font-weight:800;padding:7px 13px;border-radius:999px;cursor:pointer;line-height:1;transition:background .16s,border-color .16s,color .16s}
+.gb-cbtn:hover{background:rgba(245,181,68,.18);border-color:var(--gb);color:#FFF3DC}
+.gb-cbtn:focus-visible{outline:2px solid var(--gb);outline-offset:2px}
+.gb-cbtn .n{font-variant-numeric:tabular-nums;color:#FFD07A}
+.gb-comments{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(245,181,68,.26);display:flex;flex-direction:column;gap:10px}
+.gb-comments:empty{display:none}
+.gb-comment{padding-left:11px;border-left:2px solid rgba(245,181,68,.32)}
+.gb-ctop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.gb-ctop b{font-size:12.5px;font-weight:800;color:#FFE2B0}
+.gb-ctop time{font-size:10.5px;color:#A99C86;font-variant-numeric:tabular-nums}
+.gb-ctext{margin:3px 0 0;font-size:13px;color:#DFE4ED;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.gb-cform{margin-top:12px;padding:13px 14px;border:1px solid rgba(245,181,68,.3);border-radius:10px;background:rgba(245,181,68,.05)}
+.gb-cform[hidden]{display:none}
+.gb-cform input,.gb-cform textarea{width:100%;background:#1B1D26;border:1px solid rgba(245,181,68,.26);border-radius:8px;color:#fff;font:inherit;font-size:13px;padding:9px 11px;line-height:1.55}
+.gb-cform input{max-width:240px;margin-bottom:8px}
+.gb-cform textarea{resize:vertical;min-height:64px}
+.gb-cform input:focus,.gb-cform textarea:focus{outline:none;border-color:var(--gb);background:#21232D;box-shadow:0 0 0 3px rgba(245,181,68,.18)}
+.gb-cform input::placeholder,.gb-cform textarea::placeholder{color:#8E95A6}
+.gb-cfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.gb-cfoot .gb-csubmit{background:linear-gradient(180deg,#FFD07A,#EE9C1C);color:var(--gb-ink);font:inherit;font-weight:900;font-size:12.5px;padding:9px 18px;border:0;border-radius:8px;cursor:pointer;box-shadow:0 8px 18px rgba(245,181,68,.26)}
+.gb-cfoot .gb-csubmit:hover{filter:brightness(1.06)}
+.gb-cfoot .gb-csubmit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gb-cfoot .gb-csubmit:disabled{opacity:.6;cursor:default;box-shadow:none}
+.gb-cmsg{font-size:11.5px;color:#FFC0C8}
+.gb-cmsg.ok{color:#7FEBD1}
+.gb-cnote{margin:6px 0 0;font-size:10.5px;color:#A3AAB8;line-height:1.5}
 @media(max-width:820px){.gb-wrap{grid-template-columns:1fr}}
 @media(max-width:420px){.menu a[data-nav="guestbook"]::before{width:5px;height:5px;margin-right:4px}.gb-form{padding:18px 16px 14px}.gb-form .primary{width:100%;justify-content:center}}
 /* 좁은 화면에서 메뉴가 두 줄이 되면 헤더가 고정 높이보다 커져 섹션 머리가 헤더에 가린다 — 방명록만 높이 보정 */
@@ -787,7 +815,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <div>
         <span class="lbl">GUESTBOOK</span>
         <h2>만화방 방명록</h2>
-        <p>한 줄 인사도 좋습니다. 남겨 주신 글은 승인 없이 바로 이 자리에 올라갑니다.</p>
+        <p>한 줄 인사도 좋습니다. 남겨 주신 글은 승인 없이 바로 이 자리에 올라갑니다. 다른 분 글에는 💬 댓글로 말을 걸어 보세요.</p>
       </div>
     </div>
     <div class="gb-wrap">
@@ -808,7 +836,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
           <button class="primary" type="submit" id="gbSubmit">남기기</button>
           <span class="gb-msg" id="gbMsg" role="status" aria-live="polite"></span>
         </div>
-        <p class="gb-note">욕설·광고·개인정보가 담긴 글은 예고 없이 지울 수 있습니다. 같은 IP에서는 30초에 한 번만 남길 수 있습니다.</p>
+        <p class="gb-note">댓글은 각 글 아래 💬 버튼으로 달 수 있습니다(300자까지). 욕설·광고·개인정보가 담긴 글·댓글은 예고 없이 지울 수 있고, 같은 IP에서는 30초에 한 번만 남길 수 있습니다.</p>
       </form>
       <div class="gb-side">
         <ul class="gb-list" id="gbList" aria-live="polite"></ul>
@@ -1575,6 +1603,7 @@ const SITE_API_READY = !SITE_API.includes('PLACEHOLDER');
   const GB_API = SITE_API + '/api/guestbook';
   let oldestId = '';
   let loading = false;
+  let lastName = '';
 
   const pad2 = n => String(n).padStart(2, '0');
   function fmtDate(iso) {
@@ -1583,6 +1612,26 @@ const SITE_API_READY = !SITE_API.includes('PLACEHOLDER');
     const k = new Date(d.getTime() + 9 * 3600 * 1000);
     return k.getUTCFullYear() + '.' + pad2(k.getUTCMonth() + 1) + '.' + pad2(k.getUTCDate()) +
       ' ' + pad2(k.getUTCHours()) + ':' + pad2(k.getUTCMinutes());
+  }
+
+  function commentNode(c) {
+    const li = document.createElement('li');
+    li.className = 'gb-comment';
+    li.dataset.id = c.id || '';
+    const top = document.createElement('div');
+    top.className = 'gb-ctop';
+    const who = document.createElement('b');
+    who.textContent = c.name || '만화방 손님';
+    const when = document.createElement('time');
+    const at = c.createdAt || c.created_at || '';
+    if (at) when.dateTime = at;
+    when.textContent = fmtDate(at);
+    top.append(who, when);
+    const txt = document.createElement('p');
+    txt.className = 'gb-ctext';
+    txt.textContent = c.text || '';
+    li.append(top, txt);
+    return li;
   }
 
   function itemNode(item, isNew) {
@@ -1611,6 +1660,121 @@ const SITE_API_READY = !SITE_API.includes('PLACEHOLDER');
       box.append(rb, rp);
       li.append(box);
     }
+
+    /* ----- 방문자 댓글 ----- */
+    const commentList = document.createElement('ul');
+    commentList.className = 'gb-comments';
+    (Array.isArray(item.comments) ? item.comments : []).forEach(c => commentList.appendChild(commentNode(c)));
+
+    const acts = document.createElement('div');
+    acts.className = 'gb-acts';
+    const cbtn = document.createElement('button');
+    cbtn.type = 'button';
+    cbtn.className = 'gb-cbtn';
+    cbtn.setAttribute('aria-expanded', 'false');
+    paintCommentBtn();
+    acts.append(cbtn);
+
+    const cform = document.createElement('form');
+    cform.className = 'gb-cform';
+    cform.hidden = true;
+    cform.autocomplete = 'off';
+
+    const cname = document.createElement('input');
+    cname.type = 'text';
+    cname.maxLength = 20;
+    cname.placeholder = '닉네임 (비우면 만화방 손님)';
+    cname.setAttribute('aria-label', '댓글 닉네임 (20자까지)');
+
+    const ctext = document.createElement('textarea');
+    ctext.rows = 2;
+    ctext.maxLength = 300;
+    ctext.placeholder = '이 글에 댓글 남기기 (300자까지)';
+    ctext.setAttribute('aria-label', '댓글 내용 (300자까지)');
+
+    const cfoot = document.createElement('div');
+    cfoot.className = 'gb-cfoot';
+    const csubmit = document.createElement('button');
+    csubmit.type = 'submit';
+    csubmit.className = 'gb-csubmit';
+    csubmit.textContent = '댓글 남기기';
+    const cmsg = document.createElement('span');
+    cmsg.className = 'gb-cmsg';
+    cmsg.setAttribute('role', 'status');
+    cmsg.setAttribute('aria-live', 'polite');
+    cfoot.append(csubmit, cmsg);
+
+    const chpWrap = document.createElement('div');
+    chpWrap.className = 'gb-hp';
+    chpWrap.setAttribute('aria-hidden', 'true');
+    const chp = document.createElement('input');
+    chp.type = 'text';
+    chp.tabIndex = -1;
+    chp.autocomplete = 'off';
+    chpWrap.append(chp);
+
+    cform.append(cname, ctext, cfoot, chpWrap);
+    li.append(acts, commentList, cform);
+
+    function paintCommentBtn() {
+      const n = commentList.children.length;
+      cbtn.textContent = '';
+      cbtn.append(document.createTextNode('💬 ' + (n > 0 ? '댓글 ' : '댓글 달기')));
+      if (n > 0) {
+        const num = document.createElement('span');
+        num.className = 'n';
+        num.textContent = String(n);
+        cbtn.append(document.createTextNode(' ('), num, document.createTextNode(')'));
+      }
+    }
+
+    cbtn.addEventListener('click', () => {
+      const willOpen = cform.hidden;
+      cform.hidden = !willOpen;
+      cbtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen) {
+        if (!cname.value) cname.value = lastName || nameEl.value.trim();
+        ctext.focus();
+      }
+    });
+
+    cform.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const text = ctext.value.trim();
+      if (!text) {
+        cmsg.textContent = '댓글 내용을 적어 주세요.';
+        cmsg.classList.remove('ok');
+        ctext.focus();
+        return;
+      }
+      csubmit.disabled = true;
+      cmsg.textContent = '남기는 중…';
+      cmsg.classList.add('ok');
+      try {
+        const res = await fetch(GB_API + '/' + encodeURIComponent(item.id) + '/comment', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: cname.value.trim(), text, site: chp.value }),
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error((data && data.message) || '댓글을 남기지 못했습니다.');
+        if (data.comment) {
+          commentList.appendChild(commentNode(data.comment));
+          paintCommentBtn();
+          if (data.comment.name && data.comment.name !== '만화방 손님') lastName = data.comment.name;
+        }
+        ctext.value = '';
+        cmsg.textContent = '댓글을 남겼습니다.';
+        cmsg.classList.add('ok');
+      } catch (err) {
+        cmsg.textContent = err.message || '잠시 뒤 다시 시도해 주세요.';
+        cmsg.classList.remove('ok');
+      } finally {
+        csubmit.disabled = false;
+      }
+    });
+
     return li;
   }
 

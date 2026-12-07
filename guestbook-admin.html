@@ -31,6 +31,16 @@ li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:
 .reply{margin-top:10px;padding:9px 11px;border-left:2px solid rgba(53,224,192,.55);background:rgba(53,224,192,.06);font-size:12.5px;color:#C9D1DC;white-space:pre-wrap}
 .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .acts button{font-size:12px;padding:7px 12px}
+.cbox{margin-top:13px;border-top:1px dashed rgba(255,255,255,.14);padding-top:11px}
+.chead{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#9BA2B2;margin-bottom:8px}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.citem{background:#0F1118;border:1px solid rgba(255,255,255,.09);border-left:2px solid rgba(245,181,68,.45);border-radius:8px;padding:9px 11px;display:flex;gap:10px;align-items:flex-start}
+.citem .cmain{flex:1;min-width:0}
+.citem b{font-size:12.5px;color:#F0E3C8}
+.citem time{font-size:10.5px;color:#7D8493;margin-left:7px}
+.citem p{margin:3px 0 0;font-size:12.5px;color:#C9D1DC;white-space:pre-wrap;word-break:break-word}
+.citem button{font-size:11px;padding:5px 10px;flex:0 0 auto}
+.cempty{font-size:11.5px;color:#7D8493;margin:0}
 .replybox{display:none;margin-top:10px;gap:8px;flex-direction:column}
 .replybox.open{display:flex}
 .replybox textarea{min-height:74px;resize:vertical}
@@ -40,7 +50,7 @@ li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:
 <body>
 <div class="wrap">
   <h1>방명록 관리</h1>
-  <p class="lead">우인 님 전용 화면입니다. 관리자 비밀번호를 넣으면 글을 지우거나 답글을 달 수 있습니다.</p>
+  <p class="lead">우인 님 전용 화면입니다. 관리자 비밀번호를 넣으면 글을 지우거나 답글을 달 수 있고, 방문자 댓글은 하나씩 따로 지울 수 있습니다.</p>
 
   <div class="bar">
     <input id="key" type="password" placeholder="관리자 비밀번호" autocomplete="off" style="flex:1 1 240px">
@@ -91,6 +101,51 @@ function itemNode(item){
     const rp = document.createElement('div'); rp.className = 'reply'; rp.textContent = item.reply;
     li.append(rp);
   }
+
+  const comments = Array.isArray(item.comments) ? item.comments : [];
+  const cbox = document.createElement('div'); cbox.className = 'cbox';
+  const chead = document.createElement('div'); chead.className = 'chead';
+  const ul = document.createElement('ul'); ul.className = 'clist';
+  cbox.append(chead, ul);
+  if (!comments.length) {
+    const none = document.createElement('li'); none.className = 'cempty'; none.textContent = '아직 방문자 댓글이 없습니다.';
+    ul.append(none);
+  }
+  li.append(cbox);
+  const paintHead = () => { chead.textContent = `방문자 댓글 ${ul.querySelectorAll('.citem').length}개`; };
+  paintHead();
+
+  comments.forEach(c => {
+    const cli = document.createElement('li'); cli.className = 'citem';
+    const cmain = document.createElement('div'); cmain.className = 'cmain';
+    const cb = document.createElement('b'); cb.textContent = c.name || '만화방 손님';
+    const ctime = document.createElement('time'); ctime.textContent = fmt(c.createdAt || c.created_at);
+    const cp = document.createElement('p'); cp.textContent = c.text || '';
+    cmain.append(cb, ctime, cp);
+    const cdel = document.createElement('button');
+    cdel.type = 'button'; cdel.className = 'danger'; cdel.textContent = '댓글 삭제';
+    cli.append(cmain, cdel);
+    ul.append(cli);
+
+    cdel.addEventListener('click', async () => {
+      if (!confirm(`「${c.name || '만화방 손님'}」 님의 댓글을 지울까요?`)) return;
+      cdel.disabled = true;
+      try {
+        const res = await fetch(`${API}/${item.id}/comment/${c.id}`, {
+          method: 'DELETE',
+          headers: { 'X-Admin-Key': adminKey() }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'fail');
+        cli.remove();
+        paintHead();
+        msg('댓글을 지웠습니다.', true);
+      } catch (e) {
+        msg('댓글을 지우지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
+        cdel.disabled = false;
+      }
+    });
+  });
 
   const acts = document.createElement('div'); acts.className = 'acts';
   const replyBtn = document.createElement('button');
