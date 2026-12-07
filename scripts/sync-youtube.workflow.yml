@@ -44,9 +44,12 @@ jobs:
           fi
           git config user.name 'zipfree 추억의 만화방 sync'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          SUMMARY=$(grep -E '^  \+ ' run.log | head -6 | sed 's/^  + //' | tr '\n' '·')
-          MSG="🔄 유튜브 자동 연동 — ${SUMMARY:0:170}"
-          [ -z "$SUMMARY" ] && MSG="🔄 유튜브 자동 연동 — 목록 갱신"
+          SUMMARY=$(awk '/^  \+ /{sub(/^  \+ /,""); s = s (s ? " · " : "") $0} END{print s}' run.log | cut -c1-170)
+          if [ -z "$SUMMARY" ]; then
+            MSG="🔄 유튜브 자동 연동 — 목록 갱신"
+          else
+            MSG="🔄 유튜브 자동 연동 — $SUMMARY"
+          fi
           git add data/episodes.json data/episodes.js
           git commit -m "$MSG"
           git push
