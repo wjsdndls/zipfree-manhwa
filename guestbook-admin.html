@@ -113,7 +113,6 @@ function itemNode(item){
   }
   li.append(cbox);
   const paintHead = () => { chead.textContent = `방문자 댓글 ${ul.querySelectorAll('.citem').length}개`; };
-  paintHead();
 
   comments.forEach(c => {
     const cli = document.createElement('li'); cli.className = 'citem';
@@ -139,6 +138,12 @@ function itemNode(item){
         if (!res.ok || !data.ok) throw new Error(data.error || 'fail');
         cli.remove();
         paintHead();
+        if (!ul.querySelector('.citem')) {
+          const none = document.createElement('li');
+          none.className = 'cempty';
+          none.textContent = '아직 방문자 댓글이 없습니다.';
+          ul.append(none);
+        }
         msg('댓글을 지웠습니다.', true);
       } catch (e) {
         msg('댓글을 지우지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
@@ -146,6 +151,7 @@ function itemNode(item){
       }
     });
   });
+  paintHead();
 
   const acts = document.createElement('div'); acts.className = 'acts';
   const replyBtn = document.createElement('button');
