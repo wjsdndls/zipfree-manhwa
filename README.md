@@ -12,6 +12,7 @@
 편 목록은 `data/episodes.json` 하나가 원본입니다. 사이트는 이 파일을 그대로 담은 `data/episodes.js`를 읽어 그립니다.
 
 - `.github/workflows/sync-youtube.yml` 이 **30분마다** 유튜브 공개 RSS(API 키 불필요)를 확인합니다.
+  (같은 내용의 사본이 `scripts/sync-youtube.workflow.yml` 에 있습니다. GitHub 웹에서 직접 올릴 때 이 파일을 열어 복사하면 됩니다.)
 - 채널(`UCzeNqnL3yfcC_aLL22JwQkw`) 피드 + 재생목록 3개(주제가 `PLfmESz-vyNE4` · 해설 `PLeDBJYcfOM8E` · 쇼츠 `PLaZfE3ETOxh0`)를 함께 읽어,
   - 가로 영상은 **7080 만화 주제가 / 희귀만화 시대 해설 / 성인 만화방**으로 나누어 편 목록에 더하고,
   - 세로·`#shorts` 영상은 라인업 아래 **한 컷 쇼츠** 줄에 더합니다.
