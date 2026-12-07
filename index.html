@@ -360,6 +360,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .gb-more:hover{background:rgba(245,181,68,.18);border-color:var(--gb);color:#FFF3DC}
 @media(max-width:820px){.gb-wrap{grid-template-columns:1fr}}
 @media(max-width:420px){.menu a[data-nav="guestbook"]::before{width:5px;height:5px;margin-right:4px}.gb-form{padding:18px 16px 14px}.gb-form .primary{width:100%;justify-content:center}}
+/* 좁은 화면에서 메뉴가 두 줄이 되면 헤더가 고정 높이보다 커져 섹션 머리가 헤더에 가린다 — 방명록만 높이 보정 */
+@media(max-width:480px){#guestbook{padding-top:calc(var(--header-h) + 30px)}}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;background:rgba(5,6,9,.9);backdrop-filter:blur(8px);z-index:100;display:none;padding:clamp(12px,4vh,44px) clamp(12px,4vw,40px);overflow:auto}
