@@ -2,9 +2,34 @@
 
 `zipfree 추억의 만화방`(유튜브)의 홈페이지입니다. 7080 만화 주제가와 50~80년대 희귀만화 시대 해설을 한 화면에 모았습니다.
 
-- 주소: https://wjsdndls.github.io/zipfree-manhwa/
-- 구성: `index.html` 한 장 + `assets/`(이미지·공유 카드) + `favicon.svg`
+- 주소: https://manhwa.zipfree.net/
+- 구성: `index.html` 한 장 + `data/`(편 목록) + `assets/`(이미지·공유 카드) + `favicon.svg`
 - 화면: 상단 메뉴 6개(홈 / 상영작 라인업 / 만화방 가수 / 원본 아카이브 / 원칙 / 성인 만화방)로 전환되는 멀티 뷰. 주소 해시(`#home`, `#lineup`, `#people`, `#archive`, `#about`, `#adult`)로 바로 열 수 있고 뒤로가기도 동작합니다.
-- 수정 방법: `index.html`의 `EPS` 배열에 편을 추가하고 `assets/images/`에 같은 이름의 스틸컷을 넣은 뒤 커밋하면 됩니다. 공개된 편은 `yt`에 유튜브 영상 ID를, 공개 전 편은 `null`을 둡니다.
-- 성인 만화방(B급 성인 연재관): `#adult` 화면은 만 19세 확인창을 먼저 띄웁니다. 확인은 `sessionStorage`의 `mh_adult_ok`에 저장되어 브라우저 탭을 닫을 때까지 유지됩니다. 연재는 `ADULT_EPS` 배열에 넣고, 공개되면 `yt`에 유튜브 ID만 채우면 카드 배지가 `공개 중`으로 바뀌고 기존 상영관과 같은 모달에서 바로 재생됩니다.
 - 원작 인용 원칙: 한 편에 3~4컷, 해설 80% 이상, 출처 표기.
+
+## 편 목록과 유튜브 자동 연동
+
+편 목록은 `data/episodes.json` 하나가 원본입니다. 사이트는 이 파일을 그대로 담은 `data/episodes.js`를 읽어 그립니다.
+
+- `.github/workflows/sync-youtube.yml` 이 **30분마다** 유튜브 공개 RSS(API 키 불필요)를 확인합니다.
+- 채널(`UCzeNqnL3yfcC_aLL22JwQkw`) 피드 + 재생목록 3개(주제가 `PLfmESz-vyNE4` · 해설 `PLeDBJYcfOM8E` · 쇼츠 `PLaZfE3ETOxh0`)를 함께 읽어,
+  - 가로 영상은 **7080 만화 주제가 / 희귀만화 시대 해설 / 성인 만화방**으로 나누어 편 목록에 더하고,
+  - 세로·`#shorts` 영상은 라인업 아래 **한 컷 쇼츠** 줄에 더합니다.
+- 새 영상은 `thumb`(유튜브 썸네일)만 붙여 자동 등록됩니다. 전용 스틸컷을 쓰려면 `assets/images/`에 그림을 넣고 `img`에 파일명을 적으면 그쪽이 우선합니다.
+- **손으로 쓴 항목은 덮어쓰지 않습니다.** `source: "manual"` 항목의 제목·설명·번호·분류는 그대로 두고, 공개 예정(`status: "soon"`) 항목의 영상이 실제로 올라오면 `yt`·공개일만 채워 `공개 중`으로 바꿉니다.
+- 새로 자동 등록된 편은 `no`가 비어 있습니다. 편 번호는 사람이 정하는 값이라 자동으로 매기지 않습니다.
+
+### 손으로 고칠 때
+
+```bash
+# data/episodes.json 수정 후
+node scripts/sync-youtube.mjs --build      # → data/episodes.js 재생성
+node scripts/sync-youtube.mjs --dry-run    # RSS 확인만 (파일 안 씀)
+node scripts/sync-youtube.mjs              # 실제 동기화
+```
+
+`data/episodes.js`는 자동 생성 파일이라 직접 고치지 마세요.
+
+## 성인 만화방
+
+`#adult` 화면은 만 19세 확인창을 먼저 띄웁니다. 확인은 `sessionStorage`의 `mh_adult_ok`에 저장되어 브라우저 탭을 닫을 때까지 유지됩니다. 연재는 `data/episodes.json`의 `adultEps`에 들어가고, 유튜브 ID(`yt`)가 있으면 카드 배지가 `공개 중`으로 바뀌어 기존 상영관과 같은 모달에서 바로 재생됩니다. 제목에 `303호`·`성인`·`고시방`이 들어간 새 영상은 자동 연동이 이곳으로 넣습니다.

@@ -178,6 +178,24 @@ h1 span{color:var(--red)}
 .card h3 .no{color:#7C8495;font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
 .card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
 .empty{padding:40px 0;color:var(--muted);font-size:14px}
+
+/* ---------- shorts strip ---------- */
+.shorts-block{margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
+.shorts-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.shorts-h .lbl{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--red)}
+.shorts-h h3{margin:0;font-size:16px;font-weight:900;letter-spacing:-.01em}
+.shorts-h .n{font-size:12px;font-weight:800;color:#7E8697}
+.shorts-h .more{margin-left:auto;font-size:12px;font-weight:800;color:#fff;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px}
+.shorts-h .more:hover{color:var(--teal);border-color:var(--teal)}
+.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:14px}
+.scard{display:block;min-width:0;color:inherit}
+.scard:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:10px}
+.simg{position:relative;display:block;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.08);transition:transform .3s,border-color .3s,box-shadow .3s}
+.simg img{width:100%;height:100%;object-fit:cover}
+.scard:hover .simg{transform:translateY(-3px);border-color:rgba(255,255,255,.24);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+.sbadge{position:absolute;left:7px;top:7px;z-index:2;font-size:9px;font-weight:900;letter-spacing:.1em;color:#fff;background:rgba(255,59,87,.92);padding:2px 6px;border-radius:4px}
+.scard b{display:block;margin-top:8px;font-size:12.5px;font-weight:800;line-height:1.35;color:#E7EAF0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scard span.hk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;color:var(--muted);line-height:1.42;margin-top:2px}
 .view-hint{margin-top:26px;font-size:12px;color:#6F7787;display:flex;align-items:center;gap:8px}
 
 /* ---------- characters ---------- */
@@ -375,6 +393,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .showbar .item.opt{display:none}
   .sec-head .tabs{margin-left:0;width:100%}
   .row{grid-template-columns:1fr;gap:20px}
+  .srow{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+  .shorts-h .more{margin-left:0;width:100%}
   .char{flex-direction:column;gap:16px}
   .char .pic{width:100%;height:210px}
   .char .pic img{object-position:50% 22%}
@@ -444,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <p class="sub">1978년 여름, 한 점 뒤진 9회말 투 아웃. 마지막 타석에 선 소년의 이야기를 54장의 그림과 말풍선으로 만화처럼 펼쳤습니다. 7080 만화 주제가 시리즈의 첫 곡.</p>
       <div class="meta-row">
         <span class="pill live">공개 중</span>
-        <b>강철호</b><span class="sep">·</span><span>6분 19초</span><span class="sep">·</span><span>7080 만화 주제가 #01</span>
+        <b>강철호</b><span class="sep">·</span><span>6분 20초</span><span class="sep">·</span><span>7080 만화 주제가 #01</span>
       </div>
       <div class="cta">
         <button class="btn-play" data-open="01" type="button">
@@ -453,21 +473,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
         <a class="btn-line" href="#lineup">라인업 보기</a>
       </div>
     </div>
-    <button class="next" data-open="02" type="button" aria-label="다음 편 「꼴찌여 달려라」 12월 3일 공개 예정">
-      <img src="./assets/images/thumb_02.jpg" alt="꼴찌여 달려라" width="104" height="62" decoding="async">
+    <button class="next" data-open="04" type="button" aria-label="최신 공개 「만화방 창가에서」 12월 6일 공개">
+      <img src="./assets/images/thumb_04.jpg" alt="만화방 창가에서" width="104" height="62" decoding="async">
       <span class="nt">
-        <small>NEXT · 12.03</small>
-        <b>꼴찌여 달려라</b>
-        <p>강철호 · 윤보라 듀엣 · 4분 53초</p>
+        <small>NEW · 12.06</small>
+        <b>만화방 창가에서</b>
+        <p>윤보라 · 강철호 듀엣 · 5분 27초</p>
       </span>
     </button>
   </div>
   <div class="showbar">
     <div class="wrap">
       <span class="label">상영 시간표</span>
-      <span class="item"><span class="k">12.03</span> <b>「꼴찌여 달려라」</b> 공개</span>
-      <span class="item now"><span class="k">NOW</span> 「9회말 투 아웃」 · 「고바우 영감 #1」</span>
-      <span class="item opt"><span class="k">SOON</span> 공개 예정 6편 · 제작 중 1편</span>
+      <span class="item"><span id="sbLatest"><span class="k">12.06</span> <b>「만화방 창가에서」</b> 공개</span></span>
+      <span class="item now"><span class="k">NOW</span> <span id="sbNow">공개 9편 · 쇼츠 13편</span></span>
+      <span class="item opt"><span class="k">SOON</span> <span id="sbSoon">공개 예정 4편 · 제작 중 1편</span></span>
       <a class="sub" href="https://www.youtube.com/@zipfree-manhwa" target="_blank" rel="noopener">채널에서 보기 ↗</a>
     </div>
   </div>
@@ -480,7 +500,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <div>
         <span class="lbl">LINEUP</span>
         <h2>상영작 라인업</h2>
-        <p>만화 한 권에 노래 한 곡. 주제가 7편과 원본 해설 2편, 지금 만화방에 걸려 있습니다.</p>
+        <p>만화 한 권에 노래 한 곡. 공개된 주제가와 원본 해설, 그리고 30초 쇼츠까지 — 지금 만화방에 걸린 상영작입니다.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="라인업 분류">
         <button class="tab" role="tab" aria-selected="true" data-cat="all">전체 <span class="cnt">9</span></button>
@@ -490,6 +510,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
     </div>
     <div class="row" id="row" role="tabpanel" aria-live="polite"></div>
     <p class="view-hint">카드를 누르면 공개된 편은 바로 재생되고, 공개 전 편은 작품·모티브 정보가 열립니다.</p>
+
+    <div class="shorts-block">
+      <div class="shorts-h">
+        <span class="lbl" aria-hidden="true">SHORTS</span>
+        <h3>한 컷 쇼츠 <span class="n" id="shortsCount"></span></h3>
+        <a class="more" id="shortsMore" href="https://www.youtube.com/playlist?list=PLaZfE3ETOxh0" target="_blank" rel="noopener">재생목록에서 보기 ↗</a>
+      </div>
+      <div class="srow" id="shortRow"></div>
+    </div>
     <noscript><p class="empty">라인업을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
   </div>
 </section>
@@ -701,88 +730,29 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   </div>
 </div>
 
+<script src="./data/episodes.js"></script>
 <script>
 const CHANNEL = "https://www.youtube.com/@zipfree-manhwa";
+const PLAY = { song:'PLfmESz-vyNE4', explain:'PLeDBJYcfOM8E', shorts:'PLaZfE3ETOxh0' };
 
-const EPS = [
-  { no:'01', cat:'song', series:'7080 만화 주제가', title:'9회말 투 아웃', singer:'강철호', status:'live', st:'공개 중',
-    img:'thumb_01.jpg', yt:'23Uws2i7YUE', dur:'6:19', release:'2026.12.01',
-    note:'열혈 야구 만화 주제가',
-    src:'창작 각색 — 1978년 여름 마을 야구장, 54장의 그림과 말풍선',
-    desc:'1978년 여름, 마을 야구장. 한 점 뒤진 9회말 투 아웃, 마지막 타석에 선 소년 만복이의 이야기입니다. 54장의 그림과 말풍선으로 노래 한 곡을 만화처럼 펼쳤습니다.',
-    lyrics:'아직 끝난 게 아니야 / 9회말 투 아웃 / 마지막 공이 남아 있잖아' },
+/* 데이터는 data/episodes.json(원본) → data/episodes.js(자동 생성)에서 옵니다.
+   GitHub Actions `sync-youtube` 워크플로가 30분마다 유튜브 RSS를 확인해 새 영상을 자동으로 더합니다.
+   손으로 고칠 때는 data/episodes.json 을 고친 뒤 `node scripts/sync-youtube.mjs --build` 를 실행하세요. */
+const DATA = window.MH_DATA || null;
+const EPS = DATA ? (DATA.eps || []) : [];
+const ADULT_EPS = DATA ? (DATA.adultEps || []) : [];
+const SHORTS = DATA ? (DATA.shorts || []) : [];
 
-  { no:'02', cat:'song', series:'7080 만화 주제가', title:'꼴찌여 달려라', singer:'강철호 · 윤보라', status:'soon', st:'12.03 공개 예정',
-    img:'thumb_02.jpg', yt:null, dur:'4:53', release:'2026.12.03 공개 예정',
-    note:'《달려라 꼴찌》 모티브',
-    src:'《달려라 꼴찌》의 제목과 정서를 모티브로 새로 쓴 창작곡 · 브리지 윤보라 듀엣',
-    desc:'눈발 흩날리는 운동장, 꼴찌 팀의 마지막 이닝. 《달려라 꼴찌》의 제목과 정서를 모티브로 새로 쓴 곡입니다. 브리지는 윤보라가 부르는 듀엣.',
-    lyrics:'“난, 안 져!” — 눈보라 속 마운드에서' },
+const ytMax = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const ytFallback = id => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
+const ytPortrait = id => `https://i.ytimg.com/vi/${id}/frame0.jpg`;
 
-  { no:'04', cat:'song', series:'7080 만화 주제가', title:'만화방 창가에서', singer:'윤보라 · 강철호', status:'soon', st:'공개 예정',
-    img:'thumb_04.jpg', yt:null, dur:'5:26', release:'공개 예정',
-    note:'봄비 내리던 창가의 첫사랑',
-    src:'창작 각색 — 연탄난로 곁 작은 만화방의 첫사랑',
-    desc:'봄비가 내리던 오후, 연탄난로 곁의 작은 만화방. 한 권의 만화를 사이에 두고 나란히 앉았던 두 사람의 이야기입니다.',
-    lyrics:'봄비가 내리던 오후 / 문방구를 돌아서면 / 연탄난로 곁에 두고 / 만화책을 읽던 우리' },
-
-  { no:'06', cat:'song', series:'7080 만화 주제가', title:'교실 소동 대작전', singer:'윤보라', status:'soon', st:'공개 예정',
-    img:'thumb_06.jpg', yt:null, dur:'5:01', release:'공개 예정',
-    note:'1980년대 교실 소동극',
-    src:'창작 각색 — 1980년대 교실 소동극',
-    desc:'수업종이 울리면 하루의 소동이 시작됩니다. 말순이와 덕배, 분필 가루가 폴폴 날리는 교실의 하루.',
-    lyrics:'딩동댕 울리는 수업종 / 오늘도 말순이 나가신다' },
-
-  { no:'08', cat:'song', series:'7080 만화 주제가', title:'골목길 명탐정', singer:'윤보라', status:'soon', st:'공개 예정',
-    img:'thumb_08.jpg', yt:null, dur:'4:23', release:'공개 예정',
-    note:'동그라미 별을 따라',
-    src:'창작 각색 — 비 갠 가을 저녁, 골목 탐정극',
-    desc:'비가 갠 가을 저녁의 좁은 골목. 사라진 고양이를 찾아 나선 두 아이가 담벼락의 분필 화살표를 따라 찾아낸 작은 비밀.',
-    lyrics:'골목길 명탐정 나가신다 / 동그라미 별을 따라' },
-
-  { no:'10', cat:'song', series:'7080 만화 주제가', title:'무쇠주먹 꼬마장사', singer:'강철호', status:'soon', st:'공개 예정',
-    img:'thumb_10.jpg', yt:null, dur:'4:17', release:'공개 예정',
-    note:'국악풍 조선 힙합 104 BPM',
-    src:'김원빈 『주먹대장』 제목·장르 영감 · 국악풍 조선 힙합 104 BPM',
-    desc:'조선 말기 장날, 주먹 대신 쌀가마와 항아리를 들어 사람들을 지키는 열 살 덕출의 이야기. 시리즈 첫 국악풍 조선 힙합.',
-    lyrics:'힘은 약한 이를 지키라고 있는 것 / 북이 둥둥, 장터가 두근대' },
-
-  { no:'11', cat:'song', series:'7080 만화 주제가', title:'한바탕 풍류', singer:'강철호 · 윤보라', status:'making', st:'제작 중',
-    img:null, yt:null, dur:null, release:'제작 중',
-    note:'고우영 《가루지기뎐》 1권 모티브',
-    src:'고우영 《가루지기뎐》 1권 모티브 각색 · 전 3권 738장 → 11·12·13번으로 이어집니다',
-    desc:'칼이 없는 사극. 장터·주막·고갯길·장승, 싸움이 아니라 한바탕 놀이와 웃음으로 가는 해설 사극입니다.',
-    lyrics:'덕쇠의 랩과 월선의 판소리가 맞물리는 듀엣' },
-
-  { no:'해설 01', cat:'explain', series:'희귀만화 시대 해설', title:'고바우 영감 #1', singer:'김성환 · 1955', status:'live', st:'공개 중',
-    img:'thumb_gobau.jpg', yt:'gv6Ps6mWgvs', dur:'5:11', release:'2026.12.01',
-    note:'희귀만화 시대 해설 #1',
-    src:'김성환 『고바우 영감』 1955~2000 · 단행본 49쪽 중 3~4컷 부분 인용',
-    desc:'1955년 2월 1일, 신문 한 귀퉁이에 걸어 들어온 노인. 1만 4,139회까지 사십오 년을 같은 자리를 지킨 한국 시사만화의 시작.',
-    lyrics:'1958년 1월 23일 — “경무대서 똥을 치는 분이요.” / 이 한 줄로 김성환은 나흘 동안 문초를 받았습니다' },
-
-  { no:'해설 02', cat:'explain', series:'희귀만화 시대 해설', title:'원자탄 코코', singer:'오명천', status:'soon', st:'공개 예정',
-    img:null, yt:null, dur:null, release:'공개 예정',
-    note:'1950년대 후반 · 해설 쇼츠',
-    src:'오명천 『원자탄 코코』 · 1950년대 후반 추정(판권면 없음) · 단행본 46쪽',
-    desc:'원자탄을 번쩍 든 일곱 살 소년. 놀라면 목덩이에서 번개불이 튀고 호랑이 이빨이 부러집니다. 공포를 웃음으로 바꾼 만화.',
-    lyrics:'부천만화정보센터 『희귀만화모음집』(1999) 수록 / 발행 연도 미상' }
-];
-
-/* 성인 만화방 — B급 성인 연재관 (만 19세 이상)
-   유튜브에 공개하면 아래 `yt`에 영상 ID만 넣으면 카드 배지가 '공개 중'으로 바뀌고
-   기존 상영관과 동일하게 모달에서 바로 재생됩니다. */
-const ADULT_EPS = [
-  { no:'제1화', cat:'adult', adult:true, series:'B급 성인 연재', title:'고시방 303호',
-    status:'live', st:'공개 중',
-    img:'adult_01.jpg', yt:'JaxfRtfQJTs', dur:'3:33', release:'2026.12.04',
-    singer:'만 19세 이상',
-    mark:'303', markSub:'고시방',
-    note:'만화 컷 · 대사 보이스 · 효과음',
-    src:'B급 성인 연재 · 제1화 — 그림에 대사 보이스와 효과음을 얹은 긴 호흡 연재',
-    desc:'고시방 303호, 문이 닫힌 방에서 시작되는 B급 성인 연재 제1화. 만화 컷 한 장 한 장 위에 대사 보이스와 효과음이 얹혀 긴 호흡으로 이어집니다. 유튜브에 공개된 영상이 이 자리에서 바로 재생됩니다.',
-    lyrics:'대사 보이스 · 효과음 — 한 화가 길게 이어지는 연재' }
-];
+function epImage(e){
+  if (e.img) return './assets/images/' + e.img;
+  if (e.thumb) return e.thumb;
+  if (e.yt) return ytMax(e.yt);
+  return null;
+}
 
 /* ---------- view router ---------- */
 const VIEWS = ['home', 'lineup', 'people', 'archive', 'about', 'adult'];
@@ -836,8 +806,10 @@ const row = document.getElementById('row');
 const tabs = Array.from(document.querySelectorAll('.tab'));
 
 function cardHTML(e){
-  const pic = e.img
-    ? `<img src="./assets/images/${e.img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async">`
+  const src = epImage(e);
+  const fb = e.yt ? ytFallback(e.yt) : src;
+  const pic = src
+    ? `<img src="${src}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fb}'">`
     : `<span class="ph"><b>${e.title}</b><i>COMING SOON</i></span>`;
   return `
     <div class="thumb">
@@ -845,8 +817,8 @@ function cardHTML(e){
       ${e.dur ? `<span class="dur">${e.dur}</span>` : ''}
     </div>
     <div class="cmeta"><span class="pill ${e.status}">${e.st}</span><span class="cat">${e.series}</span></div>
-    <h3><span class="no" aria-hidden="true">${e.no}</span>${e.title}</h3>
-    <p>${e.singer} · ${e.note}</p>`;
+    <h3>${e.no ? `<span class="no" aria-hidden="true">${e.no}</span>` : ''}${e.title}</h3>
+    <p>${[e.singer, e.note].filter(Boolean).join(' · ')}</p>`;
 }
 
 function render(cat){
@@ -858,7 +830,7 @@ function render(cat){
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-label', `${e.title} — ${e.st}${e.yt ? ', 재생' : ', 정보 보기'}`);
     b.innerHTML = cardHTML(e);
-    b.addEventListener('click', () => openByNo(e.no));
+    b.addEventListener('click', () => openEp(e));
     row.appendChild(b);
   });
 }
@@ -962,9 +934,11 @@ function adultCardHTML(e){
   const badge = live
     ? '<span class="pill live">공개 중</span>'
     : `<span class="pill adult19">${e.st}</span>`;
-  const shot = e.img
-    ? `<img src="./assets/images/${e.img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async">${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
-    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. 01 · ${live ? 'ON YOUTUBE' : 'COMING TO YOUTUBE'}</em></span>`;
+  const img = epImage(e);
+  const epNo = String(e.no || '').replace(/[^0-9]/g, '').padStart(2, '0') || '01';
+  const shot = img
+    ? `<img src="${img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" ${e.yt ? `onerror="this.onerror=null;this.src='${ytFallback(e.yt)}'"` : ''}>${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
+    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. ${epNo} · ${live ? 'ON YOUTUBE' : 'COMING TO YOUTUBE'}</em></span>`;
   return `
     <div class="adult-shot">${shot}</div>
     <div class="adult-info">
@@ -1044,8 +1018,56 @@ document.addEventListener('keydown', ev => {
   }
 });
 
+/* ---------- shorts strip ---------- */
+const shortRow = document.getElementById('shortRow');
+
+function renderShorts(){
+  if (!shortRow) return;
+  shortRow.innerHTML = '';
+  SHORTS.forEach(x => {
+    const a = document.createElement('a');
+    a.className = 'scard';
+    a.href = `https://www.youtube.com/shorts/${x.id}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', `${x.work} — ${x.hook} 쇼츠 열기`);
+    a.innerHTML = `
+      <span class="simg"><img src="${ytPortrait(x.id)}" alt="" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${ytFallback(x.id)}'"><span class="sbadge">SHORTS</span></span>
+      <b>${x.work}</b>
+      <span class="hk">${x.hook}</span>`;
+    shortRow.appendChild(a);
+  });
+  const cnt = document.getElementById('shortsCount');
+  if (cnt) cnt.textContent = SHORTS.length ? `${SHORTS.length}편` : '';
+  const more = document.getElementById('shortsMore');
+  if (more && DATA && DATA.playlists && DATA.playlists.shorts) more.href = `https://www.youtube.com/playlist?list=${DATA.playlists.shorts}`;
+}
+
+/* ---------- 상영 시간표 (데이터에서 자동 계산) ---------- */
+function renderShowbar(){
+  const liveLong = [...EPS, ...ADULT_EPS].filter(e => e.yt);
+  const soon = EPS.filter(e => e.status === 'soon').length;
+  const making = EPS.filter(e => e.status === 'making').length;
+  const now = document.getElementById('sbNow');
+  if (now) now.textContent = `공개 ${liveLong.length}편 · 쇼츠 ${SHORTS.length}편`;
+  const ssoon = document.getElementById('sbSoon');
+  if (ssoon) ssoon.textContent = `공개 예정 ${soon}편 · 제작 중 ${making}편`;
+  const latest = liveLong.filter(e => !e.adult && e.published)
+    .sort((a, b) => (a.published < b.published ? 1 : -1))[0];
+  const lb = document.getElementById('sbLatest');
+  if (lb && latest){
+    const d = (latest.release || '').replace('2026.', '');
+    lb.innerHTML = `<span class="k">${d || 'NEW'}</span> <b>「${latest.title}」</b> 공개`;
+  }
+  if (!EPS.length){
+    row.innerHTML = '<p class="empty">라인업 데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+  }
+}
+
 render('all');
 renderAdult();
+renderShorts();
+renderShowbar();
 route();
 </script>
 </body>
