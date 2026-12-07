@@ -122,8 +122,6 @@ h1 span{color:var(--red)}
 .meta-row .sep{color:#5D6472}
 .pill{font-size:11px;font-weight:900;padding:3px 9px;border-radius:5px;letter-spacing:.04em;white-space:nowrap;display:inline-block}
 .pill.live{background:rgba(255,59,87,.16);color:#FF7386;border:1px solid rgba(255,59,87,.45)}
-.pill.soon{background:rgba(53,224,192,.12);color:var(--teal);border:1px solid rgba(53,224,192,.38)}
-.pill.making{background:rgba(255,255,255,.09);color:#BCC2CE;border:1px solid var(--line)}
 .cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;align-items:center}
 .btn-play{background:#fff;color:#0B0C10;border:0;font-weight:800;font-size:15px;padding:13px 26px;border-radius:8px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:background .2s,transform .2s}
 .btn-play svg{width:20px;height:20px;fill:#0B0C10}
@@ -312,7 +310,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .menu a[data-nav="adult"]{color:#FFAEB9}
 .menu a[data-nav="adult"]:hover{color:#fff;background:rgba(255,59,87,.2)}
 .menu a[data-nav="adult"][aria-current="page"]{background:var(--red);color:#fff}
-.pill.adult19{background:rgba(255,59,87,.14);color:#FF93A3;border:1px solid rgba(255,59,87,.45)}
 .adult-legend{display:inline-flex;align-items:center;gap:9px;margin-left:auto;font-size:12px;font-weight:700;color:#C9CFDA;border:1px solid rgba(255,59,87,.32);border-radius:999px;padding:6px 14px 6px 9px;background:rgba(255,59,87,.07);white-space:nowrap}
 .adult-legend .n19{display:inline-grid;place-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:0}
 .adult-card{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(18px,2.6vw,36px);align-items:center;width:100%;text-align:left;color:inherit;font-family:inherit;cursor:pointer;border:1px solid rgba(255,59,87,.3);border-radius:16px;padding:clamp(14px,1.8vw,24px);background:linear-gradient(140deg,rgba(255,59,87,.1),rgba(16,18,25,.94) 44%,#101219);position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
@@ -389,7 +386,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .showbar::-webkit-scrollbar{display:none}
   .showbar .wrap{gap:16px;width:max-content;min-width:100%}
   .showbar .item,.showbar a.sub{flex:0 0 auto}
-  .showbar .item.opt{display:none}
   .sec-head .tabs{margin-left:0;width:100%}
   .row{grid-template-columns:1fr;gap:20px}
   .srow{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:none}
@@ -488,7 +484,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <span class="label">상영 시간표</span>
       <span class="item"><span id="sbLatest"><span class="k">12.06</span> <b>「만화방 창가에서」</b> 공개</span></span>
       <span class="item now"><span class="k">NOW</span> <span id="sbNow">공개 9편 · 쇼츠 13편</span></span>
-      <span class="item opt"><span class="k">SOON</span> <span id="sbSoon">공개 예정 4편 · 제작 중 1편</span></span>
       <a class="sub" href="https://www.youtube.com/@zipfree-manhwa" target="_blank" rel="noopener">채널에서 보기 ↗</a>
     </div>
   </div>
@@ -504,13 +499,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
         <p>만화 한 권에 노래 한 곡. 공개된 주제가와 원본 해설, 그리고 30초 쇼츠까지 — 지금 만화방에 걸린 상영작입니다.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="라인업 분류">
-        <button class="tab" role="tab" aria-selected="true" data-cat="all">전체 <span class="cnt">9</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="song">7080 만화 주제가 <span class="cnt">7</span></button>
+        <button class="tab" role="tab" aria-selected="true" data-cat="all">전체 <span class="cnt">7</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="song">7080 만화 주제가 <span class="cnt">5</span></button>
         <button class="tab" role="tab" aria-selected="false" data-cat="explain">희귀만화 시대 해설 <span class="cnt">2</span></button>
       </div>
     </div>
     <div class="row" id="row" role="tabpanel" aria-live="polite"></div>
-    <p class="view-hint">카드를 누르면 공개된 편은 바로 재생되고, 공개 전 편은 작품·모티브 정보가 열립니다.</p>
+    <p class="view-hint">카드를 누르면 유튜브에 공개된 영상이 바로 재생됩니다.</p>
 
     <div class="shorts-block">
       <div class="shorts-h">
@@ -666,7 +661,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       <div class="adult-legend"><span class="n19">19</span>성인 취향 연재</div>
     </div>
     <div id="adultRow"></div>
-    <p class="adult-foot"><b>B급 성인 연재관</b>은 본편 만화방과 따로 도는 성인 취향 연재 코너입니다. 한 화가 길게 이어지고, 만화 컷 위에 대사 보이스와 효과음이 얹혀 영상으로 올라갑니다. 공개된 화는 유튜브에서 바로 재생되고, 올리기 전 화는 <b>유튜브 공개 준비 중</b>으로 표시됩니다.</p>
+    <p class="adult-foot"><b>B급 성인 연재관</b>은 본편 만화방과 따로 도는 성인 취향 연재 코너입니다. 한 화가 길게 이어지고, 만화 컷 위에 대사 보이스와 효과음이 얹혀 영상으로 올라갑니다. 공개된 화는 유튜브에서 바로 재생됩니다.</p>
     <noscript><p class="empty">연재관을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
   </div>
 </section>
@@ -744,6 +739,10 @@ const EPS = DATA ? (DATA.eps || []) : [];
 const ADULT_EPS = DATA ? (DATA.adultEps || []) : [];
 const SHORTS = DATA ? (DATA.shorts || []) : [];
 
+/* 목록은 항상 최신 공개순(내림차순) — 가장 최근 공개된 편이 맨 앞/맨 위. */
+const byLatest = (a, b) => String(b.published || b.release || '').localeCompare(String(a.published || a.release || ''));
+[EPS, ADULT_EPS, SHORTS].forEach(list => list.sort(byLatest));
+
 const ytMax = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const ytFallback = id => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
 const ytPortrait = id => `https://i.ytimg.com/vi/${id}/frame0.jpg`;
@@ -811,7 +810,7 @@ function cardHTML(e){
   const fb = e.yt ? ytFallback(e.yt) : src;
   const pic = src
     ? `<img src="${src}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fb}'">`
-    : `<span class="ph"><b>${e.title}</b><i>COMING SOON</i></span>`;
+    : `<span class="ph"><b>${e.title}</b></span>`;
   return `
     <div class="thumb">
       ${pic}
@@ -862,7 +861,7 @@ function openEp(e){
   document.getElementById('mH').textContent = '「' + e.title + '」';
 
   const meta = [e.singer, e.dur].filter(Boolean);
-  meta.push(e.status === 'live' ? '공개 중' : (e.status === 'making' ? '제작 중' : e.release));
+  meta.push('공개 중');
   document.getElementById('mMeta').textContent = meta.join(' · ');
 
   document.getElementById('mDesc').textContent = e.desc;
@@ -871,21 +870,9 @@ function openEp(e){
   document.getElementById('mSrc').textContent = e.src;
   document.getElementById('mNote').textContent = e.lyrics;
 
-  if (e.yt){
-    mMedia.classList.remove('poster-mode');
-    mMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${e.yt}?rel=0&modestbranding=1" title="「${e.title}」 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-  } else {
-    mMedia.classList.add('poster-mode');
-    const bg = e.img
-      ? `<img src="./assets/images/${e.img}" alt="" width="1000" height="562">`
-      : `<div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#191C25 0 14px,#20242F 14px 28px)"></div>`;
-    mMedia.innerHTML = `<div class="poster">${bg}
-      <div class="ov">
-        <em>${e.adult ? 'ADULT SERIAL · COMING TO YOUTUBE' : (e.status === 'making' ? 'IN PRODUCTION' : 'COMING SOON')}</em>
-        <b>${e.status === 'making' ? '지금 만드는 중' : e.release}</b>
-        <span>${e.status === 'making' ? '완성되면 여기에서 바로 감상할 수 있습니다.' : '공개되면 여기에서 바로 감상할 수 있습니다.'}</span>
-      </div></div>`;
-  }
+  mMedia.innerHTML = e.yt
+    ? `<iframe src="https://www.youtube.com/embed/${e.yt}?rel=0&modestbranding=1" title="「${e.title}」 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+    : '';
 
   const actions = document.getElementById('mActions');
   actions.innerHTML = e.yt
@@ -905,7 +892,6 @@ function close(){
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('locked');
   mMedia.innerHTML = '';
-  mMedia.classList.remove('poster-mode');
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
@@ -931,15 +917,12 @@ document.querySelectorAll('[data-open]').forEach(el => {
 const adultRow = document.getElementById('adultRow');
 
 function adultCardHTML(e){
-  const live = !!e.yt;
-  const badge = live
-    ? '<span class="pill live">공개 중</span>'
-    : `<span class="pill adult19">${e.st}</span>`;
+  const badge = '<span class="pill live">공개 중</span>';
   const img = epImage(e);
   const epNo = String(e.no || '').replace(/[^0-9]/g, '').padStart(2, '0') || '01';
   const shot = img
     ? `<img src="${img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" ${e.yt ? `onerror="this.onerror=null;this.src='${ytFallback(e.yt)}'"` : ''}>${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
-    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. ${epNo} · ${live ? 'ON YOUTUBE' : 'COMING TO YOUTUBE'}</em></span>`;
+    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. ${epNo} · ON YOUTUBE</em></span>`;
   return `
     <div class="adult-shot">${shot}</div>
     <div class="adult-info">
@@ -948,7 +931,7 @@ function adultCardHTML(e){
       <h3>「${e.title}」</h3>
       <p>${e.desc}</p>
       <div class="adult-traits"><span>만화 컷 연재</span><span>대사 보이스</span><span>효과음</span><span>긴 호흡</span></div>
-      <span class="adult-go">${live ? '바로 재생' : '작품 정보 · 미리보기'} <span aria-hidden="true">→</span></span>
+      <span class="adult-go">바로 재생 <span aria-hidden="true">→</span></span>
     </div>`;
 }
 
@@ -960,7 +943,7 @@ function renderAdult(){
     b.type = 'button';
     b.dataset.adultNo = e.no;
     b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-label', `「${e.title}」 — ${e.yt ? '공개 중, 재생' : e.st + ', 정보 보기'}`);
+    b.setAttribute('aria-label', `「${e.title}」 — 공개 중, 재생`);
     b.innerHTML = adultCardHTML(e);
     b.addEventListener('click', () => openEp(e));
     adultRow.appendChild(b);
@@ -1047,12 +1030,8 @@ function renderShorts(){
 /* ---------- 상영 시간표 (데이터에서 자동 계산) ---------- */
 function renderShowbar(){
   const liveLong = [...EPS, ...ADULT_EPS].filter(e => e.yt);
-  const soon = EPS.filter(e => e.status === 'soon').length;
-  const making = EPS.filter(e => e.status === 'making').length;
   const now = document.getElementById('sbNow');
   if (now) now.textContent = `공개 ${liveLong.length}편 · 쇼츠 ${SHORTS.length}편`;
-  const ssoon = document.getElementById('sbSoon');
-  if (ssoon) ssoon.textContent = `공개 예정 ${soon}편 · 제작 중 ${making}편`;
   const latest = liveLong.filter(e => !e.adult && e.published)
     .sort((a, b) => (a.published < b.published ? 1 : -1))[0];
   const lb = document.getElementById('sbLatest');

@@ -11,8 +11,10 @@
  *
  * 원칙
  *  - 손으로 쓴 항목(source: "manual")의 제목·설명·번호·카테고리는 절대 덮어쓰지 않는다.
- *    공개 전(soon) 항목에 해당 영상이 나타나면 yt·공개일만 채워 '공개 중'으로 바꾼다.
- *  - 이미 아는 영산은 다시 넣지 않는다(멱등).
+ *  - data에는 유튜브에 실제 공개된 영상(yt가 있는 live 항목)만 남긴다.
+ *    공개 예정(soon)·제작 중(making) 카드는 쓰지 않는다.
+ *  - 긴 영상·성인 연재·쇼츠 모두 최신 공개일 내림차순(가장 최근 공개가 맨 앞)으로 정렬해 저장한다.
+ *  - 이미 아는 영상은 다시 넣지 않는다(멱등).
  *  - RSS는 채널 최신 15편만 주므로, 재생목록 피드 3개(주제가·해설·쇼츠)를 함께 읽어
  *    카테고리를 정확히 가른다.
  */
@@ -75,13 +77,6 @@ function splitTitle(title) {
   const name = stripTags(raw);
   return { name, singer: segs[1] || '', tagline: segs[2] || '', segs };
 }
-
-/** 제목 비교용 정규화 */
-const norm = (t = '') => stripTags(String(t))
-  .replace(/^['"「『]|['"」』]$/g, '')
-  .replace(/\s*\d+화$/, '')
-  .replace(/[^\p{L}\p{N}]/gu, '')
-  .toLowerCase();
 
 const firstParagraph = (desc = '') => {
   const line = String(desc).split(/\n\s*\n/)[0].replace(/\s*\n\s*/g, ' ').trim();
@@ -245,38 +240,20 @@ function merge(data, videos, durations) {
   [...data.eps, ...data.adultEps].forEach(e => e.yt && known.add(e.yt));
   data.shorts.forEach(s => known.add(s.id));
 
-  // 제목으로 '공개 예정' 카드와 실제 영상을 잇기 위한 색인 — 쇼츠는 같은 작품명을 쓰므로 제외한다
-  const byNormTitle = new Map();
-  videos.forEach(v => {
-    if (classify(v) === 'shorts') return;
-    const k = norm(splitTitle(v.title).name || v.title);
-    if (k && !byNormTitle.has(k)) byNormTitle.set(k, v);
-  });
+  // 0) 공개 예정·제작 중 카드는 두지 않는다 — 유튜브에 실제 공개된(yt가 있는) 항목만 남긴다.
+  const before = data.eps.length + data.adultEps.length;
+  data.eps = data.eps.filter(e => e.status === 'live' && e.yt);
+  data.adultEps = data.adultEps.filter(e => e.status === 'live' && e.yt);
+  const pruned = before - (data.eps.length + data.adultEps.length);
+  if (pruned) changes.push(`정리: 공개 예정·제작 중 카드 ${pruned}건 제거`);
 
-  // 1) 공개 예정/제작 중 항목에 실제 영상이 생겼으면 연결 (손으로 쓴 내용은 그대로 둔다)
-  for (const e of [...data.eps, ...data.adultEps]) {
-    if (e.yt) continue;
-    const v = byNormTitle.get(norm(e.title));
-    if (!v) continue;
-    if (classify(v) === 'shorts') continue;
-    e.yt = v.id;
-    e.published = v.published;
-    e.release = kstDate(v.published) || e.release;
-    if (!e.dur && durations.get(v.id)) e.dur = durations.get(v.id);
-    if (!e.thumb && !e.img) e.thumb = ytMax(v.id);
-    e.status = 'live';
-    e.st = '공개 중';
-    known.add(v.id);
-    changes.push(`연결: 「${e.title}」 → ${v.id}`);
-  }
-
-  // 2) 처음 보는 영상 추가
+  // 1) 처음 보는 영상 추가
   const fresh = [...videos.values()].filter(v => !known.has(v.id));
   const added = { song: 0, explain: 0, adult: 0, shorts: 0 };
   for (const v of fresh) {
     const kind = classify(v);
     if (kind === 'shorts') {
-      data.shorts.unshift(makeShortEntry(v));
+      data.shorts.push(makeShortEntry(v));
       added.shorts++;
       changes.push(`쇼츠: ${v.id} 「${stripTags(v.title)}」`);
       continue;
@@ -287,19 +264,17 @@ function merge(data, videos, durations) {
       data.adultEps.push(entry);
       added.adult++;
     } else {
-      // 공개된 새 편은 같은 카테고리의 '공개 예정·제작 중' 카드 앞에 넣는다
-      const sameCat = data.eps.map((e, i) => [e, i]).filter(([e]) => e.cat === entry.cat);
-      const upcoming = sameCat.find(([e]) => e.status !== 'live');
-      const idx = upcoming ? upcoming[1]
-        : sameCat.length ? sameCat[sameCat.length - 1][1] + 1
-        : data.eps.length;
-      data.eps.splice(idx, 0, entry);
+      data.eps.push(entry);
       added[kind]++;
     }
     changes.push(`${kind === 'explain' ? '해설' : kind === 'adult' ? '성인' : '주제가'}: ${v.id} 「${entry.title}」 ${entry.dur || ''}`);
   }
 
-  data.shorts.sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  // 2) 모든 목록을 최신 공개일 내림차순으로 — 가장 최근 공개된 편이 맨 앞/맨 위.
+  const byLatest = (a, b) => String(b.published || b.release || '').localeCompare(String(a.published || a.release || ''));
+  data.eps.sort(byLatest);
+  data.adultEps.sort(byLatest);
+  data.shorts.sort(byLatest);
   // 쇼츠는 60편까지만 사이트에 남긴다(무한 증식 방지). data/shorts-archive.json 은 만들지 않는다.
   if (data.shorts.length > 60) data.shorts.length = 60;
 
