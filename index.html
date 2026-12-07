@@ -1718,14 +1718,7 @@ const SITE_API_READY = !SITE_API.includes('PLACEHOLDER');
 
     function paintCommentBtn() {
       const n = commentList.children.length;
-      cbtn.textContent = '';
-      cbtn.append(document.createTextNode('💬 ' + (n > 0 ? '댓글 ' : '댓글 달기')));
-      if (n > 0) {
-        const num = document.createElement('span');
-        num.className = 'n';
-        num.textContent = String(n);
-        cbtn.append(document.createTextNode(' ('), num, document.createTextNode(')'));
-      }
+      cbtn.textContent = '💬 ' + (n > 0 ? `댓글 (${n})` : '댓글 달기');
     }
 
     cbtn.addEventListener('click', () => {
