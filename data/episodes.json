@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-07T23:59:45.094Z",
+  "updated": "2026-12-08T10:49:52.139Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -9,6 +9,46 @@
     "shorts": "PLaZfE3ETOxh0"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "explain",
+      "series": "희귀만화 시대 해설",
+      "title": "'별똥탐험대",
+      "singer": "박수동 · 1988",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/QrwPVM3CoVQ/maxresdefault.jpg",
+      "yt": "QrwPVM3CoVQ",
+      "dur": "6:42",
+      "release": "2026.12.08",
+      "published": "2026-12-08T08:00:35+00:00",
+      "note": "엄마별을 찾아 우주로! 널뛰기 우주선을 탄 석기시대 꼬마",
+      "src": "유튜브 공개 영상 — 2026.12.08",
+      "desc": "“포! 드리! 투! 원!” 통나무 하나, 널빤지 하나. 석기시대 꼬마가 엄마별을 찾아 하늘로 날아갑니다.",
+      "lyrics": "",
+      "source": "youtube"
+    },
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "교실 소동 대작전",
+      "singer": "윤보라",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/G3CNIYZox-0/maxresdefault.jpg",
+      "yt": "G3CNIYZox-0",
+      "dur": "5:02",
+      "release": "2026.12.08",
+      "published": "2026-12-08T03:00:38+00:00",
+      "note": "수업종 울리면 시작되는 1980년대 교실 소동극",
+      "src": "유튜브 공개 영상 — 2026.12.08",
+      "desc": "1980년대 어느 국민학교 교실. 수업종이 울리면 하루의 소동이 시작됩니다. 주인 아저씨가 친한 손님에게만 몰래 꺼내주던 만화책. 그 만화에, 주제가가 있었다면.",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "explain",
@@ -230,6 +270,20 @@
     }
   ],
   "shorts": [
+    {
+      "id": "heEmzDMqm3Q",
+      "work": "교실 소동 대작전",
+      "hook": "말순아 덕배야, 오늘도 달려라",
+      "title": "'교실 소동 대작전' | 윤보라 | 말순아 덕배야, 오늘도 달려라 #shorts #윤보라",
+      "published": "2026-12-08T09:00:12+00:00"
+    },
+    {
+      "id": "KB9MIHvZejM",
+      "work": "교실 소동 대작전",
+      "hook": "수업종이 울리면 웃음보가 터진다",
+      "title": "'교실 소동 대작전' | 윤보라 | 수업종이 울리면 웃음보가 터진다 #shorts #윤보라",
+      "published": "2026-12-08T06:00:24+00:00"
+    },
     {
       "id": "FdTdcStIkdU",
       "work": "바람을 가르는 검",
