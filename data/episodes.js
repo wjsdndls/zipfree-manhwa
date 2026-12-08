@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-08T10:49:52.139Z",
+  "updated": "2026-12-08T22:02:30.735Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -273,6 +273,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "Hex7jzih-Ts",
+      "work": "교실 소동 대작전",
+      "hook": "또 만나자 나의 친구야",
+      "title": "'교실 소동 대작전' | 윤보라 | 또 만나자 나의 친구야 #shorts #윤보라",
+      "published": "2026-12-08T13:00:34+00:00"
+    },
     {
       "id": "heEmzDMqm3Q",
       "work": "교실 소동 대작전",
