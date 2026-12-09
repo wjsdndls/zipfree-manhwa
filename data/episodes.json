@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-08T22:02:30.735Z",
+  "updated": "2026-12-09T03:19:43.551Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -9,6 +9,26 @@
     "shorts": "PLaZfE3ETOxh0"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "별똥별 원정대",
+      "singer": "강철호 & 윤보라",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/rKSL8HexAaI/maxresdefault.jpg",
+      "yt": "rKSL8HexAaI",
+      "dur": "5:00",
+      "release": "2026.12.09",
+      "published": "2026-12-09T03:00:20+00:00",
+      "note": "분유 깡통 로켓 타고 은하수로! 그 여름밤 뒷산의 추억 만화 주제가",
+      "src": "유튜브 공개 영상 — 2026.12.09",
+      "desc": "분유 깡통에 우산살, 고무줄 칭칭 감아 만든 우리만의 로켓. 그 여름밤, 정말 별까지 갈 수 있을 줄 알았던 기억 있으신가요?",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "explain",
