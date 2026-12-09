@@ -986,9 +986,19 @@ function animateBars(){
   requestAnimationFrame(() => bars.classList.add('in'));
 }
 
+/* 화면을 옮길 때(뒤로가기 포함) 남아 있는 영상 창·연령 확인창을 먼저 닫는다.
+   성인 만화방에서 영상을 보다가 뒤로가기로 나오면 영상 창이 화면을 덮은 채 남아
+   홈·방명록 메뉴가 눌리지 않던 증상을 막는다. */
+function closeOpenOverlays(){
+  const m = document.getElementById('modal');
+  if (m && m.classList.contains('open')) close();
+  const g = document.getElementById('gate');
+  if (g && g.classList.contains('open')) closeGate(false);
+}
+
 function showView(name, opts = {}){
+  closeOpenOverlays();
   if (!VIEWS.includes(name)) name = 'home';
-  if (name !== 'adult' && gate.classList.contains('open')) closeGate(false);
   if (name === 'adult' && !adultUnlocked()){ openGate(); return; }
   views.forEach(v => v.classList.toggle('active', v.dataset.view === name));
   navLinks.forEach(a => {
