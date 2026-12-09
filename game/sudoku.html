@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>만화방 스도쿠 - 추억의 만화방 게임방</title>
+<style>
+:root{--bg:#0B0C10;--card:#14161d;--line:#3a3f4d;--thick:#f5a524;--tx:#f3f4f7;--mut:#9ba2b2;--acc:#f5a524;--usr:#ffd27a;--err:#ff6b6b;--peer:#1d212c;--same:#3b3220;--sel:#5a4416;--s:min(94vw,560px,60vh)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:10px 8px 24px;gap:10px;user-select:none}
+h1{margin:4px 0 0;font-size:26px;color:var(--acc);letter-spacing:1px}
+.sub{font-size:13px;color:var(--mut);margin-top:-6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;width:var(--s)}
+select,button{font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:9px 12px}
+button{cursor:pointer}
+button.p{background:var(--acc);color:#1a1200;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+.info{display:flex;justify-content:space-between;width:var(--s);font-size:16px;color:var(--mut)}
+#board{display:grid;grid-template-columns:repeat(9,1fr);width:var(--s);height:var(--s);border:3px solid var(--thick);background:var(--card)}
+.c{display:flex;align-items:center;justify-content:center;position:relative;border:1px solid var(--line);font-size:calc(var(--s)/15);color:var(--usr);cursor:pointer;font-weight:500}
+.c.g{color:var(--tx);font-weight:800}
+.c.pe{background:var(--peer)}.c.sm{background:var(--same)}.c.se{background:var(--sel)}
+.c.er{color:var(--err)}
+.c:nth-child(3n){border-right:3px solid var(--thick)}
+.c:nth-child(9n){border-right:1px solid var(--line)}
+.c.rb{border-bottom:3px solid var(--thick)}
+.c .n{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);font-size:calc(var(--s)/40);color:var(--mut);font-weight:400;line-height:1}
+.c .n i{font-style:normal;display:flex;align-items:center;justify-content:center}
+.big .c{font-size:calc(var(--s)/11)}
+.big .c .n{font-size:calc(var(--s)/32)}
+#pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;width:var(--s)}
+#pad button{padding:0;height:calc(var(--s)/8.2);font-size:calc(var(--s)/12);font-weight:700;color:var(--usr)}
+#pad button.dn{opacity:.25}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:var(--s)}
+.act button{padding:11px 4px;font-size:16px}
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:9}
+#ov div{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:26px 22px;text-align:center;max-width:86vw;line-height:1.6}
+#ov h2{margin:0 0 8px;color:var(--acc);font-size:26px}
+#msg{min-height:22px;font-size:15px;color:var(--mut)}
+</style></head><body>
+<a href="./" style="color:#9ba2b2;font-size:13px;text-decoration:none;align-self:flex-start;margin-left:4px">← 게임방</a>
+<h1>만화방 스도쿠</h1>
+<div class="sub">추억의 만화방 · 게임방</div>
+<div class="bar">
+ <select id="lv"><option value="easy">쉬움</option><option value="mid" selected>보통</option><option value="hard">어려움</option></select>
+ <button class="p" id="nw">새 판</button>
+ <button id="dy">오늘의 판</button>
+</div>
+<div class="info"><span id="tm">00:00</span><span id="ms">실수 0</span><span id="ht">힌트 3</span></div>
+<div id="board"></div>
+<div id="msg"></div>
+<div id="pad"></div>
+<div class="act">
+ <button id="nt">메모 끔</button>
+ <button id="er">지우기</button>
+ <button id="hn">힌트</button>
+ <button id="ck" class="on">실수표시</button>
+</div>
+<div class="act">
+ <button id="bg">글씨 크게</button>
+ <button id="un">되돌리기</button>
+ <button id="rs">처음부터</button>
+ <button id="hp">규칙</button>
+</div>
+<div class="act" style="grid-template-columns:1fr 1fr"><button id="rk" class="p">오늘의 순위</button><button id="nk">닉네임</button></div>
+<div id="ov"><div id="ovb"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const CL={easy:40,mid:34,hard:28};
+function rngS(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+function usedMask(b,i){const r=(i/9)|0,c=i%9;let m=0;for(let k=0;k<9;k++){m|=1<<b[r*9+k];m|=1<<b[k*9+c]}
+ const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let d=0;d<3;d++)m|=1<<b[(br+a)*9+bc+d];return m}
+function pick(b){let best=-1,bm=0,bn=10;for(let i=0;i<81;i++){if(b[i])continue;const m=~usedMask(b,i)&0x3FE;let n=0;for(let v=1;v<=9;v++)if(m>>v&1)n++;if(n<bn){bn=n;best=i;bm=m;if(n<=1)break}}return[best,bm,bn]}
+function count(b,lim){const[i,m,n]=pick(b);if(i<0)return 1;if(n===0)return 0;let t=0;for(let v=1;v<=9;v++){if(m>>v&1){b[i]=v;t+=count(b,lim-t);b[i]=0;if(t>=lim)return t}}return t}
+function fill(b,R){const[i,m,n]=pick(b);if(i<0)return true;if(n===0)return false;const vs=[];for(let v=1;v<=9;v++)if(m>>v&1)vs.push(v);
+ for(let k=vs.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[vs[k],vs[j]]=[vs[j],vs[k]]}
+ for(const v of vs){b[i]=v;if(fill(b,R))return true}b[i]=0;return false}
+function make(level,seed){const R=rngS(seed);const sol=Array(81).fill(0);fill(sol,R);const p=sol.slice();const ord=[...Array(81).keys()];
+ for(let k=80;k>0;k--){const j=Math.floor(R()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+ let clues=81;for(const i of ord){if(clues<=CL[level])break;const v=p[i];p[i]=0;const t=p.slice();if(count(t,2)!==1)p[i]=v;else clues--}
+ return{puz:p,sol}}
+let G=null,sel=-1,noteMode=false,showErr=true,big=false,timer=null,hist=[];
+const cells=[];const B=$('board');
+for(let i=0;i<81;i++){const d=document.createElement('div');d.className='c'+((((i/9)|0)%3===2&&i<72)?' rb':'');d.onclick=()=>{sel=i;draw()};B.appendChild(d);cells.push(d)}
+const P=$('pad');for(let v=1;v<=9;v++){const b=document.createElement('button');b.textContent=v;b.id='p'+v;b.onclick=()=>put(v);P.appendChild(b)}
+function newGame(level,seed,label,daily){const{puz,sol}=make(level,seed);G={level,seed,label,daily:!!daily,day:daily||'',puz,sol,cur:puz.slice(),notes:Array(81).fill(0),mist:0,hint:3,t0:Date.now(),done:false,el:0};sel=-1;hist=[];save();startTimer();draw();say(label+' 시작! 칸을 눌러 숫자를 고르세요.')}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(G&&!G.done){G.el=Math.floor((Date.now()-G.t0)/1000);$('tm').textContent=fmt(G.el)}},500)}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function say(t){$('msg').textContent=t}
+function save(){try{localStorage.setItem('mbsudoku',JSON.stringify({...G,t0:Date.now()-G.el*1000}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('mbsudoku'));if(s&&s.puz&&!s.done){G=s;return true}}catch(e){}return false}
+function draw(){
+ for(let i=0;i<81;i++){const d=cells[i],v=G.cur[i];let cls='c'+((((i/9)|0)%3===2&&i<72)?' rb':'');
+  if(G.puz[i])cls+=' g';
+  if(sel>=0){const sr=(sel/9)|0,sc=sel%9,r=(i/9)|0,c=i%9;
+   if(i===sel)cls+=' se';else if(r===sr||c===sc||(r-r%3===sr-sr%3&&c-c%3===sc-sc%3))cls+=' pe';
+   if(G.cur[sel]&&v===G.cur[sel]&&i!==sel)cls+=' sm'}
+  if(showErr&&v&&!G.puz[i]&&v!==G.sol[i])cls+=' er';
+  d.className=cls;
+  if(v)d.textContent=v;else if(G.notes[i]){let h='<span class="n">';for(let k=1;k<=9;k++)h+='<i>'+((G.notes[i]>>k&1)?k:'')+'</i>';d.innerHTML=h+'</span>'}else d.textContent=''}
+ for(let v=1;v<=9;v++){let n=0;for(let i=0;i<81;i++)if(G.cur[i]===v)n++;$('p'+v).classList.toggle('dn',n>=9)}
+ $('ms').textContent='실수 '+G.mist;$('ht').textContent='힌트 '+G.hint;$('tm').textContent=fmt(G.el);
+ document.body.classList.toggle('big',big);
+ $('nt').textContent=noteMode?'메모 켬':'메모 끔';$('nt').classList.toggle('on',noteMode);
+ $('ck').classList.toggle('on',showErr);$('bg').classList.toggle('on',big);
+}
+function put(v){if(!G||G.done||sel<0)return;if(G.puz[sel]){say('처음부터 있는 숫자예요.');return}
+ hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});if(hist.length>200)hist.shift();
+ if(noteMode){if(G.cur[sel]){say('숫자를 지우고 메모하세요.');hist.pop();return}G.notes[sel]^=1<<v}
+ else{if(G.cur[sel]===v){G.cur[sel]=0}else{G.cur[sel]=v;G.notes[sel]=0;if(v!==G.sol[sel]){G.mist++;say('앗, 이 숫자는 아니에요.')}else say('')}
+  // clear notes of peers
+  if(G.cur[sel]&&G.cur[sel]===G.sol[sel]){const r=(sel/9)|0,c=sel%9;for(let i=0;i<81;i++){const ir=(i/9)|0,ic=i%9;if(ir===r||ic===c||(ir-ir%3===r-r%3&&ic-ic%3===c-c%3))G.notes[i]&=~(1<<v)}}}
+ save();draw();check()}
+function check(){for(let i=0;i<81;i++)if(G.cur[i]!==G.sol[i])return;G.done=true;save();localStorage.removeItem('mbsudoku');
+ const used=3-G.hint;let extra='';if(G.daily){recordRank(G,used);extra='<br><button id="rk2">오늘의 순위 보기</button>'}
+ $('ovb').innerHTML='<h2>다 맞췄어요!</h2>시간 '+fmt(G.el)+'<br>실수 '+G.mist+'번 · 힌트 '+used+'번 사용'+(G.daily?'<br>오늘의 판 기록이 저장됐어요.':'')+'<br><br><button class="p" id="again">새 판 하기</button>'+extra;
+ $('ov').style.display='flex';$('again').onclick=()=>{$('ov').style.display='none';go()};if($('rk2'))$('rk2').onclick=()=>showRank(G.day,G.level)}
+function go(){newGame($('lv').value,(Math.random()*4e9)>>>0,'새 판')}
+$('nw').onclick=go;
+$('dy').onclick=()=>{const d=new Date();const s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();newGame($('lv').value,s*3+({easy:1,mid:2,hard:3}[$('lv').value]),'오늘의 판 ('+(d.getMonth()+1)+'/'+d.getDate()+')',String(s))};
+$('nt').onclick=()=>{noteMode=!noteMode;draw()};
+$('er').onclick=()=>{if(!G||G.done||sel<0||G.puz[sel])return;hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.cur[sel]=0;G.notes[sel]=0;save();draw()};
+$('hn').onclick=()=>{if(!G||G.done)return;if(sel<0){say('힌트를 받을 칸을 먼저 누르세요.');return}if(G.puz[sel]||G.cur[sel]===G.sol[sel]){say('이 칸은 이미 맞아요.');return}
+ if(G.hint<=0){say('힌트를 다 썼어요.');return}hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.hint--;G.cur[sel]=G.sol[sel];G.notes[sel]=0;say('정답을 채웠어요.');save();draw();check()};
+$('ck').onclick=()=>{showErr=!showErr;draw()};
+$('bg').onclick=()=>{big=!big;draw()};
+$('un').onclick=()=>{const h=hist.pop();if(!h||!G||G.done)return;G.cur=h.cur;G.notes=h.notes;G.mist=h.mist;save();draw()};
+$('rs').onclick=()=>{if(!G)return;if(!confirm('처음부터 다시 할까요?'))return;G.cur=G.puz.slice();G.notes=Array(81).fill(0);G.mist=0;G.hint=3;G.t0=Date.now();G.el=0;G.done=false;hist=[];save();draw()};
+$('hp').onclick=()=>{$('ovb').innerHTML='<h2>스도쿠 규칙</h2>빈칸에 1~9를 넣어요.<br>가로줄, 세로줄, 굵은 선 안의 3×3 칸마다<br>같은 숫자가 한 번씩만 들어가요.<br><br><button class="p" id="cl">닫기</button>';$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}};
+addEventListener('keydown',e=>{if(!G)return;if(e.key>='1'&&e.key<='9')put(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')$('er').onclick();
+ else if(e.key.startsWith('Arrow')){if(sel<0)sel=40;else{const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];const n=sel+d;if(n>=0&&n<81&&!(d===1&&sel%9===8)&&!(d===-1&&sel%9===0))sel=n}draw();e.preventDefault()}});
+
+// ===== 순위 =====
+const API='https://manhwa-visitor-counter.wooinzip.workers.dev/api/sudoku';
+const LN={easy:'쉬움',mid:'보통',hard:'어려움'};
+function nick(){let n=localStorage.getItem('mbnick')||'';return n}
+function askNick(){const n=(prompt('순위에 올릴 닉네임 (10자 이내)',nick())||'').trim().slice(0,10);if(n)localStorage.setItem('mbnick',n);return n}
+function todayStr(){const d=new Date();return String(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())}
+function localRanks(){try{return JSON.parse(localStorage.getItem('mbranks')||'[]')}catch(e){return[]}}
+function recordRank(g,used){const name=nick()||askNick()||'손님';const rec={name,day:g.day,level:g.level,sec:g.el,mist:g.mist,hint:used};
+ const a=localRanks();a.push(rec);localStorage.setItem('mbranks',JSON.stringify(a.slice(-200)));
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{})}
+async function showRank(day,level){day=day||todayStr();level=level||$('lv').value;
+ let rows=[],src='이 기기 기록';
+ try{const r=await fetch(API+'?day='+day+'&level='+level,{cache:'no-store'});const d=await r.json();if(r.ok&&d.ok&&Array.isArray(d.items)){rows=d.items;src='전체 순위'}else throw 0}catch(e){rows=localRanks().filter(x=>x.day===day&&x.level===level)}
+ rows=rows.slice().sort((a,b)=>a.sec-b.sec||a.mist-b.mist).slice(0,10);
+ let h='<h2>오늘의 순위</h2><div style="color:#9ba2b2;font-size:14px">'+LN[level]+' · '+src+'</div><div style="text-align:left;margin:10px 0;min-width:240px">';
+ if(!rows.length)h+='<div style="text-align:center;color:#9ba2b2">아직 기록이 없어요.<br>「오늘의 판」을 풀어 보세요.</div>';
+ rows.forEach((x,i)=>{h+='<div style="display:flex;justify-content:space-between;gap:14px;padding:4px 0">'+(i+1)+'. '+String(x.name).replace(/[<>&]/g,'')+'<span>'+fmt(x.sec)+' · 실수 '+(x.mist|0)+'</span></div>'});
+ h+='</div><button class="p" id="cl">닫기</button>';$('ovb').innerHTML=h;$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}}
+$('rk').onclick=()=>showRank();$('nk').onclick=()=>{askNick()};
+if(load()){startTimer();draw();say('이어서 하세요.')}else go();
+</script></body></html>
