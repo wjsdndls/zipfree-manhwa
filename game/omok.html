@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만화방 오목 - 추억의 만화방 게임방</title>
+<style>
+:root{--bg:#0B0C10;--card:#14161d;--line:#3a3f4d;--tx:#f3f4f7;--mut:#9ba2b2;--acc:#f5a524}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:10px 8px 28px;gap:10px;user-select:none}
+a.bk{color:var(--mut);font-size:15px;text-decoration:none;align-self:flex-start;margin-left:4px}
+h1{margin:2px 0 0;font-size:28px;color:var(--acc)}
+.sub{font-size:14px;color:var(--mut);margin-top:-6px}
+.bar,.act{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;width:min(94vw,560px)}
+select,button{font:inherit;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:11px 14px;min-height:48px}
+button{cursor:pointer}
+button.p{background:var(--acc);color:#1a1200;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+#st{min-height:28px;font-size:19px;font-weight:700;color:var(--acc);text-align:center}
+#rec{font-size:15px;color:var(--mut)}
+canvas{display:block;border:3px solid #5a3a1a;border-radius:6px;touch-action:manipulation}
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:9}
+#ov div{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:24px 20px;text-align:center;max-width:88vw;line-height:1.7;font-size:17px}
+#ov h2{margin:0 0 8px;color:var(--acc);font-size:26px}
+</style></head><body>
+<a class="bk" href="./">← 게임방</a>
+<h1>만화방 오목</h1>
+<div class="sub">추억의 만화방 · 게임방</div>
+<div class="bar">
+ <select id="lv"><option value="easy">쉬움</option><option value="mid" selected>보통</option><option value="hard">어려움</option></select>
+ <select id="sd"><option value="1">내가 흑 (먼저)</option><option value="2">내가 백 (나중)</option></select>
+ <button class="p" id="nw">새 판</button>
+</div>
+<div id="st"></div>
+<canvas id="cv"></canvas>
+<div class="act">
+ <button id="un">무르기</button>
+ <button id="cf" class="on">두기 확인 켬</button>
+ <button id="hp">규칙</button>
+</div>
+<div id="rec"></div>
+<div id="ov"><div id="ovb"></div></div>
+<script>
+function makeCore(LA){
+ const N=15, DIRS=[[1,0],[0,1],[1,1],[1,-1]];
+ const W=[0,1,12,130,2500,100000];
+ const inB=(x,y)=>x>=0&&y>=0&&x<N&&y<N;
+ function winLine(b,x,y,p){
+  for(const d of DIRS){
+   const dx=d[0],dy=d[1],cells=[[x,y]];
+   let i=x+dx,j=y+dy;
+   while(inB(i,j)&&b[j*N+i]===p){cells.push([i,j]);i+=dx;j+=dy}
+   i=x-dx;j=y-dy;
+   while(inB(i,j)&&b[j*N+i]===p){cells.push([i,j]);i-=dx;j-=dy}
+   if(cells.length>=5)return cells;
+  }
+  return null;
+ }
+ function val(b,x,y,p){
+  const q=3-p;let s=0,fourDirs=0,threeDirs=0,openFour=false;
+  for(const d of DIRS){
+   const dx=d[0],dy=d[1];let best=0;const comp={};
+   for(let st=-4;st<=0;st++){
+    let c=1,ok=true,empty=-1;
+    for(let k=0;k<5;k++){
+     const o=st+k;if(o===0)continue;
+     const i=x+o*dx,j=y+o*dy;
+     if(!inB(i,j)){ok=false;break}
+     const v=b[j*N+i];
+     if(v===q){ok=false;break}
+     if(v===p)c++;else empty=j*N+i;
+    }
+    if(!ok)continue;
+    s+=W[c];
+    if(c>best)best=c;
+    if(c===4&&empty>=0)comp[empty]=1;
+   }
+   if(best>=5)return 100000+s;
+   if(best===4){fourDirs++;if(Object.keys(comp).length>=2)openFour=true}
+   else if(best===3)threeDirs++;
+  }
+  if(openFour)s+=20000;
+  if(fourDirs>=2)s+=20000;
+  else if(fourDirs>=1&&threeDirs>=1)s+=8000;
+  else if(threeDirs>=2)s+=4000;
+  return s;
+ }
+ function cands(b){
+  let cnt=0;for(let i=0;i<N*N;i++)if(b[i])cnt++;
+  if(cnt===0)return [7*N+7];
+  const out=[];
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+   if(b[y*N+x]!==0)continue;
+   let near=false;
+   for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){
+    const i=x+dx,j=y+dy;
+    if(inB(i,j)&&b[j*N+i]!==0){near=true;break}
+   }
+   if(near)out.push(y*N+x);
+  }
+  return out;
+ }
+ function aiMove(b,me,level,rnd){
+  const op=3-me,cs=cands(b);
+  if(!cs.length)return -1;
+  const sc=cs.map(k=>{const x=k%N,y=(k/N)|0;return {k:k,s:val(b,x,y,me)+0.9*val(b,x,y,op)}});
+  sc.sort((a,c)=>c.s-a.s);
+  const top=sc[0];
+  if(top.s>=100000)return top.k;
+  if(level==='easy'){
+   if(top.s>=90000&&rnd()<0.6)return top.k;
+   const m=Math.min(6,sc.length);
+   return sc[Math.floor(rnd()*m)].k;
+  }
+  if(level==='mid'){
+   if(top.s>=90000)return top.k;
+   const pool=sc.filter(o=>o.s>=top.s*0.85).slice(0,4);
+   return pool[Math.floor(rnd()*pool.length)].k;
+  }
+  if(top.s>=90000)return top.k;
+  let best=-1e9,bk=top.k;
+  const m=Math.min(8,sc.length);
+  for(let t=0;t<m;t++){
+   const k=sc[t].k;b[k]=me;
+   let ob=0;
+   const cs2=cands(b);
+   for(const k2 of cs2){
+    const x2=k2%N,y2=(k2/N)|0;
+    const v=val(b,x2,y2,op)+0.9*val(b,x2,y2,me);
+    if(v>ob)ob=v;
+   }
+   b[k]=0;
+   const tot=sc[t].s-LA*ob+rnd()*5;
+   if(tot>best){best=tot;bk=k}
+  }
+  return bk;
+ }
+ return {N:N,winLine:winLine,aiMove:aiMove,cands:cands};
+}
+const OM=makeCore(0.8);
+const $=function(id){return document.getElementById(id)};
+const N=OM.N;
+const cv=$('cv'),g=cv.getContext('2d');
+let b=new Int8Array(N*N),human=1,turn=1,over=false,hist=[],pending=-1,thinking=false,winCells=null,confirmOn=true,css=300,step=20,timer=null;
+function rec(){try{return JSON.parse(localStorage.getItem('mbomok'))||{w:0,l:0,d:0}}catch(e){return {w:0,l:0,d:0}}}
+function saveRec(r){try{localStorage.setItem('mbomok',JSON.stringify(r))}catch(e){}}
+function showRec(){const r=rec();$('rec').textContent='내 전적 '+r.w+'승 '+r.l+'패 '+r.d+'무'}
+function say(t){$('st').textContent=t}
+function layout(){
+ const w=Math.min(innerWidth*0.94,560,innerHeight*0.6);
+ css=Math.max(240,Math.floor(w));
+ const dpr=window.devicePixelRatio||1;
+ cv.style.width=css+'px';cv.style.height=css+'px';
+ cv.width=Math.floor(css*dpr);cv.height=Math.floor(css*dpr);
+ g.setTransform(dpr,0,0,dpr,0,0);
+ step=css/(N+1);
+ draw();
+}
+function stone(x,y,p,a){
+ const r=step*0.46,cx=(x+1)*step,cy=(y+1)*step;
+ g.globalAlpha=a||1;
+ const gr=g.createRadialGradient(cx-r*0.35,cy-r*0.35,r*0.1,cx,cy,r);
+ if(p===1){gr.addColorStop(0,'#666');gr.addColorStop(1,'#050505')}else{gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#c9c9c9')}
+ g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+ if(p===2){g.strokeStyle='#888';g.lineWidth=1;g.stroke()}
+ g.globalAlpha=1;
+}
+function draw(){
+ g.clearRect(0,0,css,css);
+ const bgc=g.createLinearGradient(0,0,css,css);bgc.addColorStop(0,'#e2b366');bgc.addColorStop(1,'#c99443');
+ g.fillStyle=bgc;g.fillRect(0,0,css,css);
+ g.strokeStyle='#5a3a1a';g.lineWidth=1;g.beginPath();
+ for(let i=0;i<N;i++){const p=(i+1)*step;g.moveTo(step,p);g.lineTo(N*step,p);g.moveTo(p,step);g.lineTo(p,N*step)}
+ g.stroke();
+ g.fillStyle='#5a3a1a';
+ [[3,3],[3,11],[11,3],[11,11],[7,7]].forEach(function(s){g.beginPath();g.arc((s[0]+1)*step,(s[1]+1)*step,step*0.11,0,Math.PI*2);g.fill()});
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=b[y*N+x];if(v)stone(x,y,v)}
+ if(hist.length){const k=hist[hist.length-1];g.fillStyle='#e03030';g.beginPath();g.arc((k%N+1)*step,(((k/N)|0)+1)*step,step*0.12,0,Math.PI*2);g.fill()}
+ if(pending>=0&&!over){
+  const px=pending%N,py=(pending/N)|0;
+  stone(px,py,human,0.55);
+  g.strokeStyle='#e03030';g.lineWidth=2;g.strokeRect((px+1)*step-step*0.5,(py+1)*step-step*0.5,step,step);
+ }
+ if(winCells){g.strokeStyle='#e03030';g.lineWidth=3;winCells.forEach(function(c){g.beginPath();g.arc((c[0]+1)*step,(c[1]+1)*step,step*0.5,0,Math.PI*2);g.stroke()})}
+}
+function newGame(){
+ clearTimeout(timer);
+ b=new Int8Array(N*N);hist=[];over=false;winCells=null;pending=-1;thinking=false;turn=1;
+ human=+$('sd').value;
+ if(human===2){thinking=true;say('컴퓨터가 먼저 둬요.');timer=setTimeout(aiTurn,400)}
+ else say('내 차례예요. 칸을 눌러 보세요.');
+ draw();
+}
+function place(k,p){
+ b[k]=p;hist.push(k);
+ const w=OM.winLine(b,k%N,(k/N)|0,p);
+ if(w){
+  over=true;winCells=w;
+  const r=rec();
+  if(p===human){r.w++;say('이겼어요! 축하해요.')}else{r.l++;say('졌어요. 다시 도전해 보세요.')}
+  saveRec(r);showRec();
+ }else if(hist.length>=N*N){
+  over=true;const r=rec();r.d++;saveRec(r);showRec();say('비겼어요.');
+ }else{turn=3-p}
+ draw();
+}
+function aiTurn(){
+ thinking=false;if(over)return;
+ const k=OM.aiMove(b,3-human,$('lv').value,Math.random);
+ if(k<0){over=true;say('비겼어요.');draw();return}
+ place(k,3-human);
+ if(!over)say('내 차례예요.');
+}
+cv.addEventListener('pointerdown',function(e){
+ if(over||thinking||turn!==human)return;
+ const r=cv.getBoundingClientRect();
+ const px=(e.clientX-r.left)*(css/r.width),py=(e.clientY-r.top)*(css/r.height);
+ const x=Math.round(px/step)-1,y=Math.round(py/step)-1;
+ if(x<0||y<0||x>=N||y>=N)return;
+ const k=y*N+x;if(b[k])return;
+ if(confirmOn&&pending!==k){pending=k;say('같은 곳을 한 번 더 누르면 둬요.');draw();return}
+ pending=-1;place(k,human);
+ if(!over){thinking=true;say('컴퓨터가 생각해요...');timer=setTimeout(aiTurn,350)}
+});
+$('nw').onclick=newGame;
+$('sd').onchange=newGame;
+$('un').onclick=function(){
+ if(thinking||!hist.length)return;
+ if(human===2&&hist.length<=1)return;
+ clearTimeout(timer);
+ if(b[hist[hist.length-1]]!==human){b[hist.pop()]=0}
+ if(hist.length&&b[hist[hist.length-1]]===human){b[hist.pop()]=0}
+ over=false;winCells=null;pending=-1;turn=human;
+ say('한 수 물렀어요. 내 차례예요.');draw();
+};
+$('cf').onclick=function(){confirmOn=!confirmOn;pending=-1;$('cf').textContent=confirmOn?'두기 확인 켬':'두기 확인 끔';$('cf').classList.toggle('on',confirmOn);draw()};
+$('hp').onclick=function(){
+ $('ovb').innerHTML='<h2>오목 규칙</h2>흑과 백이 번갈아 한 곳에 돌을 놓아요.<br>가로, 세로, 대각선으로<br>내 돌 5개를 먼저 이으면 이겨요.<br>6개 이상 이어도 이겨요.<br>흑이 먼저 두고, 금지 수는 없어요.<br><br>「두기 확인」이 켜져 있으면<br>같은 곳을 두 번 눌러야 놓아요.<br><br><button class="p" id="cl">닫기</button>';
+ $('ov').style.display='flex';
+ $('cl').onclick=function(){$('ov').style.display='none'};
+};
+addEventListener('resize',layout);
+showRec();layout();newGame();
+</script></body></html>

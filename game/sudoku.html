@@ -33,8 +33,11 @@ button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 .act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:var(--s)}
 .act button{padding:11px 4px;font-size:16px}
 #ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:9}
-#ov div{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:26px 22px;text-align:center;max-width:86vw;line-height:1.6}
+#ov>div{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:26px 22px;text-align:center;max-width:86vw;line-height:1.6}
 #ov h2{margin:0 0 8px;color:var(--acc);font-size:26px}
+#ov.sheet{align-items:flex-end;background:transparent;pointer-events:none}
+#ov.sheet>div{pointer-events:auto;margin-bottom:10px;padding:14px 16px;width:min(94vw,560px);max-width:none;background:rgba(20,22,29,.94);line-height:1.5;font-size:16px}
+#ov.sheet h2{font-size:22px;margin:0 0 4px}
 #msg{min-height:22px;font-size:15px;color:var(--mut)}
 </style></head><body>
 <a href="./" style="color:#9ba2b2;font-size:13px;text-decoration:none;align-self:flex-start;margin-left:4px">← 게임방</a>
@@ -82,7 +85,7 @@ let G=null,sel=-1,noteMode=false,showErr=true,big=false,timer=null,hist=[];
 const cells=[];const B=$('board');
 for(let i=0;i<81;i++){const d=document.createElement('div');d.className='c'+((((i/9)|0)%3===2&&i<72)?' rb':'');d.onclick=()=>{sel=i;draw()};B.appendChild(d);cells.push(d)}
 const P=$('pad');for(let v=1;v<=9;v++){const b=document.createElement('button');b.textContent=v;b.id='p'+v;b.onclick=()=>put(v);P.appendChild(b)}
-function newGame(level,seed,label,daily){const{puz,sol}=make(level,seed);G={level,seed,label,daily:!!daily,day:daily||'',puz,sol,cur:puz.slice(),notes:Array(81).fill(0),mist:0,hint:3,t0:Date.now(),done:false,el:0};sel=-1;hist=[];save();startTimer();draw();say(label+' 시작! 칸을 눌러 숫자를 고르세요.')}
+function newGame(level,seed,label,daily){const{puz,sol}=make(level,seed);G={level,seed,label,daily:!!daily,day:daily||'',puz,sol,cur:puz.slice(),notes:Array(81).fill(0),mist:0,hint:3,t0:Date.now(),done:false,el:0};sel=-1;hist=[];save();startTimer();apiStart(G);draw();say(label+' 시작! 칸을 눌러 숫자를 고르세요.')}
 function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(G&&!G.done){G.el=Math.floor((Date.now()-G.t0)/1000);$('tm').textContent=fmt(G.el)}},500)}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function say(t){$('msg').textContent=t}
@@ -103,17 +106,23 @@ function draw(){
  $('nt').textContent=noteMode?'메모 켬':'메모 끔';$('nt').classList.toggle('on',noteMode);
  $('ck').classList.toggle('on',showErr);$('bg').classList.toggle('on',big);
 }
-function put(v){if(!G||G.done||sel<0)return;if(G.puz[sel]){say('처음부터 있는 숫자예요.');return}
+function put(v){let placed=false;if(!G||G.done||sel<0)return;if(G.puz[sel]){say('처음부터 있는 숫자예요.');return}
  hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});if(hist.length>200)hist.shift();
  if(noteMode){if(G.cur[sel]){say('숫자를 지우고 메모하세요.');hist.pop();return}G.notes[sel]^=1<<v}
- else{if(G.cur[sel]===v){G.cur[sel]=0}else{G.cur[sel]=v;G.notes[sel]=0;if(v!==G.sol[sel]){G.mist++;say('앗, 이 숫자는 아니에요.')}else say('')}
+ else{if(G.cur[sel]===v){G.cur[sel]=0}else{G.cur[sel]=v;G.notes[sel]=0;placed=true;if(v!==G.sol[sel]){G.mist++;say('앗, 이 숫자는 아니에요.')}else say('')}
   // clear notes of peers
   if(G.cur[sel]&&G.cur[sel]===G.sol[sel]){const r=(sel/9)|0,c=sel%9;for(let i=0;i<81;i++){const ir=(i/9)|0,ic=i%9;if(ir===r||ic===c||(ir-ir%3===r-r%3&&ic-ic%3===c-c%3))G.notes[i]&=~(1<<v)}}}
- save();draw();check()}
+ save();draw();check();if(placed&&!G.done)advance()}
+function advance(){for(let i=sel+1;i<81;i++){if(!G.cur[i]){sel=i;draw();return}}}
 function check(){for(let i=0;i<81;i++)if(G.cur[i]!==G.sol[i])return;G.done=true;save();localStorage.removeItem('mbsudoku');
- const used=3-G.hint;let extra='';if(G.daily){recordRank(G,used);extra='<br><button id="rk2">오늘의 순위 보기</button>'}
- $('ovb').innerHTML='<h2>다 맞췄어요!</h2>시간 '+fmt(G.el)+'<br>실수 '+G.mist+'번 · 힌트 '+used+'번 사용'+(G.daily?'<br>오늘의 판 기록이 저장됐어요.':'')+'<br><br><button class="p" id="again">새 판 하기</button>'+extra;
- $('ov').style.display='flex';$('again').onclick=()=>{$('ov').style.display='none';go()};if($('rk2'))$('rk2').onclick=()=>showRank(G.day,G.level)}
+ const used=3-G.hint;let pr=null;if(G.daily)pr=recordRank(G,used);
+ $('ovb').innerHTML='<h2>다 맞췄어요!</h2><div>시간 '+fmt(G.el)+' · 실수 '+G.mist+'번 · 힌트 '+used+'번</div>'+(G.daily?'<div id="rkmsg" style="color:#9ba2b2;font-size:15px;margin-top:2px">오늘의 판 기록을 저장하는 중…</div>':'')+'<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="p" id="again">새 판</button>'+(G.daily?'<button id="rk2">순위 보기</button>':'')+'<button id="cls">닫기</button></div>';
+ $('ov').className='sheet';$('ov').style.display='flex';
+ const dd=G.day,lv=G.level;
+ $('again').onclick=()=>{$('ov').style.display='none';go()};
+ $('cls').onclick=()=>{$('ov').style.display='none'};
+ if($('rk2'))$('rk2').onclick=()=>showRank(dd,lv);
+ if(pr)pr.then(m=>{const el=$('rkmsg');if(el)el.textContent=m})}
 function go(){newGame($('lv').value,(Math.random()*4e9)>>>0,'새 판')}
 $('nw').onclick=go;
 $('dy').onclick=()=>{const d=new Date();const s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();newGame($('lv').value,s*3+({easy:1,mid:2,hard:3}[$('lv').value]),'오늘의 판 ('+(d.getMonth()+1)+'/'+d.getDate()+')',String(s))};
@@ -125,7 +134,7 @@ $('ck').onclick=()=>{showErr=!showErr;draw()};
 $('bg').onclick=()=>{big=!big;draw()};
 $('un').onclick=()=>{const h=hist.pop();if(!h||!G||G.done)return;G.cur=h.cur;G.notes=h.notes;G.mist=h.mist;save();draw()};
 $('rs').onclick=()=>{if(!G)return;if(!confirm('처음부터 다시 할까요?'))return;G.cur=G.puz.slice();G.notes=Array(81).fill(0);G.mist=0;G.hint=3;G.t0=Date.now();G.el=0;G.done=false;hist=[];save();draw()};
-$('hp').onclick=()=>{$('ovb').innerHTML='<h2>스도쿠 규칙</h2>빈칸에 1~9를 넣어요.<br>가로줄, 세로줄, 굵은 선 안의 3×3 칸마다<br>같은 숫자가 한 번씩만 들어가요.<br><br><button class="p" id="cl">닫기</button>';$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}};
+$('hp').onclick=()=>{$('ovb').innerHTML='<h2>스도쿠 규칙</h2>빈칸에 1~9를 넣어요.<br>가로줄, 세로줄, 굵은 선 안의 3×3 칸마다<br>같은 숫자가 한 번씩만 들어가요.<br><br><button class="p" id="cl">닫기</button>';$('ov').className='';$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}};
 addEventListener('keydown',e=>{if(!G)return;if(e.key>='1'&&e.key<='9')put(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')$('er').onclick();
  else if(e.key.startsWith('Arrow')){if(sel<0)sel=40;else{const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];const n=sel+d;if(n>=0&&n<81&&!(d===1&&sel%9===8)&&!(d===-1&&sel%9===0))sel=n}draw();e.preventDefault()}});
 
@@ -135,18 +144,40 @@ const LN={easy:'쉬움',mid:'보통',hard:'어려움'};
 function nick(){let n=localStorage.getItem('mbnick')||'';return n}
 function askNick(){const n=(prompt('순위에 올릴 닉네임 (10자 이내)',nick())||'').trim().slice(0,10);if(n)localStorage.setItem('mbnick',n);return n}
 function todayStr(){const d=new Date();return String(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())}
-function localRanks(){try{return JSON.parse(localStorage.getItem('mbranks')||'[]')}catch(e){return[]}}
-function recordRank(g,used){const name=nick()||askNick()||'손님';const rec={name,day:g.day,level:g.level,sec:g.el,mist:g.mist,hint:used};
- const a=localRanks();a.push(rec);localStorage.setItem('mbranks',JSON.stringify(a.slice(-200)));
- fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{})}
+function localRanks(){try{const a=JSON.parse(localStorage.getItem('mbranks')||'[]');const m={};a.forEach(x=>{const k=x.day+'|'+x.level;if(!m[k]||x.sec<m[k].sec)m[k]=x});return Object.keys(m).map(k=>m[k])}catch(e){return[]}}
+function saveLocal(rec){try{const a=localRanks().filter(x=>!(x.day===rec.day&&x.level===rec.level&&x.sec<=rec.sec));a.push(rec);localStorage.setItem('mbranks',JSON.stringify(a.slice(-200)))}catch(e){}}
+function uid(){let u='';try{u=localStorage.getItem('mbuid')||''}catch(e){}
+ if(!/^[A-Za-z0-9_-]{16,40}$/.test(u)){const cs='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';const a=new Uint8Array(24);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<24;i++)a[i]=Math.floor(Math.random()*256);
+  u='';for(let i=0;i<24;i++)u+=cs[a[i]%62];try{localStorage.setItem('mbuid',u)}catch(e){}}
+ return u}
+function api(path,opt){const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
+ return fetch(API+path,Object.assign({signal:c.signal,cache:'no-store'},opt||{})).then(r=>{clearTimeout(t);return r.json()}).catch(()=>{clearTimeout(t);return null})}
+function apiStart(g){if(!g||!g.daily)return;api('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid(),day:g.day,level:g.level})})}
+function esc(x){return String(x==null?'':x).replace(/[<>&"']/g,'')}
+function recordRank(g,used){const name=nick()||askNick()||'손님';
+ saveLocal({name:name,day:g.day,level:g.level,sec:g.el,mist:g.mist,hint:used});
+ const fallback='오늘의 판 기록이 이 기기에 저장됐어요.';
+ return api('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid(),name:name,day:g.day,level:g.level,sec:g.el,mist:g.mist,hint:used,sol:g.sol.join('')})})
+  .then(d=>(d&&d.ok&&d.rank)?('오늘의 판 전체 '+d.total+'명 중 '+d.rank+'위'):fallback).catch(()=>fallback)}
 async function showRank(day,level){day=day||todayStr();level=level||$('lv').value;
- let rows=[],src='이 기기 기록';
- try{const r=await fetch(API+'?day='+day+'&level='+level,{cache:'no-store'});const d=await r.json();if(r.ok&&d.ok&&Array.isArray(d.items)){rows=d.items;src='전체 순위'}else throw 0}catch(e){rows=localRanks().filter(x=>x.day===day&&x.level===level)}
- rows=rows.slice().sort((a,b)=>a.sec-b.sec||a.mist-b.mist).slice(0,10);
- let h='<h2>오늘의 순위</h2><div style="color:#9ba2b2;font-size:14px">'+LN[level]+' · '+src+'</div><div style="text-align:left;margin:10px 0;min-width:240px">';
- if(!rows.length)h+='<div style="text-align:center;color:#9ba2b2">아직 기록이 없어요.<br>「오늘의 판」을 풀어 보세요.</div>';
- rows.forEach((x,i)=>{h+='<div style="display:flex;justify-content:space-between;gap:14px;padding:4px 0">'+(i+1)+'. '+String(x.name).replace(/[<>&]/g,'')+'<span>'+fmt(x.sec)+' · 실수 '+(x.mist|0)+'</span></div>'});
- h+='</div><button class="p" id="cl">닫기</button>';$('ovb').innerHTML=h;$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}}
+ const d=await api('?day='+day+'&level='+level+'&uid='+uid());
+ const online=!!(d&&d.ok&&Array.isArray(d.items));
+ const row=(i,x)=>'<div style="display:flex;justify-content:space-between;gap:14px;padding:4px 0"><span>'+(i+1)+'. '+esc(x.name)+'</span><span>'+fmt(x.sec)+' · 실수 '+(x.mist|0)+'</span></div>';
+ const sub='color:#f5a524;font-weight:700;margin-top:10px';
+ let h='<h2>오늘의 순위</h2><div style="color:#9ba2b2;font-size:14px">'+LN[level]+'</div><div style="text-align:left;min-width:250px;margin:8px 0">';
+ if(online){
+  h+='<div style="'+sub+'">전체 순위 ('+(d.total|0)+'명)</div>';
+  if(!d.items.length)h+='<div style="color:#9ba2b2;padding:4px 0">아직 기록이 없어요. 「오늘의 판」을 풀어 보세요.</div>';
+  d.items.slice(0,10).forEach((x,i)=>{h+=row(i,x)});
+  h+=d.me?'<div style="margin-top:6px;color:#f5a524">내 순위 '+d.me.rank+'위 · '+fmt(d.me.sec)+'</div>':'<div style="margin-top:6px;color:#9ba2b2">오늘 내 기록은 아직 없어요.</div>';
+ }
+ const loc=localRanks().filter(x=>x.level===level).sort((a,b)=>String(b.day).localeCompare(String(a.day))).slice(0,7);
+ h+='<div style="'+sub+'">이 기기 기록</div>';
+ if(!loc.length)h+='<div style="color:#9ba2b2;padding:4px 0">아직 기록이 없어요.</div>';
+ loc.forEach(x=>{const ds=String(x.day);h+='<div style="display:flex;justify-content:space-between;gap:14px;padding:4px 0"><span>'+ds.slice(4,6)+'/'+ds.slice(6,8)+'</span><span>'+fmt(x.sec)+' · 실수 '+(x.mist|0)+'</span></div>'});
+ h+='</div><button class="p" id="cl">닫기</button>';
+ $('ovb').innerHTML=h;$('ov').className='';$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}}
 $('rk').onclick=()=>showRank();$('nk').onclick=()=>{askNick()};
-if(load()){startTimer();draw();say('이어서 하세요.')}else go();
+if(load()){startTimer();apiStart(G);draw();say('이어서 하세요.')}else go();
 </script></body></html>
