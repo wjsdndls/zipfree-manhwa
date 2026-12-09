@@ -1173,9 +1173,10 @@ function adultCardHTML(e){
   const badge = '<span class="pill live">공개 중</span>';
   const img = epImage(e);
   const epNo = String(e.no || '').replace(/[^0-9]/g, '').padStart(2, '0') || '01';
+  const ph = `<span class="ph"${img ? ' hidden' : ''} aria-hidden="true"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. ${epNo} · ON YOUTUBE</em></span>`;
   const shot = img
-    ? `<img src="${img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" ${e.yt ? `onerror="this.onerror=null;this.src='${ytFallback(e.yt)}'"` : ''}>${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
-    : `<span class="ph"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. ${epNo} · ON YOUTUBE</em></span>`;
+    ? `<img src="${img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" data-fb="${e.yt ? ytFallback(e.yt) : ''}" onerror="adultShotError(this)">${ph}${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
+    : ph;
   return `
     <div class="adult-shot">${shot}</div>
     <div class="adult-info">
@@ -1186,6 +1187,20 @@ function adultCardHTML(e){
       <div class="adult-traits"><span>만화 컷 연재</span><span>대사 보이스</span><span>효과음</span><span>긴 호흡</span></div>
       <span class="adult-go">바로 재생 <span aria-hidden="true">→</span></span>
     </div>`;
+}
+
+/* 성인 만화방 스틸컷이 없거나 깨졌을 때 — 유튜브 썸네일을 한 번 시도하고,
+   그것도 안 되면 깨진 이미지 아이콘 대신 원래의 글자 표지를 보여 줍니다. */
+function adultShotError(img){
+  const fb = img.dataset.fb;
+  if (fb && img.dataset.tried !== '1'){
+    img.dataset.tried = '1';
+    img.src = fb;
+    return;
+  }
+  const ph = img.parentNode && img.parentNode.querySelector('.ph');
+  if (ph) ph.hidden = false;
+  img.remove();
 }
 
 function renderAdult(){
