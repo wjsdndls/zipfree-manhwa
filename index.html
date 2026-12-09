@@ -88,13 +88,14 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 
 /* ---------- header / menu ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,12,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.nav{display:flex;align-items:center;gap:14px;height:var(--header-h)}
+.nav{display:flex;align-items:center;gap:12px;height:var(--header-h)}
 .brand{display:flex;align-items:baseline;gap:9px;flex:0 0 auto}
 .brand b{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:21px;letter-spacing:-.01em;color:#fff}
 .brand i{font-style:normal;font-size:10px;letter-spacing:.32em;color:var(--red);font-weight:900}
-.menu{display:flex;gap:5px;margin-left:10px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
+.menu{display:flex;gap:5px;margin-left:10px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.menu::-webkit-scrollbar{display:none}
 /* 메뉴 버튼은 높이 48px 이상·글자 18px 이상 — 8개가 되도 한 줄에 들어가도록 여백을 넉넉히 잡았다 */
-.menu a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:18px;font-weight:700;color:#C2C8D5;padding:0 10px;border-radius:999px;white-space:nowrap;transition:background .18s,color .18s}
+.menu a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:18px;font-weight:700;color:#C2C8D5;padding:0 7px;border-radius:999px;flex:0 0 auto;white-space:nowrap;transition:background .18s,color .18s}
 .menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .menu a[aria-current="page"]{background:#fff;color:#0B0C10}
 .menu .sm{display:none}
@@ -478,10 +479,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .gate-actions button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
 /* ---------- responsive ---------- */
-@media (max-width:1420px){
+
+/* 폭이 좁아 8개 메뉴·칩·구독 버튼이 한 줄에 빠듯할 때는 브랜드 옆 ZIPFREE 표기만 접는다
+   (메뉴·칩·구독 버튼은 그대로). 게임방이 붙은 8개 메뉴 기준으로 잡았다. */
+@media (max-width:1360px){
+  .menu a{padding:0 8px}
+  .nav:has(.menu a[data-nav="game"]) .brand i{display:none}
+}
+@media (max-width:1180px){
   .chip{display:none}
 }
-
 @media (max-width:1200px) and (min-width:901px){
   .menu .lg{display:none}
   .menu .sm{display:inline}
