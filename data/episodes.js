@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-09T03:19:43.551Z",
+  "updated": "2026-12-09T07:02:27.039Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -293,6 +293,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "uL5v-pBHip0",
+      "work": "별똥별 원정대",
+      "hook": "깡통 로켓에 꿈을 가득 싣고 출동!",
+      "title": "'별똥별 원정대' | 강철호 & 윤보라 | 깡통 로켓에 꿈을 가득 싣고 출동! #shorts #강철호",
+      "published": "2026-12-09T06:00:02+00:00"
+    },
     {
       "id": "Hex7jzih-Ts",
       "work": "교실 소동 대작전",
