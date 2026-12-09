@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>만화방 고스톱</title><meta name="theme-color" content="#0B0C10"><style>:root{--bg:#0B0C10;--card:#14161d;--line:#2a2e3a;--tx:#f3f4f7;--mut:#9ba2b2;--acc:#f5a524;--felt:#1b5e3a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans KR',system-ui,sans-serif;max-width:560px;margin-inline:auto;padding:10px 10px 90px}a.back{color:var(--mut);font-size:15px;text-decoration:none}h1{margin:6px 0;font-size:26px;color:var(--acc)}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}.bar button{background:#252936;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}.zone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}.lab{color:var(--mut);font-size:17px;margin-bottom:6px}.cap{font-size:20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cp{padding:3px 9px;border-radius:999px;background:#252936;font-weight:700}.cp.g{color:#ffd54a}.cp.d{color:#ff9f5a}.cp.t{color:#7ec8ff}.cp.p{color:#cfd3dc}.pt{margin-left:auto;font-size:26px;font-weight:900;color:var(--acc)}.pp{width:100%;color:var(--mut);font-size:14px}.floorz{background:var(--felt);border-radius:14px;padding:10px;margin:8px 0;min-height:150px}.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.empty{color:#bfe3cf;padding:30px;text-align:center;font-size:17px}.card{position:relative;width:60px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.card svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px #0008)}.card.big{width:120px;cursor:default}.card.sel{transform:translateY(-12px)}.card.sel svg{filter:drop-shadow(0 0 5px #f5a524) drop-shadow(0 0 5px #f5a524)}.card.hit svg{filter:drop-shadow(0 0 5px #4ad07a) drop-shadow(0 0 5px #4ad07a)}.card.stuck svg{filter:drop-shadow(0 0 4px #e33)}.stk{position:absolute;top:-6px;right:-6px;background:#e33;color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;text-decoration:none;display:flex;align-items:center;justify-content:center}#prev{display:none;justify-content:center;padding:6px}#prev.on{display:flex}#hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:12px}#msg{background:#202432;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:22px;line-height:1.5;min-height:60px}#playbar{position:fixed;left:0;right:0;bottom:0;background:#0B0C10ee;padding:10px;display:flex;justify-content:center}#play{width:min(540px,100%);font-size:26px;font-weight:800;padding:14px;border-radius:14px;border:0;background:var(--acc);color:#1a1200}#play:disabled{background:#3a3f4d;color:#9ba2b2}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9}.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(420px,92%);text-align:center}.box h2{font-size:30px;margin:0 0 8px;color:var(--acc)}.box p{font-size:22px;line-height:1.5;margin:6px 0}.box button{font-size:28px;font-weight:800;padding:14px 22px;margin:8px 6px 0;border-radius:12px;border:0}#goBtn{background:#e33;color:#fff}#stopBtn{background:#2f9e5f;color:#fff}#again{background:var(--acc);color:#1a1200}</style></head><body>
+<a class="back" href="./">← 게임방</a><h1>만화방 고스톱</h1>
+<div class="bar"><span id="tot"></span><span><button id="newgame">새 판</button> <button id="resetbtn">점수 지우기</button></span></div>
+<div class="zone"><div class="lab" id="comhand"></div><div class="cap" id="comcap"></div></div>
+<div class="floorz"><div class="lab" style="color:#bfe3cf">바닥 · <span id="deck"></span></div><div class="grid" id="floor"></div></div>
+<div id="msg"></div>
+<div class="zone"><div class="lab">내가 딴 패</div><div class="cap" id="mecap"></div></div>
+<div class="zone"><div id="prev"></div><div class="lab">내 손패 (눌러서 고르고, 한 번 더 누르면 내요)</div><div id="hand"></div></div>
+<p style="color:#9ba2b2;font-size:13px;line-height:1.6;margin-top:18px">화투 그림: Louie Mantia, すけじょ, Marcus Richert 원작 · Spenĉjo 편집 — 위키미디어 커먼즈 <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hwatu" style="color:#9ba2b2">SVG Hwatu</a>, 라이선스 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" style="color:#9ba2b2">CC BY-SA 4.0</a>. 파일 크기를 줄이려고 숫자 자릿수를 줄이고 메타데이터를 뺐으며, 같은 라이선스로 제공합니다.</p>
+<div id="playbar"><button id="play" disabled>낼 패를 눌러요</button></div>
+<div class="modal" id="gomodal"><div class="box"><h2 id="gosc"></h2><p>7점이 났어요. 더 할까요?</p><button id="goBtn">고</button><button id="stopBtn">스톱</button></div></div>
+<div class="modal" id="endmodal"><div class="box"><div id="endtxt"></div><p id="endtot" style="color:#9ba2b2;font-size:16px"></p><button id="again">다음 판</button></div></div>
+<script src="hwatu_a.js"></script><script src="hwatu_b.js"></script><script src="hwatu_c.js"></script>
+<script>
+var SYM=["","🌲","🌸","🌷","🌿","🪻","🌺","🌾","🌕","🏵️","🍁","🍃","🌧️"];var NAME=["","송학","매조","벚꽃","흑싸리","난초","모란","홍싸리","공산","국화","단풍","오동","비"];var DEF={"1":[["gwang"],["tti","hong"],["pi"],["pi"]],"2":[["dong"],["tti","hong"],["pi"],["pi"]],"3":[["gwang"],["tti","hong"],["pi"],["pi"]],"4":[["dong"],["tti","cho"],["pi"],["pi"]],"5":[["dong"],["tti","cho"],["pi"],["pi"]],"6":[["dong"],["tti","cheong"],["pi"],["pi"]],"7":[["dong"],["tti","cho"],["pi"],["pi"]],"8":[["gwang"],["dong"],["pi"],["pi"]],"9":[["dong"],["tti","cheong"],["pi"],["pi"]],"10":[["dong"],["tti","cheong"],["pi"],["pi"]],"11":[["gwang"],["pi",2],["pi"],["pi"]],"12":[["gwang"],["dong"],["tti","plain"],["pi",2]]};
+function makeDeck(){var d=[],id=0;for(var m=1;m<=12;m++){for(var i=0;i<4;i++){var t=DEF[m][i];d.push({id:id++,month:m,type:t[0],sub:(t[0]==='tti'?t[1]:''),pv:(t[0]==='pi'?(t[1]||1):0)});}}return d;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function other(s){return s==='me'?'com':'me';}
+function val(c){return c.type==='gwang'?40:(c.type==='dong'?30:(c.type==='tti'?20:(c.pv===2?12:10)));}
+function bestOf(arr){var b=arr[0];for(var i=1;i<arr.length;i++)if(val(arr[i])>val(b))b=arr[i];return b;}
+function newGame(first){var d=shuffle(makeDeck());var floor=d.splice(0,8);var me=d.splice(0,10),com=d.splice(0,10);return {deck:d,floor:floor,hands:{me:me,com:com},cap:{me:[],com:[]},goes:{me:0,com:0},turn:first||'me',stuck:{},over:null};}
+function removeFrom(arr,c){var i=arr.indexOf(c);if(i>=0)arr.splice(i,1);}
+function takePi(st,side){var arr=st.cap[other(side)],pick=null,i;for(i=0;i<arr.length;i++){if(arr[i].type==='pi'&&arr[i].pv===1){pick=arr[i];break;}}if(!pick){for(i=0;i<arr.length;i++){if(arr[i].type==='pi'){pick=arr[i];break;}}}if(!pick)return null;removeFrom(arr,pick);st.cap[side].push(pick);return pick;}
+function sameMonth(st,month){return st.floor.filter(function(c){return c.month===month;});}
+function playTurn(st,side,card){
+ var ev=[],hand=st.hands[side];if(hand.indexOf(card)<0)return {err:'no card'};
+ removeFrom(hand,card);var m=sameMonth(st,card.month);var pend=null,placed=false,pendCount=0,drawn=null;
+ if(m.length===0){st.floor.push(card);placed=true;}
+ else if(m.length===1){pend=[card,m[0]];removeFrom(st.floor,m[0]);pendCount=1;}
+ else if(m.length===2){var b=bestOf(m);pend=[card,b];removeFrom(st.floor,b);pendCount=2;}
+ else{var all=m.concat([card]);var stuckEat=!!st.stuck[card.month];all.forEach(function(c){removeFrom(st.floor,c);st.cap[side].push(c);});delete st.stuck[card.month];takePi(st,side);ev.push(stuckEat?'뻑 먹기':'네 장 모으기');}
+ if(st.deck.length>0){
+  drawn=st.deck.pop();var d=drawn;
+  if(placed){
+   if(d.month===card.month){removeFrom(st.floor,card);st.cap[side].push(card,d);takePi(st,side);ev.push('쪽');}
+   else{var mm=sameMonth(st,d.month);if(mm.length===0)st.floor.push(d);else if(mm.length>=3){mm.concat([d]).forEach(function(c){removeFrom(st.floor,c);st.cap[side].push(c);});var se=!!st.stuck[d.month];delete st.stuck[d.month];takePi(st,side);ev.push(se?'뻑 먹기':'네 장 모으기');}else{var bb=bestOf(mm);removeFrom(st.floor,bb);st.cap[side].push(d,bb);}}
+  }else if(pend){
+   if(d.month===card.month){
+    if(pendCount===1){st.floor.push(pend[0],pend[1],d);st.stuck[card.month]=true;ev.push('뻑');}
+    else{var rest=sameMonth(st,card.month);rest.forEach(function(c){removeFrom(st.floor,c);});st.cap[side].push.apply(st.cap[side],pend.concat(rest,[d]));takePi(st,side);takePi(st,side);ev.push('따닥');}
+   }else{
+    st.cap[side].push(pend[0],pend[1]);
+    var m2=sameMonth(st,d.month);if(m2.length===0)st.floor.push(d);else if(m2.length>=3){m2.concat([d]).forEach(function(c){removeFrom(st.floor,c);st.cap[side].push(c);});var se2=!!st.stuck[d.month];delete st.stuck[d.month];takePi(st,side);ev.push(se2?'뻑 먹기':'네 장 모으기');}else{var b2=bestOf(m2);removeFrom(st.floor,b2);st.cap[side].push(d,b2);}
+   }
+  }else{
+   var m3=sameMonth(st,d.month);if(m3.length===0)st.floor.push(d);else if(m3.length>=3){m3.concat([d]).forEach(function(c){removeFrom(st.floor,c);st.cap[side].push(c);});var se3=!!st.stuck[d.month];delete st.stuck[d.month];takePi(st,side);ev.push(se3?'뻑 먹기':'네 장 모으기');}else{var b3=bestOf(m3);removeFrom(st.floor,b3);st.cap[side].push(d,b3);}
+  }
+ }else if(pend){st.cap[side].push(pend[0],pend[1]);}
+ if(st.floor.length===0&&(st.deck.length>0||st.hands.me.length>0||st.hands.com.length>0)){takePi(st,side);ev.push('싹쓸이');}
+ return {side:side,played:card,drawn:drawn,events:ev};}
+function scoreOf(cap,goes){var s=0,parts=[],gw=[],dg=[],tt=[],pi=0,i,c;
+ for(i=0;i<cap.length;i++){c=cap[i];if(c.type==='gwang')gw.push(c);else if(c.type==='dong')dg.push(c);else if(c.type==='tti')tt.push(c);else pi+=c.pv;}
+ if(gw.length>=5){s+=15;parts.push('오광 15');}else if(gw.length===4){s+=4;parts.push('사광 4');}else if(gw.length===3){var hasBi=gw.some(function(x){return x.month===12;});s+=hasBi?2:3;parts.push(hasBi?'비삼광 2':'삼광 3');}
+ var cnt=function(sub){return tt.filter(function(x){return x.sub===sub;}).length;};
+ if(cnt('hong')===3){s+=3;parts.push('홍단 3');}if(cnt('cheong')===3){s+=3;parts.push('청단 3');}if(cnt('cho')===3){s+=3;parts.push('초단 3');}
+ var god=dg.filter(function(x){return x.month===2||x.month===4||x.month===8;}).length;if(god===3){s+=5;parts.push('고도리 5');}
+ if(dg.length>=5){s+=dg.length-4;parts.push('열끗 '+(dg.length-4));}
+ if(tt.length>=5){s+=tt.length-4;parts.push('띠 '+(tt.length-4));}
+ if(pi>=10){s+=pi-9;parts.push('피 '+(pi-9));}
+ if(goes>0){s+=goes;parts.push('고 '+goes);}
+ return {score:s,parts:parts};}
+function aiChoose(st,side){var hand=st.hands[side],best=null,bv=-1e9;
+ for(var i=0;i<hand.length;i++){var c=hand[i],m=sameMonth(st,c.month),v=0;
+  if(m.length===0){v=-val(c)/10;}else if(m.length===1){v=val(c)+val(m[0]);}else if(m.length===2){v=val(c)+val(bestOf(m))+5;}else{v=val(c)+m.reduce(function(a,x){return a+val(x);},0)+50;}
+  if(st.stuck[c.month]&&m.length<3)v-=30;
+  var same=hand.filter(function(x){return x!==c&&x.month===c.month;}).length;if(m.length===0&&same>0)v-=5;
+  if(v>bv){bv=v;best=c;}}
+ return best;}
+var st=null,busy=false,sel=null,lastGo={me:0,com:0},first='me';
+var total={me:0,com:0};try{var sv=JSON.parse(localStorage.getItem('gostop-total')||'null');if(sv&&typeof sv.me==='number')total=sv;}catch(e){}
+function $(id){return document.getElementById(id);}
+function saveTotal(){try{localStorage.setItem('gostop-total',JSON.stringify(total));}catch(e){}}
+function typeLabel(c){if(c.type==='gwang')return '광';if(c.type==='dong')return '열끗';if(c.type==='tti'){return c.sub==='hong'?'홍단':(c.sub==='cheong'?'청단':(c.sub==='cho'?'초단':'띠'));}return c.pv===2?'쌍피':'피';}
+function cardEl(c,opts){opts=opts||{};var d=document.createElement('div');d.className='card'+(opts.sel?' sel':'')+(opts.hit?' hit':'')+(opts.stuck?' stuck':'')+(opts.big?' big':'');
+ d.innerHTML='<svg viewBox="0 0 103.2 168.2"><use href="#h'+c.id+'"/></svg>'+(opts.stuck?'<u class="stk">뻑</u>':'');d.title=c.month+'월 '+typeLabel(c);return d;}
+function sumCap(cap){var n={gwang:0,dong:0,tti:0,pi:0};cap.forEach(function(c){if(c.type==='pi')n.pi+=c.pv;else n[c.type]++;});return n;}
+function capHtml(side){var n=sumCap(st.cap[side]);var sc=scoreOf(st.cap[side],st.goes[side]);return '<span class="cp g">광 '+n.gwang+'</span><span class="cp d">열끗 '+n.dong+'</span><span class="cp t">띠 '+n.tti+'</span><span class="cp p">피 '+n.pi+'</span><span class="pt">'+sc.score+'점</span>'+(sc.parts.length?'<div class="pp">'+sc.parts.join(' · ')+'</div>':'');}
+function render(){$('comcap').innerHTML=capHtml('com');$('mecap').innerHTML=capHtml('me');
+ $('comhand').textContent='컴퓨터 손패 '+st.hands.com.length+'장';$('deck').textContent='뒷패 '+st.deck.length+'장';
+ $('tot').textContent='내 점수 '+total.me+' : 컴퓨터 '+total.com;
+ var fl=$('floor');fl.innerHTML='';var selM=sel?sel.month:0;st.floor.forEach(function(c){fl.appendChild(cardEl(c,{hit:selM&&c.month===selM,stuck:!!st.stuck[c.month]}));});
+ if(!st.floor.length){fl.innerHTML='<div class="empty">바닥이 비었어요</div>';}
+ var h=$('hand');h.innerHTML='';var hs=st.hands.me.slice().sort(function(a,b){return a.month-b.month||a.id-b.id;});
+ hs.forEach(function(c){var e=cardEl(c,{sel:sel===c});e.onclick=function(){onHand(c);};h.appendChild(e);});
+ var pv=$('prev');pv.innerHTML='';if(sel){pv.appendChild(cardEl(sel,{big:true}));pv.className='on';}else{pv.className='';}
+ var pb=$('play');pb.disabled=!(sel&&!busy&&st.turn==='me'&&!st.over);pb.textContent=sel?(sel.month+'월 패 내기'):'낼 패를 눌러요';}
+function say(t){$('msg').textContent=t;}
+function evText(r){var t=(r.side==='me'?'내가 ':'컴퓨터가 ')+r.played.month+'월 패를 냈어요.';if(r.drawn)t+=' 뒷패는 '+r.drawn.month+'월.';if(r.events.length)t+=' ['+r.events.join(', ')+'!]';return t;}
+function onHand(c){if(busy||st.over||st.turn!=='me')return;if(sel===c){doPlay(c);return;}sel=c;render();say(c.month+'월 패를 골랐어요. 한 번 더 누르거나 아래 버튼으로 내세요.');}
+function doPlay(c){busy=true;var r=playTurn(st,'me',c);sel=null;render();say(evText(r));setTimeout(function(){after('me');},700);}
+function comTurn(){if(st.over)return;if(st.hands.com.length===0){st.turn='me';busy=false;render();return;}var c=aiChoose(st,'com');var r=playTurn(st,'com',c);render();say(evText(r));setTimeout(function(){after('com');},700);}
+function bothEmpty(){return st.hands.me.length===0&&st.hands.com.length===0;}
+function after(side){var sc=scoreOf(st.cap[side],st.goes[side]).score;
+ if(side==='com'&&sc>=7){finish('com');return;}
+ if(side==='me'&&sc>=7&&sc>lastGo.me){askGo(sc);return;}
+ next(side);}
+function next(side){if(bothEmpty()){if(st.goes.me>0)finish('me');else finish(null);return;}st.turn=side==='me'?'com':'me';if(st.turn==='me'){if(st.hands.me.length===0){st.turn='com';}else{busy=false;render();say('내 차례예요. 패를 골라요.');return;}}setTimeout(comTurn,800);}
+function askGo(sc){$('gosc').textContent=sc+'점이에요!';$('gomodal').style.display='flex';}
+function doGo(){$('gomodal').style.display='none';st.goes.me++;lastGo.me=scoreOf(st.cap.me,st.goes.me).score;render();say('고! 계속해요.');next('me');}
+function doStop(){$('gomodal').style.display='none';finish('me');}
+function finish(w){st.over=true;busy=true;var m=$('endmodal');var t=$('endtxt');
+ if(!w){t.innerHTML='<h2>나가리</h2><p>아무도 점수를 못 냈어요.</p>';}else{var sc=scoreOf(st.cap[w],st.goes[w]);var mult=st.goes[w]>=3?Math.pow(2,st.goes[w]-2):1;var pts=sc.score*mult;var l=w==='me'?'com':'me';total[w]+=pts;total[l]-=pts;saveTotal();
+  t.innerHTML='<h2>'+(w==='me'?'이겼어요! 🎉':'졌어요')+'</h2><p>'+(w==='me'?'내':'컴퓨터')+' 점수 '+sc.score+'점'+(mult>1?' × '+mult:'')+' = <b>'+pts+'점</b></p><p>'+sc.parts.join(' · ')+'</p>';first=w;}
+ $('endtot').textContent='누적 — 나 '+total.me+' : 컴퓨터 '+total.com;m.style.display='flex';render();}
+function startGame(){$('endmodal').style.display='none';$('gomodal').style.display='none';st=newGame(first);lastGo={me:0,com:0};sel=null;busy=false;render();if(st.turn==='com'){busy=true;say('컴퓨터가 먼저 해요.');setTimeout(comTurn,900);}else say('내 차례예요. 패를 골라요.');}
+function resetTotal(){total={me:0,com:0};saveTotal();render();}
+$('play').onclick=function(){if(sel)doPlay(sel);};$('goBtn').onclick=doGo;$('stopBtn').onclick=doStop;$('again').onclick=startGame;$('newgame').onclick=function(){if(confirm('새 판을 시작할까요?'))startGame();};$('resetbtn').onclick=function(){if(confirm('누적 점수를 0으로 되돌릴까요?'))resetTotal();};
+startGame();
+</script></body></html>
