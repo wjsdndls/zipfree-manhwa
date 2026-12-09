@@ -214,7 +214,7 @@ h1 .ht-tag{display:block;color:var(--red);margin-top:2px}
 .cmeta{display:flex;align-items:center;gap:9px;margin-top:11px;min-height:18px}
 .cmeta .cat{font-size:10px;font-weight:800;letter-spacing:.1em;color:#6F7787;text-transform:uppercase}
 .card h3{font-size:15.5px;font-weight:800;margin:7px 0 3px;letter-spacing:-.01em;line-height:1.35}
-.card h3 .no{color:#7C8495;font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+.card h3 .no{color:#7C8495;font-weight:700;margin-right:2px;font-variant-numeric:tabular-nums}
 .card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
 .empty{padding:40px 0;color:var(--muted);font-size:14px}
 
@@ -951,6 +951,12 @@ const ytPreview = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
    여기 없는 새 영상은 자동으로 유튜브 maxres로 넘어가므로 목록이 비어 있어도 화면은 그대로입니다. */
 const HERO_LOCAL = new Set(['QrwPVM3CoVQ', 'G3CNIYZox-0', 'vyPb-bH5oi0', 'lTCCEATxwyA', 'EQgmrmGBb-o']);
 
+/* 유튜브 제목 앞에 붙은 작은따옴표('별똥탐험대)를 화면에서만 떼어 낸다.
+   data/episodes.json·episodes.js 는 자동 연동이 덮어쓰므로 손대지 않고 표시할 때만 쓴다. */
+function cleanTitle(t){
+  return String(t == null ? '' : t).replace(/^[\s'"\u2018\u2019\u201C\u201D]+/, '').trim();
+}
+
 function epImage(e){
   if (e.img) return './assets/images/' + e.img;
   if (e.thumb) return e.thumb;
@@ -1039,15 +1045,15 @@ function cardHTML(e){
   const src = epImage(e);
   const fb = e.yt ? ytFallback(e.yt) : src;
   const pic = src
-    ? `<img src="${src}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fb}'">`
-    : `<span class="ph"><b>${e.title}</b></span>`;
+    ? `<img src="${src}" alt="「${cleanTitle(e.title)}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fb}'">`
+    : `<span class="ph"><b>${cleanTitle(e.title)}</b></span>`;
   return `
     <div class="thumb">
       ${pic}
       ${e.dur ? `<span class="dur">${e.dur}</span>` : ''}
     </div>
     <div class="cmeta"><span class="pill ${e.status}">${e.st}</span><span class="cat">${e.series}</span></div>
-    <h3>${e.no ? `<span class="no" aria-hidden="true">${e.no}</span>` : ''}${e.title}</h3>
+    <h3>${e.no ? `<span class="no" aria-hidden="true">${e.no} · </span>` : ''}${cleanTitle(e.title)}</h3>
     <p>${[e.singer, e.note].filter(Boolean).join(' · ')}</p>`;
 }
 
@@ -1085,7 +1091,7 @@ function render(cat){
     b.className = 'card';
     b.type = 'button';
     b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-label', `${e.title} — ${e.st}${e.yt ? ', 재생' : ', 정보 보기'}`);
+    b.setAttribute('aria-label', `${cleanTitle(e.title)} — ${e.st}${e.yt ? ', 재생' : ', 정보 보기'}`);
     b.innerHTML = cardHTML(e);
     b.addEventListener('click', () => openEp(e));
     row.appendChild(b);
@@ -1120,7 +1126,7 @@ function openEp(e){
   modalIn.classList.remove('is-short');
   mMedia.classList.remove('short-mode');
   document.getElementById('mSeries').textContent = e.series + ' · ' + e.no;
-  document.getElementById('mH').textContent = '「' + e.title + '」';
+  document.getElementById('mH').textContent = '「' + cleanTitle(e.title) + '」';
 
   const meta = [e.singer, e.dur].filter(Boolean);
   meta.push('공개 중');
@@ -1133,7 +1139,7 @@ function openEp(e){
   document.getElementById('mNote').textContent = e.lyrics;
 
   mMedia.innerHTML = e.yt
-    ? `<iframe src="https://www.youtube.com/embed/${e.yt}?rel=0&modestbranding=1" title="「${e.title}」 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+    ? `<iframe src="https://www.youtube.com/embed/${e.yt}?rel=0&modestbranding=1" title="「${cleanTitle(e.title)}」 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
     : '';
 
   const actions = document.getElementById('mActions');
@@ -1209,14 +1215,14 @@ function adultCardHTML(e){
   const epNo = String(e.no || '').replace(/[^0-9]/g, '').padStart(2, '0') || '01';
   const ph = `<span class="ph"${img ? ' hidden' : ''} aria-hidden="true"><b>${e.mark}</b><i>${e.markSub}</i><em>EP. ${epNo} · ON YOUTUBE</em></span>`;
   const shot = img
-    ? `<img src="${img}" alt="「${e.title}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" data-fb="${e.yt ? ytFallback(e.yt) : ''}" onerror="adultShotError(this)">${ph}${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
+    ? `<img src="${img}" alt="「${cleanTitle(e.title)}」 스틸컷" width="1000" height="562" loading="lazy" decoding="async" data-fb="${e.yt ? ytFallback(e.yt) : ''}" onerror="adultShotError(this)">${ph}${e.dur ? `<span class="dur">${e.dur}</span>` : ''}`
     : ph;
   return `
     <div class="adult-shot">${shot}</div>
     <div class="adult-info">
       <span class="kicker">B급 성인 연재 · ${e.no}</span>
       <div class="cmeta">${badge}<span class="cat">${e.note}</span></div>
-      <h3>「${e.title}」</h3>
+      <h3>「${cleanTitle(e.title)}」</h3>
       <p>${e.desc}</p>
       <div class="adult-traits"><span>만화 컷 연재</span><span>대사 보이스</span><span>효과음</span><span>긴 호흡</span></div>
       <span class="adult-go">바로 재생 <span aria-hidden="true">→</span></span>
@@ -1245,7 +1251,7 @@ function renderAdult(){
     b.type = 'button';
     b.dataset.adultNo = e.no;
     b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-label', `「${e.title}」 — 공개 중, 재생`);
+    b.setAttribute('aria-label', `「${cleanTitle(e.title)}」 — 공개 중, 재생`);
     b.innerHTML = adultCardHTML(e);
     b.addEventListener('click', () => openEp(e));
     adultRow.appendChild(b);
@@ -1343,7 +1349,7 @@ function renderShowbar(){
     k.className = 'k';
     k.textContent = heroDate(latest) || 'NEW';
     const b = document.createElement('b');
-    b.textContent = `「${latest.title}」`;
+    b.textContent = `「${cleanTitle(latest.title)}」`;
     lb.textContent = '';
     lb.append(k, document.createTextNode(' '), b, document.createTextNode(' 공개'));
   }
@@ -1439,7 +1445,7 @@ function heroFill(e, i, n){
   if (kicker) kicker.textContent = e.cat === 'explain' ? '원본 만화 해설 · 지금 상영 중' : '만화방에서 지금 상영 중';
 
   const title = heroEl('heroTitle');
-  if (title) title.textContent = '「' + (e.title || '') + '」';
+  if (title) title.textContent = '「' + cleanTitle(e.title) + '」';
 
   const tag = heroEl('heroTag');
   const line = String(e.note || '').trim();
@@ -1490,9 +1496,9 @@ function heroFill(e, i, n){
   const nx = heroSlides[(i + 1) % n];
   const card = heroEl('heroNextCard');
   if (card && nx){
-    card.setAttribute('aria-label', `다음 상영작 「${nx.title}」 보기`);
+    card.setAttribute('aria-label', `다음 상영작 「${cleanTitle(nx.title)}」 보기`);
     heroEl('heroNextSmall').textContent = 'NEXT · ' + (heroDate(nx) || '상영 중');
-    heroEl('heroNextTitle').textContent = nx.title;
+    heroEl('heroNextTitle').textContent = cleanTitle(nx.title);
     heroEl('heroNextMeta').textContent = [nx.singer, durKo(nx.dur)].filter(Boolean).join(' · ');
     const img = heroEl('heroNextImg');
     const urls = [];
@@ -1543,7 +1549,7 @@ if (heroBox){
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'hero-dot';
-    b.setAttribute('aria-label', `${i + 1}번째 상영작 — 「${e.title}」`);
+    b.setAttribute('aria-label', `${i + 1}번째 상영작 — 「${cleanTitle(e.title)}」`);
     b.addEventListener('click', ev => {
       heroShow(i);
       if (ev.detail) b.blur(); // 마우스로 누른 뒤엔 자동 전환을 다시 돌린다
