@@ -88,12 +88,13 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 
 /* ---------- header / menu ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,12,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.nav{display:flex;align-items:center;gap:18px;height:var(--header-h)}
+.nav{display:flex;align-items:center;gap:14px;height:var(--header-h)}
 .brand{display:flex;align-items:baseline;gap:9px;flex:0 0 auto}
 .brand b{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:21px;letter-spacing:-.01em;color:#fff}
 .brand i{font-style:normal;font-size:10px;letter-spacing:.32em;color:var(--red);font-weight:900}
-.menu{display:flex;gap:4px;margin-left:10px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
-.menu a{font-size:13.5px;font-weight:700;color:#C2C8D5;padding:8px 15px;border-radius:999px;white-space:nowrap;transition:background .18s,color .18s}
+.menu{display:flex;gap:5px;margin-left:10px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
+/* 메뉴 버튼은 높이 48px 이상·글자 18px 이상 — 8개가 되도 한 줄에 들어가도록 여백을 넉넉히 잡았다 */
+.menu a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:18px;font-weight:700;color:#C2C8D5;padding:0 10px;border-radius:999px;white-space:nowrap;transition:background .18s,color .18s}
 .menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .menu a[aria-current="page"]{background:#fff;color:#0B0C10}
 .menu .sm{display:none}
@@ -477,11 +478,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .gate-actions button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
 /* ---------- responsive ---------- */
-@media (max-width:1180px){
+@media (max-width:1420px){
   .chip{display:none}
-  .menu a{padding:8px 12px;font-size:13px}
 }
-@media (max-width:1080px) and (min-width:901px){
+
+@media (max-width:1200px) and (min-width:901px){
   .menu .lg{display:none}
   .menu .sm{display:inline}
 }
@@ -498,8 +499,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   :root{--header-h:104px;--showbar-h:48px}
   .nav{height:auto;flex-wrap:wrap;padding-block:10px 0;gap:8px 12px;align-items:center}
   .nav .right{margin-left:auto}
-  .menu{order:5;width:100%;margin:0 -4px 8px;padding:4px;flex-wrap:wrap;gap:3px;border-radius:12px}
-  .menu a{padding:9px 12px;font-size:12.5px;flex:1 1 auto;text-align:center}
+  .menu{order:5;width:100%;margin:0 -4px 8px;padding:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-radius:12px}
+  /* 좁은 화면에서는 4×2 격자 — 7개면 4+3, 8개가 되어도 4+4로 줄바꿈·가려짐이 없다 */
+  .menu a{padding:0 4px;font-size:18px;min-height:48px;text-align:center;justify-content:center}
   .brand b{font-size:18px}
   .brand i{font-size:9px;letter-spacing:.26em}
   .view-pad{padding-block:24px 48px}
@@ -543,7 +545,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   h1{font-size:26px;line-height:1.14;word-break:keep-all}
   h1 .ht-tag{display:inline;margin-left:.32em}
   .showbar .item.now{display:none}
-  .menu a{padding:8px 10px;font-size:12px}
   .btn-play,.btn-line{padding:11px 16px;font-size:13.5px}
   .stat{padding:12px 14px}
   .bar-row{grid-template-columns:70px 1fr 46px;gap:9px;font-size:11.5px}
@@ -955,6 +956,22 @@ const VIEWS = ['home', 'lineup', 'people', 'archive', 'about', 'adult', 'guestbo
 const views = Array.from(document.querySelectorAll('.view'));
 const navLinks = Array.from(document.querySelectorAll('.menu a'));
 const bars = document.getElementById('bars');
+
+/* 머리글 메뉴가 두 줄로 접히는 좁은 화면에서 본문이 머리글에 가리지 않도록
+   실제 머리글 높이를 --header-h 에 그대로 넣는다(넓은 화면은 CSS 값 72px 그대로). */
+function syncHeaderHeight(){
+  const hdr = document.getElementById('hdr');
+  if (!hdr) return;
+  const root = document.documentElement;
+  root.style.removeProperty('--header-h');
+  if (innerWidth > 900) return;
+  const h = Math.round(hdr.getBoundingClientRect().height);
+  if (h) root.style.setProperty('--header-h', h + 'px');
+}
+addEventListener('resize', syncHeaderHeight);
+addEventListener('load', syncHeaderHeight);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
+syncHeaderHeight();
 
 function animateBars(){
   bars.classList.remove('in');
