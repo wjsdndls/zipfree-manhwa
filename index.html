@@ -311,9 +311,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .foot .about{max-width:34em}
 .foot b{color:#fff;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:16px;display:block;margin-bottom:5px}
-.foot .links{display:flex;flex-direction:column;gap:5px;font-size:12.5px}
-.foot .links a{color:#E3E7EE}
-.foot .links a:hover{color:var(--teal)}
+.foot .links{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.foot .links a{color:#E3E7EE;display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.34);text-decoration-thickness:1px;text-underline-offset:4px}
+.foot .links a:hover{color:var(--teal);text-decoration-color:currentColor}
+@media (max-width:640px){
+  .foot .links{font-size:17px;gap:6px}
+}
 .copy{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:#6E7483;line-height:1.7}
 /* 푸터 방문자 카운터 */
 .footcount{flex:1 1 100%;display:flex;justify-content:flex-end;margin-top:2px}
