@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-09T07:02:27.039Z",
+  "updated": "2026-12-09T21:58:13.212Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -293,6 +293,20 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "Kff4Jgm-cA0",
+      "work": "별똥별 원정대",
+      "hook": "날지 못해도 우리 꿈은 하늘을 난다",
+      "title": "'별똥별 원정대' | 강철호 & 윤보라 | 날지 못해도 우리 꿈은 하늘을 난다 #shorts #강철호 #윤보라",
+      "published": "2026-12-09T13:00:40+00:00"
+    },
+    {
+      "id": "Uj2MKdRPXuU",
+      "work": "별똥별 원정대",
+      "hook": "별은 늘 우리 곁에 있었네",
+      "title": "'별똥별 원정대' | 강철호 & 윤보라 | 별은 늘 우리 곁에 있었네 #shorts #윤보라 #강철호",
+      "published": "2026-12-09T09:00:36+00:00"
+    },
     {
       "id": "uL5v-pBHip0",
       "work": "별똥별 원정대",
