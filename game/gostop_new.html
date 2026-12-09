@@ -11,7 +11,7 @@
 <div id="playbar"><button id="play" disabled>낼 패를 눌러요</button></div>
 <div class="modal" id="gomodal"><div class="box"><h2 id="gosc"></h2><p>7점이 났어요. 더 할까요?</p><button id="goBtn">고</button><button id="stopBtn">스톱</button></div></div>
 <div class="modal" id="endmodal"><div class="box"><div id="endtxt"></div><p id="endtot" style="color:#9ba2b2;font-size:16px"></p><button id="again">다음 판</button></div></div>
-<script src="hwatu_a.js"></script><script src="hwatu_b.js"></script><script src="hwatu_c.js"></script>
+<script src="hwatu_a.js?v=5"></script><script src="hwatu_b.js?v=5"></script><script src="hwatu_c.js?v=5"></script>
 <script>
 var SYM=["","🌲","🌸","🌷","🌿","🪻","🌺","🌾","🌕","🏵️","🍁","🍃","🌧️"];var NAME=["","송학","매조","벚꽃","흑싸리","난초","모란","홍싸리","공산","국화","단풍","오동","비"];var DEF={"1":[["gwang"],["tti","hong"],["pi"],["pi"]],"2":[["dong"],["tti","hong"],["pi"],["pi"]],"3":[["gwang"],["tti","hong"],["pi"],["pi"]],"4":[["dong"],["tti","cho"],["pi"],["pi"]],"5":[["dong"],["tti","cho"],["pi"],["pi"]],"6":[["dong"],["tti","cheong"],["pi"],["pi"]],"7":[["dong"],["tti","cho"],["pi"],["pi"]],"8":[["gwang"],["dong"],["pi"],["pi"]],"9":[["dong"],["tti","cheong"],["pi"],["pi"]],"10":[["dong"],["tti","cheong"],["pi"],["pi"]],"11":[["gwang"],["pi",2],["pi"],["pi"]],"12":[["gwang"],["dong"],["tti","plain"],["pi",2]]};
 function makeDeck(){var d=[],id=0;for(var m=1;m<=12;m++){for(var i=0;i<4;i++){var t=DEF[m][i];d.push({id:id++,month:m,type:t[0],sub:(t[0]==='tti'?t[1]:''),pv:(t[0]==='pi'?(t[1]||1):0)});}}d.push({id:48,month:0,type:'pi',sub:'',pv:2,bonus:true},{id:49,month:0,type:'pi',sub:'',pv:2,bonus:true});return d;}
