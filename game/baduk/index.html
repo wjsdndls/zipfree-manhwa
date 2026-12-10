@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src https://manhwa-visitor-counter.wooinzip.workers.dev wss://manhwa-visitor-counter.wooinzip.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src 'self' https://manhwa-visitor-counter.wooinzip.workers.dev wss://manhwa-visitor-counter.wooinzip.workers.dev; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -170,5 +170,6 @@
 
 <script src="rules.js?v=1.22-baduk"></script>
 <script src="app.js?v=1.22-baduk"></script>
+<script src="../bgm.js" defer></script>
 </body>
 </html>
