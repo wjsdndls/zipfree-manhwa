@@ -17,6 +17,12 @@ header.top .sp{flex:1}
 header.top button{font:inherit;font-size:13px;font-weight:700;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;white-space:nowrap}
 header.top button:active{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 header.top button.p{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+@media(max-width:380px){
+ header.top{gap:4px}
+ header.top h1{font-size:16px;letter-spacing:0}
+ header.top button{font-size:12px;padding:6px 7px}
+ header.top a.back{font-size:12px}
+}
 /* ── 배치 ── */
 #game{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hud" "stage" "pad";gap:6px}
 @media(min-width:900px){
