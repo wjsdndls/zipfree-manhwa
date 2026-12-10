@@ -431,10 +431,18 @@
     return false;
   }
 
+  /* 버튼을 붙일 자리를 다시 고른다(페이지가 다 그려진 뒤 한 번 더 확인) */
+  function detach() {
+    if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+    if (!btn) return;
+    btn.classList.remove('mh-float', 'mh-ico', 'mh-inrow');
+    btn.removeAttribute('style');
+  }
+
   function mount() {
-    if (mounted) return;
+    if (!btn) makeBtn();
+    detach();
     mounted = true;
-    makeBtn();
 
     var header = document.querySelector('header.top') || document.querySelector('header.topbar');
     var barHost = null;
@@ -503,6 +511,12 @@
 
     mount();
     paint();
+
+    /* 페이지가 다 그려진 뒤 한 번 더 자리를 확인한다(폰트·목록 로딩으로 폭이 달라지는 경우) */
+    var remount = function () { try { mount(); if (panelOpen) place(); } catch (e) {} };
+    if (document.readyState === 'complete') setTimeout(remount, 400);
+    else window.addEventListener('load', function () { setTimeout(remount, 400); });
+    setTimeout(remount, 2500);
 
     window.addEventListener('resize', place);
     window.addEventListener('orientationchange', function () { setTimeout(place, 250); });
