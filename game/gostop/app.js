@@ -325,7 +325,12 @@
   function act(f){
     clearTimeout(aiTimer);recommended=null;
     if(aiScene)return;
-    try{const trace=GoStopReplay.observe(game,f);if(trace.action)lastReplay=trace;sound();settle();}catch(e){toast(e.message);drive();}
+    try{const trace=GoStopReplay.observe(game,f);if(trace.action)lastReplay=trace;sound();settle();
+      if(trace.action==='bonus'&&trace.player===0){
+        const bonus=trace.playedCards[0],next=game.phase==='play'?' 이어서 패 한 장을 내세요.':game.phase==='chongtong'?' 총통을 고르세요.':game.phase==='decision'?' 고·스톱을 고르세요.':'';
+        toast(`보너스 ${bonus?.pi??''}피를 먹었습니다. ${trace.drawn?`더미에서 ${trace.drawn.name} 한 장을 받아 손패 ${game.hands[0].length}장입니다.`:'더미가 비어 보충할 패가 없습니다.'}${next}`);
+      }
+    }catch(e){toast(e.message);drive();}
   }
   function drive(){
     clearTimeout(aiTimer);
@@ -366,7 +371,7 @@
     openModal('한게임 기준으로 즐기는 고스톱',`<a class="manual-link" href="manual/REA고스톱_그림설명서.html" target="_blank" rel="noopener">그림으로 보는 쉬운 설명서 열기 ↗</a><p class="rule-profile">3인: 한게임 PC 고스톱 공개 게임 방법 · 2인: 한게임 신맞고 공개 가이드</p>
     <p>같은 월의 무늬끼리 맞춰 패를 모읍니다. 원본 화투 그림 위에 마우스를 올리면 월과 종류가 표시됩니다.</p>
     <h3>두 모드의 기본</h3><table><tr><th>항목</th><th>3인 고스톱</th><th>2인 맞고</th></tr><tr><td>전체 / 손패 / 바닥</td><td>51장 / 7장 / 6장</td><td>50장 / 10장 / 8장</td></tr><tr><td>고·스톱 시작</td><td>3점</td><td>7점</td></tr><tr><td>보너스패</td><td>2·2·3피, 피 뺏기 없음</td><td>2·3피, 상대 피 가져오기</td></tr><tr><td>총통</td><td>5점 즉시 승리</td><td>10점 즉시 승리</td></tr><tr><td>첫뻑 / 연속 첫 세 번</td><td>3 / 6 / 9점</td><td>7 / 14 / 21점</td></tr><tr><td>3뻑 승리</td><td>3점 (첫 세 번 연속이면 합계 21점)</td><td>7점 (첫 세 번 연속이면 합계 49점)</td></tr></table>
-    <h3>한 차례는 이렇게</h3><ol><li>손패 한 장을 클릭합니다. 같은 월의 바닥패와 함께 가져갑니다.</li><li>더미 한 장을 뒤집어 같은 월의 바닥패와 맞춥니다. 바닥 두 장 중 한 장을 가져와야 하면 선택 창이 나옵니다.</li><li>보너스패는 피로 가져오고 손패를 보충해 계속 냅니다. 바닥에 처음 깔린 보너스는 선이 가져갑니다.</li><li>폭탄 버튼으로 같은 월 세 장을 한꺼번에 낼 수 있습니다. 이후 생성된 폭탄패를 누르면 손패 없이 뒤집습니다. 수류탄(두 장 폭탄)은 2인에서만 가능합니다.</li><li>다음 판은 승자가 선입니다. 나가리 뒤의 다음 판은 정산 배수가 두 배가 됩니다.</li></ol>
+    <h3>한 차례는 이렇게</h3><ol><li>손패 한 장을 클릭합니다. 같은 월의 바닥패와 함께 가져갑니다.</li><li>더미 한 장을 뒤집어 같은 월의 바닥패와 맞춥니다. 바닥 두 장 중 한 장을 가져와야 하면 선택 창이 나옵니다.</li><li>보너스패는 내려놓으면 바로 먹은 피가 되고, 더미에서 한 장을 손패로 보충해 같은 차례에 이어서 냅니다. 보충한 패가 또 보너스패면 그것도 먹고 한 장 더 받습니다. 바닥에 처음 깔린 보너스는 선이 가져갑니다.</li><li>폭탄 버튼으로 같은 월 세 장을 한꺼번에 낼 수 있습니다. 이후 생성된 폭탄패를 누르면 손패 없이 뒤집습니다. 수류탄(두 장 폭탄)은 2인에서만 가능합니다.</li><li>다음 판은 승자가 선입니다. 나가리 뒤의 다음 판은 정산 배수가 두 배가 됩니다.</li></ol>
     <h3>상대가 치는 모습 보기</h3><p>상대의 낸 패 → 뒤집은 패 → 먹은 패 이동을 차례로 보여 줍니다. 왼쪽 더미 아래의 두 칸에서 낸 패와 뒤집은 패를 확인하고, 노란 테두리의 바닥패를 따라 보세요. 일시정지는 현재 단계에서 멈추고, 다음은 한 단계씩 진행합니다. 계속으로 자동 진행을 재개하고, 바로 결과는 현재 행동을 끝까지 처리합니다. 멈춤은 다음 상대 차례에도 유지됩니다.</p>
     <h3>족보와 고</h3><table><tr><th>족보</th><th>점수</th></tr><tr><td>광</td><td>3광 3점 (비광 포함 2점), 4광 4점, 5광 15점</td></tr><tr><td>열끗 / 띠 / 피</td><td>열끗 5장 / 띠 5장 / 피 10피부터 1점, 이후 한 장 또는 한 피당 +1점</td></tr><tr><td>고도리</td><td>2·4·8월 새 세 장 = 5점</td></tr><tr><td>홍단 / 청단 / 초단</td><td>1·2·3월 / 6·9·10월 / 4·5·7월 띠, 각 3점</td></tr><tr><td>3인 고</td><td>1고 +1점, 2고 +2점, 3고부터 획득 점수 ×2, ×4, ×8…</td></tr><tr><td>2인 고</td><td>고 횟수만큼 +1점. 3고부터 ×2, ×4, ×8…</td></tr></table>
     <h3>특수 상황과 배수</h3><p>뻑·자뻑·쪽·따닥·판쓸이·흔들기·폭탄·총통을 적용합니다. 마지막 패에서는 뻑과 쪽의 추가 피 뺏기를 적용하지 않습니다. 흔들기와 세 장 폭탄은 각각 정산 ×2, 수류탄은 피 뺏기만 적용합니다. 자뻑의 피 뺏기는 3인 1장, 2인 2장입니다.</p>
@@ -443,12 +448,30 @@
   window.addEventListener('orientationchange',()=>setTimeout(applyViewportLayout,150));
   window.addEventListener('resize',applyViewportLayout);
   applyViewportLayout();
-  $('landscapeButton').onclick=async()=>{
+  const landscapeButton=$('landscapeButton');
+  function syncOrientationButton(){
+    const full=!!document.fullscreenElement;
+    landscapeButton.textContent=full?'⛶ 세로 화면':'⛶ 가로 화면';
+    landscapeButton.setAttribute('aria-label',full?'세로 화면으로 돌아가기':'가로 전체화면으로 보기');
+    landscapeButton.title=full?'세로 화면으로 돌아가기':'가로 전체화면으로 보기';
+  }
+  function unlockOrientation(){try{if(screen.orientation&&typeof screen.orientation.unlock==='function')screen.orientation.unlock();}catch(err){}}
+  function handleFullscreenChange(){if(!document.fullscreenElement)unlockOrientation();syncOrientationButton();}
+  document.addEventListener('fullscreenchange',handleFullscreenChange);
+  document.addEventListener('webkitfullscreenchange',handleFullscreenChange);
+  syncOrientationButton();
+  landscapeButton.onclick=async()=>{
     try{
-      if(document.fullscreenElement){await document.exitFullscreen();toast('전체화면을 닫았습니다.');return;}
+      if(document.fullscreenElement){
+        unlockOrientation();
+        if(document.exitFullscreen)await document.exitFullscreen();
+        syncOrientationButton();toast('세로 화면으로 돌아왔습니다. 다시 누르면 가로 화면으로 봅니다.');
+        return;
+      }
       if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'});
+      syncOrientationButton();
       if(screen.orientation&&screen.orientation.lock){
-        try{await screen.orientation.lock('landscape');toast('가로 화면으로 고정했습니다. 다시 누르면 풀립니다.');}
+        try{await screen.orientation.lock('landscape');toast('가로 화면으로 고정했습니다. 다시 누르면 세로 화면으로 돌아옵니다.');}
         catch(err){toast('이 브라우저는 화면 방향 고정을 막습니다. 휴대폰을 가로로 돌려 주세요.');}
       }else{toast('휴대폰을 옆으로 돌려 주세요. 가로 화면에 맞춰 다시 배치됩니다.');}
     }catch(err){toast('전체화면을 열 수 없는 브라우저입니다. 휴대폰을 가로로 돌려 주세요.');}

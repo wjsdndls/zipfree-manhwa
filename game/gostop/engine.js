@@ -90,10 +90,20 @@
       if(this.phase!=='play')throw new Error('지금은 패를 낼 차례가 아닙니다.');const hand=this.hands[this.turn],i=hand.findIndex(c=>c.id===cardId);if(i<0)throw new Error('손에 없는 패입니다.');
       const played=hand.splice(i,1)[0];this.lastPlayed=played;this._log(`${names[this.turn]}: ${played.name}`);
       if(played.bonus){
-        this.captured[this.turn].push(played);this.turnHadCapture[this.turn]=true;if(this.players===2)this._steal();const replacement=this.deck.pop();if(replacement)hand.push(replacement);
-        this._log(`${names[this.turn]}: 보너스 ${played.pi}피 획득${this.players===2?' · 피 가져오기':''} · 손패 보충`);this._autoSake(this.turn);
+        // 보너스 패: 낸 패는 바로 먹은 패로 들어가고, 더미에서 1장을 손패로 보충한 뒤 같은 차례에 이어서 낸다.
+        this.captured[this.turn].push(played);this.turnHadCapture[this.turn]=true;if(this.players===2)this._steal();
+        const extraBonuses=[];let replacement=null;
+        for(;;){
+          const next=this.deck.pop()||null;if(!next)break;
+          if(next.bonus){this.captured[this.turn].push(next);extraBonuses.push(next);if(this.players===2)this._steal();continue;}
+          replacement=next;break;
+        }
+        if(replacement)hand.push(replacement);
+        this._log(`${names[this.turn]}: 보너스 ${played.pi}피 획득${this.players===2?' · 피 가져오기':''} · ${replacement?`손패 보충 (${replacement.name})`:'더미가 비어 보충 없음'}${extraBonuses.length?` · 보너스 ${extraBonuses.length}장 더`:''}`);
+        this._autoSake(this.turn);
         const month=this._fullMonth(hand);if(month){if(this.players===3)this._finish(this.turn,'보너스 보충 총통',{fixed:5});else{this.phase='chongtong';this.chongtongMonth=month;}}
-        else if(!replacement&&!this._remaining(this.turn)){if(this._eligible(this.turn))this.phase='decision';else this._advance();}return;
+        else if(!this._remaining(this.turn)){if(this._eligible(this.turn))this.phase='decision';else this._advance();}
+        return;
       }
       this.pending=this._newPending(played);const matches=this._matches(played.m);
       if(matches.length===2){this.phase='choose';this.choice={options:matches,stage:'hand'};return;}this._drawStage();

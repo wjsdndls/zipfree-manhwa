@@ -27,6 +27,14 @@
   trace.gained=after.captured[player].filter(c=>!oldIds.has(c.id));
   trace.stolen=trace.gained.filter(c=>before.captured.some((pile,p)=>p!==player&&pile.some(x=>x.id===c.id)));
   trace.left=after.table.filter(c=>!before.table.some(x=>x.id===c.id));
+  if(trace.action==='bonus'){
+    // 보너스 패를 낸 뒤 더미에서 보충한 패(내 차례일 때만 화면에 보여 준다)와, 이어서 뒤집힌 보너스 패.
+    if(player===0){
+      const added=after.hands[player].find(c=>!before.hands[player].some(x=>x.id===c.id));
+      if(added)trace.drawn=added;
+    }
+    trace.bonuses=trace.gained.filter(c=>c.bonus&&c.id!==trace.playedCards[0]?.id);
+  }
   trace.before=before;trace.after=after;
   return trace;
  }
@@ -55,7 +63,8 @@
   if(after.phase!=='choose'&&trace.action!=='shake'&&!['go','stop','chongtong','continue'].includes(trace.action)){
    drawn=trace.drawn||drawn;
    const ppuk=after.lastEvent.includes('뻑!');
-   const text=ppuk?`${name}: 뻑! 패를 먹지 못하고 바닥에 남깁니다.`:trace.gained.length?`${name}: ${trace.gained.length}장을 가져갑니다.${trace.stolen.length?' 상대 피도 가져옵니다.':''}${trace.left.length?' 맞지 않은 패는 바닥에 남습니다.':''}`:`${name}: 맞는 패가 없어 바닥에 놓습니다.`;
+   const refilled=after.hands[player].length>=before.hands[player].length;
+   const text=trace.action==='bonus'?`${name}: 보너스 ${played[0]?.pi??''}피를 먹고 ${refilled?'손패 한 장을 보충해 이어서 냅니다.':'더미가 비어 보충할 패 없이 차례를 마칩니다.'}`:ppuk?`${name}: 뻑! 패를 먹지 못하고 바닥에 남깁니다.`:trace.gained.length?`${name}: ${trace.gained.length}장을 가져갑니다.${trace.stolen.length?' 상대 피도 가져옵니다.':''}${trace.left.length?' 맞지 않은 패는 바닥에 남습니다.':''}`:`${name}: 맞는 패가 없어 바닥에 놓습니다.`;
    add('result',text);
   }
   if(!out.length)add('announce',after.lastEvent||`${name}의 차례`);
