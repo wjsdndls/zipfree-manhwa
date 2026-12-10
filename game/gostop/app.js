@@ -46,7 +46,7 @@
     }catch(e){/* Audio is optional. */}
   }
   function card(c,{disabled=true,action='',extra='',monthLabel=false}={}){
-    return `<button type="button" class="card ${extra}" data-card="${c.id}" ${action?`data-action="${action}"`:''} ${disabled?'disabled':''} title="${escape(c.name)}" aria-label="${escape(c.name)}"><img src="assets/cards/${c.id}.svg?v=hangame-20261210" alt="${escape(c.name)}" draggable="false">${monthLabel?`<span class="hand-month" aria-hidden="true">${c.bonus?'보너스':c.m+'월'}</span>`:''}</button>`;
+    return `<button type="button" class="card ${extra}" data-card="${c.id}" ${action?`data-action="${action}"`:''} ${disabled?'disabled':''} title="${escape(c.name)}" aria-label="${escape(c.name)}"><img src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}" draggable="false">${monthLabel?`<span class="hand-month" aria-hidden="true">${c.bonus?'보너스':c.m+'월'}</span>`:''}</button>`;
   }
   function orderedHand(){return [...game.hands[0]].sort((a,b)=>(a.m||99)-(b.m||99)||a.id.localeCompare(b.id));}
   function counts(p){return game.getScore?game.getScore(p):GoStop.score(game.captured[p]);}
@@ -57,7 +57,7 @@
     const s=counts(p),owner=p===0?'내가':`${NAMES[p]}${p===1?'이':'가'}`;
     return `<div class="captured-title">${owner} 먹은 패 <small>${game.captured[p].length}장 · 점수 계산에 사용</small><button class="pile-zoom" data-player="${p}">크게 보기</button></div><div class="pile-grid">${Object.keys(TYPES).map(t=>{
       const pile=game.captured[p].filter(c=>effectiveKind(c,p)===t).sort((a,b)=>(a.m||99)-(b.m||99)||a.id.localeCompare(b.id));
-      return `<button class="capture-pile pile-${t}" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="pile-label">${TYPES[t]}<b>${s.counts[t]}${t==='pi'?'피':'장'}</b></span><span class="pile-cards">${pile.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hangame-20261210" alt="${escape(c.name)}" title="${escape(c.name)}" draggable="false">`).join('')||'<span class="pile-empty">아직 없음</span>'}</span></button>`;
+      return `<button class="capture-pile pile-${t}" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="pile-label">${TYPES[t]}<b>${s.counts[t]}${t==='pi'?'피':'장'}</b></span><span class="pile-cards">${pile.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}" title="${escape(c.name)}" draggable="false">`).join('')||'<span class="pile-empty">아직 없음</span>'}</span></button>`;
     }).join('')}</div>`;
   }
   function prepareDeal(){
@@ -92,7 +92,7 @@
     const end=target.getBoundingClientRect();if(!end.width||!end.height)return;
     const node=document.createElement('div');node.className='turn-flight';node.setAttribute('aria-hidden','true');
     node.style.width=end.width+'px';node.style.height=end.height+'px';
-    const img=document.createElement('img');img.src=`assets/cards/${c.id}.svg?v=hangame-20261210`;img.alt='';node.append(img);document.body.append(node);
+    const img=document.createElement('img');img.src=`assets/cards/${c.id}.svg?v=hwatu-20261210`;img.alt='';node.append(img);document.body.append(node);
     target.classList.add('capture-arriving');
     const finish=`translate(${end.left}px,${end.top}px) scale(1,1)`;
     const begin=`translate(${origin.left}px,${origin.top}px) scale(${origin.width/end.width},${origin.height/end.height})`;
@@ -108,9 +108,9 @@
     document.querySelectorAll('.opponent').forEach((n,i)=>n.classList.toggle('ai-active',!!aiScene&&i+1===aiScene.trace.player));
     const played=stage?.playedCards||trace?.playedCards||[],drawn=stage?stage.drawn:trace?.drawn;
     const extra=stage?.extras||(trace?[...(trace.bonuses||[]),...played.slice(1)]:[]);
-    const face=(c,id)=>`<div class="replay-face" id="${id}">${c?`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hangame-20261210" alt="${escape(c.name)}">`:'<span class="replay-placeholder">아직<br>공개되지 않음</span>'}</div>`;
+    const face=(c,id)=>`<div class="replay-face" id="${id}">${c?`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}">`:'<span class="replay-placeholder">아직<br>공개되지 않음</span>'}</div>`;
     const summary=stage?.text||(trace?(trace.after.phase==='choose'?'가져갈 바닥패를 고르는 중입니다.':trace.action==='shake'?'같은 월 세 장을 공개했습니다.':`${trace.gained.length}장 가져옴${trace.left.length?' · 바닥에 남은 패 있음':''}`):'상대가 내고 뒤집는 패를 여기서 확인하세요.');
-    $('drawnCard').innerHTML=`<div class="replay-header">${trace?(aiScene?'지금: ':'방금: ')+NAMES[trace.player]:'진행하는 패'}</div><div class="replay-pair"><div class="replay-slot"><strong>${stage?.playedLabel||'낸 패'}</strong>${face(played[0],'replayPlayed')}<div class="replay-name">${escape(compactCard(played[0]))}</div></div><div class="replay-slot"><strong>뒤집은 패</strong>${face(drawn,'replayDraw')}<div class="replay-name">${escape(compactCard(drawn))}</div></div></div><div class="replay-extra">${[...new Map(extra.filter(c=>c.id!==played[0]?.id&&c.id!==drawn?.id).map(c=>[c.id,c])).values()].map(c=>`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hangame-20261210" alt="${escape(c.name)}" title="${escape(c.name)}">`).join('')}</div><div class="replay-summary">${escape(summary)}</div>`;
+    $('drawnCard').innerHTML=`<div class="replay-header">${trace?(aiScene?'지금: ':'방금: ')+NAMES[trace.player]:'진행하는 패'}</div><div class="replay-pair"><div class="replay-slot"><strong>${stage?.playedLabel||'낸 패'}</strong>${face(played[0],'replayPlayed')}<div class="replay-name">${escape(compactCard(played[0]))}</div></div><div class="replay-slot"><strong>뒤집은 패</strong>${face(drawn,'replayDraw')}<div class="replay-name">${escape(compactCard(drawn))}</div></div></div><div class="replay-extra">${[...new Map(extra.filter(c=>c.id!==played[0]?.id&&c.id!==drawn?.id).map(c=>[c.id,c])).values()].map(c=>`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}" title="${escape(c.name)}">`).join('')}</div><div class="replay-summary">${escape(summary)}</div>`;
     if(dealState)return;
     if(aiScene){
       $('turnBanner').textContent=stage.text;$('myTurn').hidden=true;
@@ -234,7 +234,7 @@
     if(item.capture)target={left:target.left+target.width/2-18,top:target.top-14,width:36,height:54};
     const node=document.createElement('div');node.className=`deal-flight${item.back?' deal-back':''}`;
     node.setAttribute('aria-hidden','true');node.style.width=target.width+'px';node.style.height=target.height+'px';
-    if(!item.back){const img=document.createElement('img');img.src=`assets/cards/${item.c.id}.svg?v=hangame-20261210`;img.alt='';node.append(img);}
+    if(!item.back){const img=document.createElement('img');img.src=`assets/cards/${item.c.id}.svg?v=hwatu-20261210`;img.alt='';node.append(img);}
     document.body.append(node);
     const end=`translate(${target.left}px,${target.top}px) rotate(0deg) scale(1,1)`;
     const start=`translate(${origin.left}px,${origin.top}px) rotate(-12deg) scale(${origin.width/target.width},${origin.height/target.height})`;
@@ -351,9 +351,9 @@
     <h3>특수 상황과 배수</h3><p>뻑·자뻑·쪽·따닥·판쓸이·흔들기·폭탄·총통을 적용합니다. 마지막 패에서는 뻑과 쪽의 추가 피 뺏기를 적용하지 않습니다. 흔들기와 세 장 폭탄은 각각 정산 ×2, 수류탄은 피 뺏기만 적용합니다. 자뻑의 피 뺏기는 3인 1장, 2인 2장입니다.</p>
     <p>피 점수로 승리하면 상대 피가 3인 5피 이하, 2인 7피 이하일 때 피박 ×2입니다. 광 점수로 승리하고 상대 광이 없으면 광박 ×2, 열끗 7장 이상이면 멍따 ×2입니다. 마지막 고 선언자가 지면 3인은 나머지 패자의 몫까지 부담하고, 2인은 독박 ×2입니다. 3인에서 연속 다섯 번 아무 패도 먹지 못하면 허당 3점으로 승리합니다.</p>
     <p>국진을 먹으면 유리한 종류로 자동 계산하며, 내 차례에는 '국진: 열끗/쌍피' 버튼으로 직접 바꿀 수 있습니다. 첫뻑과 첫따닥 등의 특별 점수도 대국 기록과 최종 정산에 반영됩니다.</p>
-    <div class="notice">한게임 공식 안내에 공개된 일반 대국 규칙을 로컬로 구현했습니다. 이벤트·아이템·경기장별 과금과 한도는 적용하지 않습니다. 그림 출처는 공식 족보 안내이며, 프로그램과 AI는 독립 구현입니다.<br>키보드: 손패 1~9와 0 · 선택 창 1/2 · 폭탄패 뒤집기 Space · 창 닫기 Esc.</div>`);
+    <div class="notice">한게임 공식 안내에 공개된 일반 대국 규칙을 로컬로 구현했습니다. 이벤트·아이템·경기장별 과금과 한도는 적용하지 않습니다. 화투 그림은 위키미디어 공용 Hwatu SVG(CC BY-SA 4.0), 보너스·폭탄 그림은 직접 그린 자체 제작(CC0)이며, 프로그램과 AI는 독립 구현입니다.<br>키보드: 손패 1~9와 0 · 선택 창 1/2 · 폭탄패 뒤집기 Space · 창 닫기 Esc.</div>`);
   }
-  function showCatalog(){openModal('열두 달, 마흔여덟 장',`<p>한게임 공식 족보 안내의 화투 그림입니다. 같은 월의 무늬끼리 짝을 맞추세요.<br>패 위에 마우스를 올리면 월과 종류를 확인할 수 있습니다.</p><div class="card-catalog">${GoStop.MONTHS.map((m,i)=>`<div class="catalog-row"><b>${i+1}월 · ${m}</b><div class="catalog-cards">${GoStop.CARDS.filter(c=>c.m===i+1).map(c=>card(c)).join('')}</div></div>`).join('')}</div><section class=\"collection-group\"><h3>보너스패와 폭탄패</h3><div class=\"collection-cards\">${(GoStop.BONUS_CARDS||[]).map(c=>card(c)).join('')}${card({id:'bomb',name:'폭탄패'})}</div></section>`);}
+  function showCatalog(){openModal('열두 달, 마흔여덟 장',`<p>위키미디어 공용 화투 그림(CC BY-SA 4.0)입니다. 같은 월의 무늬끼리 짝을 맞추세요.<br>패 위에 마우스를 올리면 월과 종류를 확인할 수 있습니다.</p><div class="card-catalog">${GoStop.MONTHS.map((m,i)=>`<div class="catalog-row"><b>${i+1}월 · ${m}</b><div class="catalog-cards">${GoStop.CARDS.filter(c=>c.m===i+1).map(c=>card(c)).join('')}</div></div>`).join('')}</div><section class=\"collection-group\"><h3>보너스패와 폭탄패</h3><div class=\"collection-cards\">${(GoStop.BONUS_CARDS||[]).map(c=>card(c)).join('')}${card({id:'bomb',name:'폭탄패'})}</div></section>`);}
   function showSettings(){openModal('나에게 맞는 속도로',`<div class="settings-row"><div>AI 난이도<small>다음 판부터 적용됩니다</small></div><select id="difficulty"><option value="easy" ${settings.difficulty==='easy'?'selected':''}>가볍게</option><option value="normal" ${settings.difficulty==='normal'?'selected':''}>보통</option></select></div><div class="settings-row"><div>진행 속도</div><select id="speed">${[[400,'빠르게'],[850,'보통'],[1500,'천천히']].map(([v,t])=>`<option value="${v}" ${settings.speed===v?'selected':''}>${t}</option>`).join('')}</select></div><label class="settings-row"><div>효과음<small>기기에서 합성하는 가벼운 소리</small></div><input id="sound" type="checkbox" ${settings.sound?'checked':''}></label><label class="settings-row"><div>맞는 패 표시<small>바닥과 같은 월의 손패에 노란 점</small></div><input id="hints" type="checkbox" ${settings.hints?'checked':''}></label><div class="settings-row"><div>게임 백업<small>현재 대국과 기록을 파일에 저장합니다</small></div><button data-action="export">저장 파일 받기</button></div><div class="settings-row"><div>백업 불러오기</div><button data-action="import">파일 선택</button><input type="file" id="importFile" accept=".json" hidden></div><div class="notice">${storageAvailable?'현재 대국은 자동 저장됩니다.':'브라우저 저장을 사용할 수 없습니다. 백업 파일을 이용하세요.'} 브라우저 데이터를 삭제하면 기록이 지워집니다. 다른 브라우저나 파일 위치에서는 저장이 분리될 수 있습니다.</div><div class="modal-actions"><button data-action="resetStats">기록 초기화</button><button data-action="settingsSave" class="primary">설정 저장</button></div>`,'settings');}
   function start(players=game.players){
     cancelAITurn();aiWatchPaused=false;cancelDeal();if($('modal').open)closeModal();

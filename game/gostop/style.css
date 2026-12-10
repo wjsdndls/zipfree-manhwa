@@ -6,3 +6,8 @@
 .deal-panel.dealing[hidden]{display:none}
 .deal-panel.launch .deal-actions{flex-wrap:wrap}.deal-panel.launch .deal-actions button{padding:11px 12px;flex:1;white-space:nowrap}
 .room-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#6d7d70;text-decoration:none;padding:8px 11px;border:1px solid transparent;border-radius:8px;white-space:nowrap;transition:.18s;flex-shrink:0}.room-back:hover{background:#edf3ea;border-color:#dde3d9;color:#305b43}.room-back:focus-visible{outline:3px solid #e5b649;outline-offset:3px}.rb-short{display:none}@media(max-width:1150px){.room-back{padding:7px 9px;font-size:11px}}@media(max-width:940px){.room-back{padding:6px 7px;font-size:11px}}@media(max-width:580px){.room-back{padding:6px;font-size:10px;gap:2px}.rb-full{display:none}.rb-short{display:inline}}
+
+/* 화투 그림 출처 표기 */
+.card-credit{color:#a0a894;font-size:9px;line-height:1.8;text-align:center;margin:6px 0 0}
+.card-credit a{color:#7f9070;text-decoration:underline}
+@media(max-width:940px){.card-credit{grid-column:1/-1}}
