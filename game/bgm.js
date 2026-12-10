@@ -404,14 +404,15 @@
         keep: cs.display !== 'none' && cs.visibility !== 'hidden' && (e.textContent || '').trim() !== ''
       });
     }
-    return out;
+    /* 페이지가 원래 조금 넘치는 경우도 있으니 '늘어난 폭'만 본다 */
+    return { items: out, docW: document.documentElement.scrollWidth, barSW: bar.scrollWidth };
   }
   function looksFine(bar, snap) {
     if (!bar) return true;
-    if (document.documentElement.scrollWidth - document.documentElement.clientWidth > 1) return false;
-    if (bar.scrollWidth - bar.clientWidth > 1) return false;
-    for (var i = 0; i < snap.length; i++) {
-      var s = snap[i];
+    if (document.documentElement.scrollWidth > snap.docW + 1) return false;
+    if (bar.scrollWidth > snap.barSW + 1) return false;
+    for (var i = 0; i < snap.items.length; i++) {
+      var s = snap.items[i];
       if (!s.keep || s.el === btn || btn.contains(s.el)) continue;
       if (!s.el.isConnected) continue;
       if (s.w - s.el.getBoundingClientRect().width > 1) return false;  /* 글자·버튼이 눌렸다 */
