@@ -20,7 +20,9 @@ header.top button.p{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 /* ── 배치 ── */
 #game{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hud" "stage" "pad";gap:6px}
 @media(min-width:900px){
- #game{grid-template-columns:minmax(0,1fr) 244px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage hud" "stage pad";gap:14px 18px}
+ :root{--stagew:calc((var(--app-h,100vh) - 96px)/2 + 30px);--gw:calc(var(--stagew) + 244px + 18px)}
+ header.top{width:var(--gw);max-width:100%;margin-inline:auto}
+ #game{grid-template-columns:var(--stagew) 244px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage hud" "stage pad";gap:14px 18px;width:var(--gw);max-width:100%;margin-inline:auto}
 }
 /* ── 점수판 ── */
 #hud{grid-area:hud;display:flex;align-items:stretch;gap:6px}
