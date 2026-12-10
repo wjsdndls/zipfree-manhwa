@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.19-baduk">
+<link rel="stylesheet" href="style.css?v=1.20-baduk">
 </head>
 <body>
 <header class="topbar">
@@ -33,12 +33,17 @@
       <div class="thinking" id="thinking" hidden><span class="spinner"></span><b id="thinkingText">생각 중…</b></div>
     </div>
     <div class="board-foot">
-      <button id="confirmBtn" type="button" class="primary" hidden>착수</button>
       <button id="passBtn" type="button" class="ghost">패스</button>
       <button id="resignBtn" type="button" class="ghost">기권</button>
       <button id="newBtn" type="button" class="ghost">새 대국</button>
     </div>
-    <p class="hint" id="hintLine">바둑판을 눌러 돌을 놓으세요. 한 번 눌러 미리 보고, 다시 눌러 확정합니다.</p>
+    <div class="hint" id="hintBar">
+      <span id="hintLine">바둑판을 눌러 돌을 놓으세요. 한 번 눌러 미리 보고, 다시 눌러 확정합니다.</span>
+      <span class="pv-actions" id="pvActions" hidden>
+        <button id="pvConfirm" type="button" class="primary pv-go">여기에 착수</button>
+        <button id="pvCancel" type="button" class="ghost pv-cancel">취소</button>
+      </span>
+    </div>
   </section>
 
   <aside class="side">
@@ -91,8 +96,8 @@
 <dialog id="setupDialog" class="sheet">
   <div class="sheet-in">
     <div class="sheet-top"><div><span class="eyebrow" id="setupMode">대국 준비</span><h2 id="setupTitle">판을 골라 주세요</h2></div><button class="x" data-close aria-label="닫기">×</button></div>
-    <div class="field"><span class="flabel">판 크기</span><div class="seg" id="sizeSeg"><button data-size="19" class="on">19줄</button><button data-size="13">13줄</button><button data-size="9">9줄</button></div></div>
-    <div class="field"><span class="flabel">내 돌</span><div class="seg" id="colorSeg"><button data-color="black" class="on">흑</button><button data-color="white">백</button><button data-color="random">랜덤</button></div></div>
+    <div class="field" id="sizeField"><span class="flabel">판 크기</span><div class="seg" id="sizeSeg"><button data-size="19" class="on">19줄</button><button data-size="13">13줄</button><button data-size="9">9줄</button></div></div>
+    <div class="field" id="colorField"><span class="flabel">내 돌</span><div class="seg" id="colorSeg"><button data-color="black" class="on">흑</button><button data-color="white">백</button><button data-color="random">랜덤</button></div></div>
     <div class="field" id="handicapField"><span class="flabel">접바둑</span><div class="seg wrap" id="handicapSeg"><button data-h="0" class="on">없음</button><button data-h="2">2점</button><button data-h="3">3점</button><button data-h="4">4점</button><button data-h="5">5점</button><button data-h="6">6점</button><button data-h="7">7점</button><button data-h="8">8점</button><button data-h="9">9점</button></div></div>
     <div class="field" id="levelField"><span class="flabel">AI 강도</span><div class="seg" id="levelSeg"><button data-level="pro" class="on">고수 9단급</button><button data-level="mid">중수</button><button data-level="easy">입문</button></div></div>
     <div class="field" id="passcodeField" hidden><span class="flabel">초대 코드</span><input id="passcodeInput" inputmode="numeric" maxlength="12" placeholder="호스트에게 받은 코드"></div>
@@ -153,7 +158,7 @@
   <div class="sheet-in">
     <div class="sheet-top"><div><span class="eyebrow">도움말</span><h2>이렇게 두면 됩니다</h2></div><button class="x" data-close aria-label="닫기">×</button></div>
     <ol class="help-list">
-      <li>바둑판을 한 번 누르면 <b>미리보기</b>, 한 번 더 누르거나 <b>착수</b>를 누르면 돌이 놓입니다.</li>
+      <li>바둑판을 한 번 누르면 <b>미리보기</b>(반투명 돌)가 뜨고, 같은 자리를 한 번 더 누르거나 판 아래 <b>[여기에 착수]</b>를 누르면 돌이 놓입니다.</li>
       <li>내 돌은 <b>흑</b> 또는 <b>백</b>을 고를 수 있어요. 접바둑을 고르면 흑이 먼저 2~9점을 깔고 백부터 둡니다.</li>
       <li>상대 돌을 에워싸면 잡을 수 있어요. 방금 잡힌 자리를 바로 되잡는 <b>패</b>는 금지입니다.</li>
       <li>둘 곳이 없으면 <b>패스</b>를 누르세요. 두 사람이 연달아 패스하면 <b>계가</b>합니다.</li>
@@ -163,7 +168,7 @@
   </div>
 </dialog>
 
-<script src="rules.js?v=1.19-baduk"></script>
-<script src="app.js?v=1.19-baduk"></script>
+<script src="rules.js?v=1.20-baduk"></script>
+<script src="app.js?v=1.20-baduk"></script>
 </body>
 </html>

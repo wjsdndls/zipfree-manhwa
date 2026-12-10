@@ -28,6 +28,8 @@
     game: null,          // 로컬 대국 상태
     moves: [],           // 로컬 대국 기보 [{c,p}]
     preview: -1,
+    hintBase: '',
+    inviteCode: '',
     hover: -1,
     busy: false,
     thinking: false,
@@ -108,13 +110,25 @@
 
   function resize() {
     var wrap = $('boardWrap');
-    var w = wrap.clientWidth, h = wrap.clientHeight;
-    var s = Math.max(200, Math.floor(Math.min(w, h)));
+    var w = wrap.clientWidth;
+    // 판은 창 높이 안에 반드시 들어오게 — 창을 줄여도 아래 버튼이 화면 밖으로 밀리지 않습니다
+    var footEl = document.querySelector('.board-foot');
+    var hintEl = $('hintBar');
+    var reserve = 18;
+    if (footEl) reserve += footEl.offsetHeight + 8;
+    if (hintEl) reserve += hintEl.offsetHeight + 8;
+    var top = wrap.getBoundingClientRect().top + (window.scrollY || 0);
+    var availH = (window.innerHeight || document.documentElement.clientHeight) - top - reserve;
+    var s = Math.max(180, Math.floor(Math.min(w, availH)));
     var dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.style.width = s + 'px';
-    canvas.style.height = s + 'px';
-    canvas.width = Math.round(s * dpr);
-    canvas.height = Math.round(s * dpr);
+    var px = Math.round(s * dpr);
+    // 같은 크기면 캔버스를 다시 잡지 않는다 (ResizeObserver 되부름 방지)
+    if (canvas.width !== px || canvas.height !== px) {
+      canvas.style.width = s + 'px';
+      canvas.style.height = s + 'px';
+      canvas.width = px;
+      canvas.height = px;
+    }
     var st = boardState();
     var n = st ? st.size : S.size;
     geo.n = n;
@@ -231,6 +245,15 @@
     }
   }
 
+  /* 안내줄: 미리보기 중에는 확정 버튼이 같이 뜨고, 아니면 마지막 안내를 보여줍니다 */
+  function setHint(t) {
+    S.hintBase = t || '';
+    if (S.preview < 0) {
+      var h = $('hintLine');
+      if (h) h.textContent = S.hintBase;
+    }
+  }
+
   function drawStone(cx, cy, color, r, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha == null ? 1 : alpha;
@@ -330,7 +353,15 @@
     var blackTurn = st && st.toPlay === 1;
     $('pBlack').classList.toggle('turn', !!blackTurn && !(S.game && S.game.finished));
     $('pWhite').classList.toggle('turn', !!st && st.toPlay === 2 && !(S.game && S.game.finished));
-    $('confirmBtn').hidden = S.preview < 0;
+    var pv = S.preview >= 0;
+    $('hintBar').classList.toggle('preview', pv);
+    $('pvActions').hidden = !pv;
+    if (pv) {
+      var pn = st ? st.size : S.size;
+      $('hintLine').textContent = '미리보기 ' + R.coordOf(S.preview, pn) + ' — 같은 자리를 한 번 더 누르거나 옆 [여기에 착수]를 누르세요.';
+    } else {
+      $('hintLine').textContent = S.hintBase || '바둑판을 눌러 돌을 놓으세요.';
+    }
     $('thinking').hidden = !S.thinking;
     if (S.thinking) $('thinkingText').textContent = S.thinkingText || '생각 중…';
     renderMoveList();
@@ -396,9 +427,9 @@
     updateHud();
     updateNetBadge();
     draw();
-    $('hintLine').textContent = (S.previewMode
-      ? '바둑판을 한 번 눌러 미리 보고, 다시 눌러 확정하세요. 내 돌은 '
-      : '바둑판을 눌러 돌을 놓으세요. 내 돌은 ') + (S.myColor === 1 ? '흑' : '백') + '입니다.';
+    setHint((S.previewMode
+      ? '바둑판을 누르면 미리보기가 뜹니다. 같은 자리를 한 번 더 누르거나 [여기에 착수]로 확정하세요. 내 돌은 '
+      : '바둑판을 눌러 돌을 놓으세요. 내 돌은 ') + (S.myColor === 1 ? '흑' : '백') + '입니다.');
     if (S.game.toPlay !== S.myColor) aiTurn();
   }
 
@@ -654,6 +685,8 @@
     var started = Date.now();
     if (S.mode === 'pc') {
       requestPcMove().then(function (mv) {
+        // 응수를 받지 못한 경우(null)에는 패스로 처리하지 않고 안내만 남깁니다
+        if (mv == null) { S.thinking = false; updateHud(); draw(); return; }
         var wait = Math.max(0, 550 - (Date.now() - started));
         setTimeout(function () { applyAiMove(mv); }, wait);
       });
@@ -678,6 +711,7 @@
       S.game = R.tryPass(S.game).state;
       S.moves.push({ c: color, pass: true });
       beep('place');
+      setHint('AI가 둘 곳이 없어 패스했어요. 이어서 두세요.');
       updateHud(); draw();
       if (S.game.passes >= 2) openScoring();
       return;
@@ -926,7 +960,7 @@
     if (v.status === 'playing') {
       if ($('waitDialog').open) closeAll();
       if (S.resultShown) { S.resultShown = false; if ($('resultDialog').open) $('resultDialog').close(); }
-      $('hintLine').textContent = v.toPlay === v.myColor ? '내 차례입니다. 바둑판을 눌러 주세요.' : '상대가 두는 중…';
+      setHint(v.toPlay === v.myColor ? '내 차례입니다. 바둑판을 눌러 주세요.' : '상대가 두는 중…');
       if ($('scoreDialog').open) $('scoreDialog').close();
     } else if (v.status === 'scoring') {
       if (!$('scoreDialog').open) { renderScore(); openDialog('scoreDialog'); }
@@ -945,7 +979,7 @@
         });
       }
     } else if (v.status === 'waiting') {
-      $('hintLine').textContent = '친구가 들어오기를 기다리는 중입니다.';
+      setHint('친구가 들어오기를 기다리는 중입니다.');
     }
   }
 
@@ -978,6 +1012,7 @@
         return;
       }
       S.room = { code: String(res.code), token: res.token, myColor: res.myColor, view: res, moveLog: [], isHost: true };
+      S.inviteCode = '';
       S.resultShown = false;
       closeAll();
       $('roomCode').textContent = S.room.code;
@@ -999,11 +1034,18 @@
       if (!res.ok) {
         var why = res.error === 'no_room' ? '그런 방이 없어요. 코드를 확인해 주세요.' :
           res.error === 'full' ? '방이 이미 가득 찼어요.' :
-            res.error === 'finished' ? '이미 끝난 방이에요.' : '들어가지 못했어요. (' + (res.error || '오류') + ')';
+            res.error === 'finished' ? '이미 끝난 방이에요. 새 방을 만들어 보세요.' : '들어가지 못했어요. (' + (res.error || '오류') + ')';
         setSetupMsg(why, true);
+        if (res.error === 'no_room' || res.error === 'finished') {
+          // 초대가 만료된 방이면 새 방을 만들 수 있게 설정을 되살립니다
+          S.inviteCode = '';
+          applyInviteUI();
+          setSetupMsg(why, true);
+        }
         return;
       }
       S.room = { code: String(res.code || code), token: res.token, myColor: res.myColor, view: res, moveLog: [], isHost: false };
+      S.inviteCode = '';
       S.resultShown = false;
       S.size = res.size; S.handicap = res.handicap; S.komi = res.komi;
       closeAll();
@@ -1052,8 +1094,7 @@
   function setMsg(text, bad) {
     var m = $('setupMsg');
     if (m) { m.textContent = text || ''; m.className = 'msg' + (bad ? ' bad' : ''); }
-    var h = $('hintLine');
-    if (text && bad && h) h.textContent = text;
+    if (text && bad) setHint(text);
   }
   function setSetupMsg(text, bad) {
     var m = $('setupMsg');
@@ -1103,6 +1144,7 @@
     lv[2].textContent = mode === 'pc' ? '프로 1단' : '입문';
     $('handicapField').hidden = mode !== 'online' ? false : false;
     $('startBtn').textContent = mode === 'online' ? '방 만들기' : '시작하기';
+    if (mode === 'online') applyInviteUI();
     if (mode === 'pc') {
       api('/api/baduk/ai-config', null, { timeout: 8000 }).then(function (r) {
         var pf = $('passcodeField');
@@ -1121,6 +1163,22 @@
     $('nickInput').value = S.nickname || '';
     setSetupMsg('');
     openDialog('setupDialog');
+  }
+
+  /* 초대 링크로 들어온 경우 — 새 방을 만드는 설정 대신 '이 방에 들어가기'만 보여 줍니다 */
+  function applyInviteUI() {
+    var inv = S.mode === 'online' && !!S.inviteCode;
+    if (S.mode !== 'online') return;
+    var sum = inv ? ('초대받은 방 ' + S.inviteCode) : '방을 만들거나 들어가세요';
+    $('setupTitle').textContent = sum;
+    $('sizeField').hidden = inv;
+    $('colorField').hidden = inv;
+    $('handicapField').hidden = inv;
+    $('roomField').hidden = inv;
+    $('startBtn').textContent = inv ? '이 방에 들어가기' : '방 만들기';
+    if (inv) {
+      setSetupMsg('초대받은 방 ' + S.inviteCode + ' · 닉네임을 넣고 아래 [이 방에 들어가기]를 누르세요.');
+    }
   }
 
   /* --------------------------------------------------------- 이벤트 */
@@ -1151,7 +1209,10 @@
   });
   canvas.addEventListener('pointerleave', function () { S.hover = -1; draw(); });
 
-  $('confirmBtn').addEventListener('click', function () { if (S.preview >= 0) tryPlace(S.preview); });
+  $('pvConfirm').addEventListener('click', function () { if (S.preview >= 0) tryPlace(S.preview); });
+  $('pvCancel').addEventListener('click', function () {
+    S.preview = -1; setMsg(''); draw(); updateHud();
+  });
   $('passBtn').addEventListener('click', function () { localPass(); });
   $('resignBtn').addEventListener('click', function () {
     if (S.mode === 'online') {
@@ -1199,7 +1260,7 @@
     });
   });
   $('modeLocal').addEventListener('click', function () { openSetup('local'); });
-  $('modeOnline').addEventListener('click', function () { openSetup('online'); });
+  $('modeOnline').addEventListener('click', function () { S.inviteCode = ''; openSetup('online'); });
 
   $('sizeSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -1237,7 +1298,13 @@
   });
 
   $('startBtn').addEventListener('click', function () {
-    if (S.mode === 'online') { createRoom(); return; }
+    if (S.mode === 'online') {
+      if (S.inviteCode) {
+        var c = ($('roomCodeInput').value || S.inviteCode).replace(/\D/g, '').slice(0, 4);
+        if (c.length === 4) { joinRoom(c); return; }
+      }
+      createRoom(); return;
+    }
     if (S.mode === 'pc') {
       var code = ($('passcodeInput').value || '').trim();
       if (!$('passcodeField').hidden && !code) {
@@ -1320,7 +1387,7 @@
       }
       if (d && d.id === 'waitDialog' && S.room) {
         // 대기실만 닫고 방은 유지 (들어오면 시작)
-        $('hintLine').textContent = '친구가 들어오면 시작합니다. 방 코드 ' + S.room.code;
+        setHint('친구가 들어오면 시작합니다. 방 코드 ' + S.room.code);
       }
     });
   });
@@ -1352,11 +1419,10 @@
     var roomCode = (params.get('room') || '').replace(/\D/g, '').slice(0, 4);
     if (roomCode && roomCode.length === 4) {
       S.mode = 'online';
+      S.inviteCode = roomCode;
       openSetup('online');
       $('roomCodeInput').value = roomCode;
       $('nickInput').value = S.nickname || '';
-      setSetupMsg('초대받은 방 ' + roomCode + ' · 닉네임을 넣고 [들어가기]를 눌러 주세요.');
-      $('startBtn').textContent = '방 만들기';
     } else {
       openMenu();
     }
