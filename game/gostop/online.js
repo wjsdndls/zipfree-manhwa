@@ -228,6 +228,8 @@
   }
 
   function applyView(v) {
+    // 늦게 도착한 옛 응답이 최신 상태를 덮어쓰지 않게 한다.
+    if (state && Number.isFinite(v.seq) && Number.isFinite(seq) && v.seq < seq) return;
     state = v;
     seq = v.seq;
     if (v.status === 'waiting') {
