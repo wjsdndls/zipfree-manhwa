@@ -185,7 +185,7 @@
       var col = st.board[idx];
       if (!col) continue;
       var cx = pad + (idx % n) * cell;
-      var cy = pad + Math.floor(idx / n) * cell;
+      var cy = pad + (n - 1 - Math.floor(idx / n)) * cell;
       drawStone(cx, cy, col, stoneRadius(), S.dead[idx] ? 0.35 : 1);
       if (S.dead[idx]) {
         ctx.strokeStyle = 'rgba(220,60,60,.9)';
@@ -201,7 +201,7 @@
     /* 마지막 수 */
     if (st.last >= 0 && st.board[st.last]) {
       var lx = pad + (st.last % n) * cell;
-      var ly = pad + Math.floor(st.last / n) * cell;
+      var ly = pad + (n - 1 - Math.floor(st.last / n)) * cell;
       ctx.beginPath();
       ctx.arc(lx, ly, stoneRadius() * 0.42, 0, Math.PI * 2);
       ctx.strokeStyle = st.board[st.last] === 1 ? '#ff6b6b' : '#e11d48';
@@ -212,7 +212,7 @@
     /* 미리보기 */
     if (S.preview >= 0 && !st.board[S.preview]) {
       var px = pad + (S.preview % n) * cell;
-      var py = pad + Math.floor(S.preview / n) * cell;
+      var py = pad + (n - 1 - Math.floor(S.preview / n)) * cell;
       drawStone(px, py, myStoneColor(), stoneRadius(), 0.55);
       ctx.beginPath();
       ctx.arc(px, py, stoneRadius() * 1.05, 0, Math.PI * 2);
@@ -221,7 +221,7 @@
       ctx.stroke();
     } else if (S.hover >= 0 && !st.board[S.hover] && canIPlayNow()) {
       var hx = pad + (S.hover % n) * cell;
-      var hy = pad + Math.floor(S.hover / n) * cell;
+      var hy = pad + (n - 1 - Math.floor(S.hover / n)) * cell;
       ctx.beginPath();
       ctx.arc(hx, hy, stoneRadius() * 0.9, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(0,0,0,.12)';
@@ -268,13 +268,13 @@
     var x = (ev.clientX - rect.left);
     var y = (ev.clientY - rect.top);
     var c = Math.round((x - geo.pad) / geo.cell);
-    var r = Math.round((y - geo.pad) / geo.cell);
+    var rTop = Math.round((y - geo.pad) / geo.cell);
     var n = geo.n;
-    if (c < 0 || r < 0 || c >= n || r >= n) return -1;
+    if (c < 0 || rTop < 0 || c >= n || rTop >= n) return -1;
     var dx = x - (geo.pad + c * geo.cell);
-    var dy = y - (geo.pad + r * geo.cell);
+    var dy = y - (geo.pad + rTop * geo.cell);
     if (Math.sqrt(dx * dx + dy * dy) > geo.cell * 0.62) return -1;
-    return r * n + c;
+    return (n - 1 - rTop) * n + c;
   }
 
   /* ------------------------------------------------------- 대국 상태 */
@@ -388,6 +388,7 @@
     setMsg('');
     resize();
     updateHud();
+    updateNetBadge();
     draw();
     $('hintLine').textContent = '바둑판을 눌러 돌을 놓으세요. 내 돌은 ' + (S.myColor === 1 ? '흑' : '백') + '입니다.';
     if (S.game.toPlay !== S.myColor) aiTurn();
