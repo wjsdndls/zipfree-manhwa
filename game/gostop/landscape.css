@@ -176,7 +176,8 @@
   .hand { padding-bottom: 11px; }
   .hand .card { height: 54px; max-width: 36px; }
   .hand-month { font-size: 7px; bottom: -11px; line-height: 10px; }
-  :root { --card-w: 40px; --card-h: 60px; }
+  :root { --card-w: 38px; --card-h: 56px; }
+  .month-stack .card:not(:first-child) { margin-left: -28px; }
   .table-footer { margin-top: 2px; }
   .table-footer button { font-size: 8.5px; padding: 3px 6px; }
 }
