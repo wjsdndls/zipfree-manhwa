@@ -3,8 +3,9 @@
 `zipfree 추억의 만화방`(유튜브)의 홈페이지입니다. 7080 만화 주제가와 50~80년대 희귀만화 시대 해설을 한 화면에 모았습니다.
 
 - 주소: https://manhwa.zipfree.net/
-- 구성: `index.html` 한 장 + `data/`(편 목록) + `assets/`(이미지·공유 카드) + `favicon.svg`
-- 화면: 상단 메뉴 6개(홈 / 상영작 라인업 / 만화방 가수 / 원본 아카이브 / 원칙 / 성인 만화방)로 전환되는 멀티 뷰. 주소 해시(`#home`, `#lineup`, `#people`, `#archive`, `#about`, `#adult`)로 바로 열 수 있고 뒤로가기도 동작합니다.
+- 구성: `index.html` 한 장 + `data/`(편 목록) + `assets/`(이미지·공유 카드·공통 상단 메뉴) + `favicon.svg`
+- 화면: 상단 메뉴 8개(홈 / 상영작 라인업 / 만화방 가수 / 원본 아카이브 / 원칙 / 성인 만화방 / 게임방 / 방명록)로 전환되는 멀티 뷰. 주소 해시(`#home`, `#lineup`, `#people`, `#archive`, `#about`, `#adult`, `#guestbook`)로 바로 열 수 있고 뒤로가기도 동작합니다.
+- 상단 메뉴는 홈페이지에서 `position: fixed`, 하위 페이지(`game/index.html`, `guestbook-admin.html`)에서는 `assets/site-nav.css`의 `position: sticky`로 **스크롤해도 화면 위에 붙어 있습니다.** 하위 페이지의 메뉴는 같은 파일 하나만 불러오면 되고, 게임 플레이 화면 5종은 한 화면 맞춤을 위해 각자 상단바(`← 게임방`)를 그대로 씁니다.
 - 원작 인용 원칙: 한 편에 3~4컷, 해설 80% 이상, 출처 표기.
 
 ## 편 목록과 유튜브 자동 연동
