@@ -1087,6 +1087,10 @@
     b.addEventListener('click', function () {
       var d = b.closest('dialog');
       if (d && d.open) d.close();
+      if (d && d.id === 'menuDialog' && !S.game && !S.room) {
+        location.href = '../';
+        return;
+      }
       if (d && d.id === 'setupDialog' && !S.game && !S.room) {
         openMenu();
         return;
@@ -1096,6 +1100,12 @@
         $('hintLine').textContent = '친구가 들어오면 시작합니다. 방 코드 ' + S.room.code;
       }
     });
+  });
+  $('menuDialog').addEventListener('cancel', function (e) {
+    if (!S.game && !S.room) {
+      e.preventDefault();
+      location.href = '../';
+    }
   });
   $('setupDialog').addEventListener('cancel', function (e) {
     if (!S.game && !S.room) {
