@@ -35,6 +35,8 @@
     room: null,          // {code, token, myColor, ws, view}
     pollTimer: null,
     wsTimer: null,
+    sessionId: '',       // AI 고수(PC) 동시 대국 자리 — ai-verify 가 발급
+    sessionTimer: null,
     resultShown: false
   };
 
@@ -403,6 +405,7 @@
   function finishLocal(winner, reason, detail) {
     S.game.finished = true;
     saveLocalRecord(winner, reason, detail);
+    if (S.mode === 'pc') leaveSession();
     beep('capture');
     showResult(winner, reason, detail);
   }
@@ -476,6 +479,24 @@
       moves: v.moveNumber || 0,
       dedupeKey: 'r' + S.room.code + '-' + (v.round || 1) + '-' + new Date().toISOString().slice(0, 10)
     });
+  }
+
+  /* --------------------------------------------- AI 고수 동시 대국 자리 */
+  function startSessionTimer() {
+    if (S.sessionTimer) clearInterval(S.sessionTimer);
+    S.sessionTimer = setInterval(function () {
+      if (S.mode !== 'pc' || !S.sessionId) { clearInterval(S.sessionTimer); S.sessionTimer = null; return; }
+      api('/api/baduk/ai-verify', { passcode: S.passcode, name: S.nickname || '손님', sessionId: S.sessionId }, { timeout: 8000 })
+        .then(function (r) { if (r && r.ok && r.sessionId) S.sessionId = r.sessionId; });
+    }, 120000);
+  }
+
+  function leaveSession() {
+    if (S.sessionTimer) { clearInterval(S.sessionTimer); S.sessionTimer = null; }
+    var sid = S.sessionId;
+    S.sessionId = '';
+    if (!sid) return;
+    api('/api/baduk/ai-leave', { sessionId: sid }, { timeout: 6000 });
   }
 
   function openRecords() {
@@ -668,7 +689,8 @@
   function requestPcMove(tries) {
     tries = tries || 0;
     var moves = R.gtpMoves(S.game);
-    var body = { size: S.size, komi: S.komi, handicap: S.handicap, moves: moves, level: S.level, passcode: S.passcode };
+    var body = { size: S.size, komi: S.komi, handicap: S.handicap, moves: moves, level: S.level, passcode: S.passcode,
+                 sessionId: S.sessionId || '', name: S.nickname || '손님' };
     return api('/api/baduk/ai-move', body, { timeout: 14000 }).then(function (res) {
       if (res.ok && res.move) return res.move;
       // 다른 사람이 먼저 두고 있으면(busy) 1.5초 간격으로 최대 5회 다시 물어본다 → 여러 명이 동시에 둬도 차례대로 응수
@@ -689,6 +711,11 @@
       if (res.error === 'bad_passcode') {
         setMsg('초대 코드가 맞지 않아요. 다시 확인해 주세요.', true);
         S.thinking = false; openSetup('pc'); return null;
+      }
+      if (res.error === 'capacity_full') {
+        setMsg('지금 ' + (res.max || 3) + '명이 대국 중입니다. 추가 입장은 우인 님 승인 후 가능합니다.', true);
+        S.thinking = false; updateHud(); draw();
+        return null;
       }
       if (res.offline) {
         setMsg('지금은 AI 고수(PC)가 쉬고 있어요 · 친구와 대국이나 연습 AI를 이용해 주세요', true);
@@ -1016,6 +1043,7 @@
   /* ------------------------------------------------------------ 메뉴 */
   function openMenu() {
     closeAll();
+    leaveSession();
     S.thinking = false;
     S.preview = -1;
     updateHud();
@@ -1027,7 +1055,9 @@
         st.textContent = '호스트 승인 대기 중 (잠금 상태)';
         card.classList.add('locked');
       } else if (r.online) {
-        st.textContent = '우인 님 PC의 KataGo · 지금 연결됨';
+        st.textContent = r.capacityFull
+          ? ('지금 ' + (r.max || 3) + '명이 대국 중 · 추가 입장은 우인 님 승인 후')
+          : ('우인 님 PC의 KataGo · 지금 연결됨' + (r.max ? ' (' + (r.active || 0) + '/' + r.max + ')' : ''));
         card.classList.remove('locked');
       } else {
         st.textContent = 'PC가 쉬고 있어요 · 잠시 뒤 다시';
@@ -1130,6 +1160,13 @@
         $('menuNote').className = 'sheet-note bad';
         return;
       }
+      if (r.capacityFull) {
+        $('menuNote').textContent = '지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 우인 님 승인 후 가능합니다.';
+        $('menuNote').className = 'sheet-note bad';
+      } else {
+        $('menuNote').textContent = 'AI 고수는 우인 님이 승인할 때만 열립니다.';
+        $('menuNote').className = 'sheet-note';
+      }
       openSetup('pc');
     });
   });
@@ -1182,11 +1219,17 @@
       }
       S.passcode = code;
       setSetupMsg('초대 코드와 AI 고수 연결을 확인하는 중…');
-      api('/api/baduk/ai-verify', { passcode: code }, { timeout: 8000 }).then(function (r) {
+      api('/api/baduk/ai-verify', { passcode: code, name: S.nickname || '손님', sessionId: S.sessionId || '' }, { timeout: 8000 }).then(function (r) {
         if (r.locked) { setSetupMsg('현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태)', true); return; }
         if (r.error === 'bad_passcode') { setSetupMsg('초대 코드가 맞지 않아요. 다시 확인해 주세요.', true); $('passcodeInput').focus(); return; }
+        if (r.error === 'capacity_full') {
+          setSetupMsg('지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 우인 님 승인 후 가능합니다.', true);
+          return;
+        }
         if (!r.ok) { setSetupMsg('지금은 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.', true); return; }
         if (!r.online) { setSetupMsg('지금은 AI 고수(PC)가 쉬고 있어요 · 친구와 대국이나 연습 AI를 이용해 주세요', true); return; }
+        S.sessionId = r.sessionId || '';
+        startSessionTimer();
         startLocalGame();
       });
       return;
@@ -1215,6 +1258,21 @@
   $('scoreConfirm').addEventListener('click', function () { confirmScore(); });
   $('resultRematch').addEventListener('click', function () {
     if (S.mode === 'online') { sendAction({ type: 'rematch' }); closeAll(); return; }
+    if (S.mode === 'pc') {
+      // 기권·계가로 자리를 반환했으니 재대국 전에 다시 확인한다 (정원이 차면 메뉴로)
+      api('/api/baduk/ai-verify', { passcode: S.passcode, name: S.nickname || '손님', sessionId: '' }, { timeout: 8000 }).then(function (r) {
+        if (r && r.ok && r.sessionId) {
+          S.sessionId = r.sessionId;
+          startSessionTimer();
+          closeAll();
+          startLocalGame();
+        } else {
+          closeAll();
+          openMenu();
+        }
+      });
+      return;
+    }
     closeAll();
     startLocalGame();
   });
@@ -1319,6 +1377,17 @@
 
   window.addEventListener('pageshow', function (ev) {
     if (ev.persisted) { try { location.reload(); } catch (e) {} }
+  });
+
+  window.addEventListener('pagehide', function () {
+    if (S.mode !== 'pc' || !S.sessionId) return;
+    try {
+      fetch(API + '/api/baduk/ai-leave', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: S.sessionId })
+      });
+    } catch (e) {}
   });
 
   window.addEventListener('load', boot);
