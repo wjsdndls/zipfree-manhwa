@@ -627,6 +627,7 @@
       } else {
         setMsg('내 차례가 아닙니다.');
       }
+      S.preview = -1; draw(); updateHud();
       return;
     }
     var st = boardState();
@@ -1195,6 +1196,12 @@
       return;
     }
     if (S.previewMode) {
+      // 내 차례일 때만 미리보기를 띄운다 (AI 차례에 누르면 안내만)
+      if (!canIPlayNow()) {
+        setMsg(S.thinking ? 'AI가 생각하고 있어요. 잠시만요.' : '내 차례가 아닙니다.', true);
+        S.preview = -1; draw(); updateHud();
+        return;
+      }
       if (S.preview === idx) { tryPlace(idx); }
       else { S.preview = idx; setMsg(''); draw(); updateHud(); }
     } else {
