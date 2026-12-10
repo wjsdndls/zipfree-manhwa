@@ -1,0 +1,83 @@
+/* 사람과 대전 (온라인 2인 맞고 · 3인 고스톱) — 로비/대기 화면과 대국 배지 */
+.online-dialog{border:1px solid #dce3d3;border-radius:20px;background:#fbfcf7;color:#233b33;box-shadow:0 20px 90px #0b28186b;padding:0;width:min(430px,94vw);max-height:92vh}
+.online-dialog::backdrop{background:#0a231db3;backdrop-filter:blur(4px)}
+.online-inner{padding:26px 24px 24px}
+.online-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.online-top b{font-size:18px;letter-spacing:-.5px}
+.online-top small{display:block;font-size:10px;color:#8a9a88;letter-spacing:1.5px;margin-top:3px}
+.online-x{border:0;background:none;font-size:22px;padding:2px 8px;line-height:1}
+.online-field{display:block;margin:16px 0 6px;font-size:12px;color:#647761}
+.online-field input{display:block;width:100%;margin-top:7px;border:1px solid #d6ddcd;border-radius:9px;padding:12px 13px;font-size:16px;background:#fff;color:#223a31}
+.online-modes{display:flex;gap:8px;margin:14px 0 6px}
+.online-modes button{flex:1;padding:12px 8px;font-size:13px;border-radius:10px;border:1px solid #d6ddcd;background:#f2f4ec;color:#4c6147;font-weight:600}
+.online-modes button.active{background:#2f6649;border-color:#2f6649;color:#fff}
+.online-primary{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:11px;background:#2f6649;color:#fff;font-size:16px;font-weight:700}
+.online-primary:disabled{opacity:.55}
+.online-ghost{display:block;width:100%;margin-top:10px;padding:13px;border-radius:10px;border:1px solid #d6ddcd;background:#fff;color:#4c6147;font-size:14px}
+.online-or{display:flex;align-items:center;gap:10px;margin:20px 0 2px;color:#97a48e;font-size:11px}
+.online-or:before,.online-or:after{content:'';flex:1;height:1px;background:#e2e7da}
+.online-row{display:flex;gap:8px;margin-top:12px}
+.online-row input{flex:1;min-width:0;border:1px solid #d6ddcd;border-radius:9px;padding:13px;font-size:18px;letter-spacing:6px;text-align:center;background:#fff;color:#223a31;font-weight:700}
+.online-row button{width:120px;border:1px solid #2f6649;background:#2f6649;color:#fff;border-radius:9px;font-size:14px;font-weight:600}
+.online-msg{min-height:20px;margin:10px 0 0;font-size:12px;color:#a8543f;line-height:1.6}
+.online-msg.ok{color:#3d6b4c}
+.wait-code{text-align:center;font-size:13px;color:#6d7f66;margin:14px 0 4px}
+.wait-code b{display:block;font-size:44px;letter-spacing:8px;color:#2b5a41;margin-top:6px}
+.wait-sub{text-align:center;font-size:12px;color:#7d8d75;margin:0 0 14px}
+.wait-count{display:inline-block;background:#e9efe3;border-radius:20px;padding:4px 12px;font-size:12px;color:#3f6549;font-weight:700}
+.wait-players{list-style:none;margin:12px 0 2px;padding:0;display:flex;flex-direction:column;gap:6px}
+.wait-players li{display:flex;align-items:center;gap:8px;background:#f2f5ec;border:1px solid #e2e8d9;border-radius:9px;padding:10px 12px;font-size:14px;color:#38503f}
+.wait-players li span.dot{width:7px;height:7px;border-radius:50%;background:#79a984}
+.wait-players li span.host{margin-left:auto;font-size:10px;background:#dfe9d6;color:#4a6b4c;border-radius:5px;padding:2px 6px}
+.wait-players li.empty{background:#f8f9f4;border-style:dashed;color:#a4ae9c;justify-content:center;font-size:12px}
+.online-link{display:flex;gap:6px;margin-top:12px}
+.online-link input{flex:1;min-width:0;border:1px solid #d6ddcd;border-radius:8px;padding:9px 10px;font-size:11px;color:#5c7059;background:#fff}
+.online-link button{border:1px solid #cbd6c1;background:#eef3e7;border-radius:8px;padding:9px 12px;font-size:12px;color:#3f5f45}
+.online-foot{margin-top:16px;display:flex;gap:8px}
+.online-foot button{flex:1;padding:12px;border-radius:9px;border:1px solid #d6ddcd;background:#fff;font-size:13px;color:#5a6d55}
+.online-foot button.danger{border-color:#e3c9c1;color:#9a4a38}
+.online-note{margin:14px 0 0;font-size:10px;line-height:1.8;color:#9aa693;text-align:center}
+
+/* 대국 중 방 배지 */
+.online-badge{position:fixed;left:14px;bottom:14px;z-index:80;display:none;align-items:center;gap:8px;background:#22463a;color:#f2e6c6;border:1px solid #6d8a6e;border-radius:999px;padding:8px 14px;font-size:12px;box-shadow:0 6px 22px #0b241a66;cursor:pointer}
+.online-badge.show{display:inline-flex}
+.online-badge i{width:7px;height:7px;border-radius:50%;background:#8fd39a;box-shadow:0 0 0 0 #8fd39a80;animation:onlinePulse 2s infinite}
+.online-badge.wait i{background:#e9c661;animation:none}
+.online-badge.turn{background:#8a6a22;border-color:#e5c877}
+@keyframes onlinePulse{0%{box-shadow:0 0 0 0 #8fd39a90}70%{box-shadow:0 0 0 7px #8fd39a00}100%{box-shadow:0 0 0 0 #8fd39a00}}
+
+/* 상대 차례 강조 */
+.opponent.is-turn .player-head{background:#efc66d24;box-shadow:0 0 0 2px #e9c26299;border-radius:9px;padding:3px 5px}
+.opponent.is-turn .avatar{border-color:#f6d284}
+.opponent.is-out .player-head{opacity:.5}
+
+/* 온라인 대국에서 보여줄 최근 패 */
+.online-recent{display:flex;align-items:center;gap:8px}
+.online-recent img{width:44px;height:66px;border-radius:4px;box-shadow:0 2px 6px #10291970}
+.online-recent .online-recent-text{font-size:10px;line-height:1.6;color:#dbe6cc;word-break:keep-all}
+
+@media(max-width:580px){
+  .online-inner{padding:20px 18px 18px}
+  .online-dialog{width:min(360px,96vw)}
+  .wait-code b{font-size:36px}
+  .online-badge{left:8px;bottom:8px;font-size:11px;padding:7px 11px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .online-dialog{width:min(560px,92vw);max-height:96vh}
+  .online-inner{padding:16px 20px}
+  .online-field{margin:10px 0 4px}
+  .online-primary{margin-top:12px;padding:11px}
+  .online-or{margin:12px 0 0}
+  .online-row{margin-top:8px}
+  .wait-code{margin:6px 0 0}
+  .wait-code b{font-size:30px}
+  .wait-players li{padding:7px 10px;font-size:12px}
+  .online-foot{margin-top:10px}
+  .online-badge{bottom:6px}
+}
+
+/* 상단 메뉴의 사람과 대전 버튼 */
+.topbar nav #onlineMode{background:#2f6649;border-color:#2f6649;color:#fff;font-weight:700}
+.topbar nav #onlineMode:hover{background:#24553e;border-color:#24553e;color:#fff}
+.om-short{display:none}
+@media(max-width:580px){.om-full{display:none}.om-short{display:inline}}

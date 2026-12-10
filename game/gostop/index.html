@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>REA 고스톱 · 나만의 화투방</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=1.2.3-landscape"><link rel="stylesheet" href="board.css?v=1.4-strips"><link rel="stylesheet" href="turn.css?v=1.4-watch"><link rel="stylesheet" href="compact.css?v=1.4-strips"><link rel="stylesheet" href="landscape.css?v=1.0-landscape"></head>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src https://manhwa-visitor-counter.wooinzip.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"><title>REA 고스톱 · 나만의 화투방</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=1.2.3-landscape"><link rel="stylesheet" href="board.css?v=1.4-strips"><link rel="stylesheet" href="turn.css?v=1.4-watch"><link rel="stylesheet" href="compact.css?v=1.4-strips"><link rel="stylesheet" href="landscape.css?v=1.0-landscape"><link rel="stylesheet" href="online.css?v=1.0-online"></head>
 <body>
-<header class="topbar"><a class="room-back" href="../" aria-label="게임방으로 돌아가기"><span aria-hidden="true">←</span> <span class="rb-full">게임방으로</span><span class="rb-short">게임방</span></a><div class="brand"><span class="brand-mark">花</span><div><b>REA 고스톱</b><small>나만의 화투방 · v1.5</small></div></div><div class="offline"><i></i> 오프라인 · 로그인 없음</div><nav><button id="rulesButton">게임 방법</button><button id="landscapeButton" aria-label="가로 전체화면으로 보기" title="가로 전체화면">⛶ 가로 화면</button><button id="settingsButton" aria-label="설정 열기">⚙ 설정</button></nav></header>
+<header class="topbar"><a class="room-back" href="../" aria-label="게임방으로 돌아가기"><span aria-hidden="true">←</span> <span class="rb-full">게임방으로</span><span class="rb-short">게임방</span></a><div class="brand"><span class="brand-mark">花</span><div><b>REA 고스톱</b><small>나만의 화투방 · v1.5</small></div></div><div class="offline"><i></i> 오프라인 · 로그인 없음</div><nav><button id="onlineMode" aria-label="사람과 대전 (온라인 2인 맞고 · 3인 고스톱)"><span class="om-full">👥 사람과 대전</span><span class="om-short">👥</span></button><button id="rulesButton">게임 방법</button><button id="landscapeButton" aria-label="가로 전체화면으로 보기" title="가로 전체화면">⛶ 가로 화면</button><button id="settingsButton" aria-label="설정 열기">⚙ 설정</button></nav></header>
 <main class="layout">
 <section class="play-area" aria-label="고스톱 게임판">
 <div class="room-bar"><div><span class="eyebrow">PRIVATE TABLE</span><h1 id="modeTitle">여유롭게, 한 판</h1></div><div class="mode-switch" id="modeSwitch" aria-label="게임 모드"><button id="threeMode" class="active">3인 고스톱</button><button id="twoMode">2인 맞고</button></div></div>
@@ -24,6 +24,29 @@
 <p class="card-credit">화투 그림 : Wikimedia Commons <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hwatu" target="_blank" rel="noopener">Hwatu SVG</a> (Spenĉjo · Marcus Richert · Louie Mantia, CC BY-SA 4.0) · 보너스·폭탄 그림 : 자체 제작(CC0)</p>
 </aside></main>
 <dialog id="modal"><div id="modalContent"></div></dialog>
+<dialog id="onlineDialog" class="online-dialog">
+<div class="online-inner">
+<div class="online-top"><div><b>사람과 대전</b><small>ONLINE · 3인 고스톱 / 2인 맞고</small></div><button id="onlineClose" class="online-x" aria-label="닫기">×</button></div>
+<div id="onlineSetup">
+<label class="online-field">닉네임<input id="onlineNick" maxlength="12" autocomplete="nickname" placeholder="예: 우인"></label>
+<div class="online-modes" role="group" aria-label="대전 인원"><button type="button" data-players="3" class="active">3인 고스톱</button><button type="button" data-players="2">2인 맞고</button></div>
+<button id="onlineCreate" class="online-primary">방 만들기</button>
+<div class="online-or">또는 방 코드로 들어가기</div>
+<div class="online-row"><input id="onlineCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="방 코드 4자리"><button id="onlineJoin" type="button">들어가기</button></div>
+<p id="onlineMsg" class="online-msg"></p>
+<p class="online-note">회원가입 없이 닉네임만으로 대전합니다. 방은 마지막 사용 2시간 뒤 사라집니다.</p>
+</div>
+<div id="onlineWait" hidden>
+<p class="wait-code"><span id="waitTitle">3인 고스톱 방</span><b id="waitCode">0000</b></p>
+<p class="wait-sub"><span id="waitCount" class="wait-count">1/3명</span></p>
+<ul id="waitPlayers" class="wait-players"></ul>
+<div class="online-link"><input id="waitLink" readonly aria-label="초대 링크"><button id="waitCopy" type="button">링크 복사</button></div>
+<p id="waitNote" class="wait-sub">친구가 들어오면 자동으로 시작합니다.</p>
+<div class="online-foot"><button id="waitLeave" type="button" class="danger">나가기</button></div>
+</div>
+</div>
+</dialog>
+<button id="onlineBadge" type="button" class="online-badge"><i></i><span>방</span></button>
 <div id="toast" class="toast" role="status"></div>
-<script src="engine.js?v=1.2-bonus"></script><script src="replay.js?v=1.5-bonus"></script><script src="app.js?v=1.8-fullscreen-toggle"></script>
+<script src="engine.js?v=1.2-bonus"></script><script src="replay.js?v=1.5-bonus"></script><script src="app.js?v=1.9-online"></script><script src="online.js?v=1.0-online"></script>
 </body></html>

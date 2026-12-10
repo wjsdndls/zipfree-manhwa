@@ -6,6 +6,7 @@
   let settings={speed:850,difficulty:'normal',sound:true,hints:true};
   let stats={played:0,wins:0,points:0,round:1,nextStarter:0,carryMultiplier:1}, game, accounted=false;
   let aiTimer=null, toastTimer=null, modalKind='',resultShown=false, recommended=null, audio=null;
+  let onlineMode=false;
   let restored=false, storageAvailable=true;
   let dealShown=false, dealState=null, dealGeneration=0;
   const dealTimers=new Set(), dealFlights=new Set();
@@ -29,7 +30,7 @@
     dealShown=data.dealShown!==false;
   }
   function packageData(){return {version:1,game:game.snapshot(),stats,settings,accounted,dealShown};}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(packageData()));storageAvailable=true;}catch(e){if(storageAvailable)toast('브라우저 저장 공간을 사용할 수 없습니다. 설정에서 게임 저장 파일을 내려받으세요.');storageAvailable=false;}}
+  function save(){if(onlineMode)return;try{localStorage.setItem(KEY,JSON.stringify(packageData()));storageAvailable=true;}catch(e){if(storageAvailable)toast('브라우저 저장 공간을 사용할 수 없습니다. 설정에서 게임 저장 파일을 내려받으세요.');storageAvailable=false;}}
   function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3000);}
   function sound(event='play'){
     if(!settings.sound)return;
@@ -323,6 +324,7 @@
     save();render();drive();
   }
   function act(f){
+    if(onlineMode)return;
     clearTimeout(aiTimer);recommended=null;
     if(aiScene)return;
     try{const trace=GoStopReplay.observe(game,f);if(trace.action)lastReplay=trace;sound();settle();
@@ -333,6 +335,7 @@
     }catch(e){toast(e.message);drive();}
   }
   function drive(){
+    if(onlineMode)return;
     clearTimeout(aiTimer);
     if(dealState)return;
     if($('modal').open)return;
@@ -490,6 +493,7 @@
   $('shakeButton').onclick=()=>{if(game.turn!==0||game.phase!=='play')return;const options=game.shakeOptions();openModal('흔들기를 선언할까요?',`<p>같은 월의 손패 세 장을 공개 선언합니다. 이 판에서 내가 승리하면 흔들기 1회당 연습 점수가 두 배가 됩니다.</p><div class="modal-actions"><button data-action="close">취소</button>${options.map(m=>`<button data-action="shake" data-month="${m}" class="primary">${m}월 흔들기</button>`).join('')}</div>`,'shake');};
   $('bombButton').onclick=()=>{if(game.turn!==0||game.phase!=='play')return;const options=game.bombOptions();openModal('폭탄으로 한 번에 가져오기',`<p>같은 월의 패를 한꺼번에 내어 바닥패를 가져옵니다. 미리 낸 패 수만큼 폭탄패가 생겨, 나중에 손패 없이 더미를 뒤집을 수 있습니다.</p><div class="modal-actions"><button data-action="close">취소</button>${options.map(o=>`<button data-action="bomb" data-month="${o.month}" class="primary">${o.month}월 ${o.count===3?'폭탄 · ×2':'수류탄'}</button>`).join('')}</div>`,'bomb');};
   function showChongtong(){openModal('총통! 지금 승리할까요?',`<p>보너스패를 내고 받은 패로 같은 월 네 장이 모였습니다. 총통으로 즉시 승리하거나 들고치기를 선택할 수 있습니다.</p><div class="decision-buttons"><button data-action="continue">들고치기<small>네 장을 들고 계속 진행</small></button><button data-action="chongtong" class="primary">총통 승리<small>${game.players===3?5:10}점으로 즉시 종료</small></button></div>`,'chongtong',false);}
+  window.REA={get game(){return game;},set game(g){game=g;},render:render,openModal:openModal,closeModal:closeModal,showDecision:showDecision,showChoice:showChoice,showChongtong:showChongtong,showResult:showResult,toast:toast,sound:sound,get modalOpen(){return $('modal').open;},get modalKind(){return modalKind;},setNames:function(list){for(var i=0;i<NAMES.length;i++)if(list[i])NAMES[i]=list[i];},setOnline:function(v){onlineMode=!!v;},get online(){return onlineMode;}};
   window.addEventListener('beforeunload',save);
   prepareLaunch();settle();
 })();
