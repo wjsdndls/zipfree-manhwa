@@ -180,3 +180,30 @@
   .table-footer { margin-top: 2px; }
   .table-footer button { font-size: 8.5px; padding: 3px 6px; }
 }
+
+/* 아주 낮은 가로 화면(높이 330px 이하, 작은 폰·브라우저 주소창까지 열린 상태) */
+@media (orientation: landscape) and (max-height: 330px) {
+  .table { padding: 2px 5px 2px; }
+  .opponents { gap: 5px; }
+  .player-head { font-size: 9px; }
+  .avatar { width: 15px; height: 15px; font-size: 8px; }
+  .capture-bar { padding: 1px 3px; }
+  .cap-strip .pile-face { width: 16px; height: 24px; }
+  .my-captured .cap-strip .pile-face { width: 17px; height: 25px; }
+  .deck-side { width: 104px; flex: 0 0 104px; grid-template-columns: 30px minmax(0, 1fr); }
+  .card-back { width: 21px; height: 31px; }
+  .card-back span { width: 12px; height: 12px; font-size: 8px; }
+  .replay-face { height: 28px; }
+  .replay-face img { width: 19px; height: 28px; }
+  .replay-slot > strong { font-size: 6.5px; }
+  .field-label { font-size: 7px; margin-bottom: 1px; }
+  .field { gap: 3px 5px; }
+  :root { --card-w: 33px; --card-h: 49px; }
+  .month-stack .card:not(:first-child) { margin-left: -24px; }
+  .turn-banner { font-size: 9px; }
+  .my-captured .capture-bar { padding: 1px 4px; }
+  .hand .card { height: 46px; max-width: 31px; }
+  .hand { padding-bottom: 9px; }
+  .hand-month { font-size: 6.5px; bottom: -9px; line-height: 9px; }
+  .table-footer button { font-size: 8px; padding: 3px 5px; }
+}
