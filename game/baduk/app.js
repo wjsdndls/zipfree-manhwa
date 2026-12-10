@@ -626,7 +626,12 @@
   function applyAiMove(mv) {
     S.thinking = false;
     if (!S.game || S.game.finished) { updateHud(); return; }
-    if (mv === 'pass' || mv == null) {
+    if (mv == null) {
+      // 응수를 받지 못한 경우(잠금·오프라인·네트워크 오류) — AI가 둔 것이 아니라 패스가 아니다
+      updateHud(); draw();
+      return;
+    }
+    if (mv === 'pass') {
       var color = S.game.toPlay;
       S.game = R.tryPass(S.game).state;
       S.moves.push({ c: color, pass: true });
@@ -660,11 +665,21 @@
     if (S.game.passes >= 2) openScoring();
   }
 
-  function requestPcMove() {
+  function requestPcMove(tries) {
+    tries = tries || 0;
     var moves = R.gtpMoves(S.game);
     var body = { size: S.size, komi: S.komi, handicap: S.handicap, moves: moves, level: S.level, passcode: S.passcode };
     return api('/api/baduk/ai-move', body, { timeout: 14000 }).then(function (res) {
       if (res.ok && res.move) return res.move;
+      // 다른 사람이 먼저 두고 있으면(busy) 1.5초 간격으로 최대 5회 다시 물어본다 → 여러 명이 동시에 둬도 차례대로 응수
+      if (res.busy && tries < 5) {
+        var wait = 1 + tries;
+        S.thinkingText = 'AI가 다른 대국을 두는 중… 잠시 기다리는 중 (' + wait + '/5)';
+        updateHud();
+        return new Promise(function (resolve) {
+          setTimeout(function () { resolve(requestPcMove(tries + 1)); }, 1500);
+        });
+      }
       if (res.locked) {
         setMsg('현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태)', true);
         S.thinking = false; updateHud(); draw();
