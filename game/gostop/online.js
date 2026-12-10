@@ -357,9 +357,16 @@
     $('threeMode').classList.toggle('active', v.maxPlayers === 3);
     $('twoMode').classList.toggle('active', v.maxPlayers === 2);
     var isMyTurn = v.game.turn === 0 && v.game.phase !== 'ended';
+    var other = v.players[v.game.turn] ? v.players[v.game.turn].name : '';
     $('turnBanner').textContent = isMyTurn
-      ? (v.game.phase === 'play' ? '내 차례입니다 · 손패 한 장을 선택하세요' : v.game.phase === 'decision' ? '고 또는 스톱을 선택하세요' : '가져올 패를 선택하세요')
-      : (v.game.phase === 'ended' ? v.game.lastEvent : '상대의 차례를 기다리는 중 · ' + (v.players[v.game.turn] ? v.players[v.game.turn].name : ''));
+      ? (v.game.phase === 'play' ? '내 차례입니다 · 손패 한 장을 선택하세요'
+        : v.game.phase === 'decision' ? '고 또는 스톱을 선택하세요'
+        : v.game.phase === 'choose' ? '가져올 바닥패를 선택하세요'
+        : v.game.phase === 'chongtong' ? '총통을 고르세요' : '내 차례입니다')
+      : (v.game.phase === 'ended' ? v.game.lastEvent
+        : v.game.phase === 'decision' ? other + ' 님이 고·스톱을 고민 중입니다'
+        : v.game.phase === 'choose' ? other + ' 님이 가져갈 바닥패를 고르는 중입니다'
+        : other + ' 님의 차례를 기다리는 중');
   }
 
   function updateScoreNote(v) {
