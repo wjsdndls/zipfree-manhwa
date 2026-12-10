@@ -28,7 +28,8 @@ pages.forEach(function (p) {
   var cap = document.createElement('figcaption');
   cap.textContent = p[0] + ' · ' + w + '×' + h;
   var f = document.createElement('iframe');
-  f.width = w; f.height = h; f.src = p[1]; f.id = 'vf-' + p[0]; f.loading = 'eager';
+  f.width = w; f.height = h; f.id = 'vf-' + p[0]; f.loading = 'eager';
+  f.src = p[1] + '?cv=' + (q.get('cv') || '1');
   fig.appendChild(cap); fig.appendChild(f); m.appendChild(fig);
 });
 </script>
