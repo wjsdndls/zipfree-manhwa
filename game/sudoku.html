@@ -43,6 +43,45 @@ button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 #ov.sheet .btns{display:inline-flex;gap:6px;align-items:center}
 #ov.sheet button{padding:6px 11px;font-size:15px;border-radius:8px;line-height:1.2}
 #msg{min-height:22px;font-size:15px;color:var(--mut)}
+/* ===== 1:1 실시간 대결 ===== */
+.duelbar{display:flex;width:var(--s)}
+.duelbar button{width:100%;font-size:17px;padding:12px 8px}
+body.duel{--s:min(94vw,560px,50vh)}
+body.duel .bar,body.duel>.duelbar{display:none}
+body.duel #hn,body.duel #rs{opacity:.35}
+#dpanel{width:var(--s);display:none;flex-direction:column;gap:5px;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:8px 10px}
+body.duel #dpanel{display:flex}
+.dp-top{display:flex;align-items:center;gap:6px;font-size:15px}
+.dp-top b{color:var(--acc);font-size:18px;letter-spacing:1px}
+.dp-top .sp{flex:1}
+.dp-top button{font-size:14px;padding:5px 9px;border-radius:8px}
+#dp-again{display:none}
+body.ended #dp-again{display:inline-block}
+.dpline{display:flex;align-items:center;gap:6px;font-size:15px}
+.dpline .nm{width:4.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+.dpline .bg{flex:1;height:11px;border-radius:999px;background:#242833;overflow:hidden}
+.dpline .bg i{display:block;height:100%;width:0;background:var(--acc);transition:width .35s}
+.dpline.me .bg i{background:var(--usr)}
+.dpline .pc{width:3.2em;text-align:right;color:var(--mut)}
+.dpline .ms{width:3.8em;text-align:right;color:var(--err);font-size:14px}
+#dwait{width:var(--s);display:none;text-align:center;background:var(--card);border:2px dashed var(--acc);border-radius:16px;padding:16px 14px;line-height:1.6;font-size:16px}
+body.duel #dwait.on{display:block}
+#dwait b{display:block;font-size:34px;letter-spacing:8px;color:var(--acc);margin:4px 0 8px}
+#dwait .lnk{font-size:14px;color:var(--mut);word-break:break-all;margin-top:6px}
+body.duel.waiting .info,body.duel.waiting #board,body.duel.waiting #pad,body.duel.waiting .act,body.duel.waiting #msg{display:none}
+#lob{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.84);z-index:20;padding:14px}
+#lob.on{display:flex}
+#lob .bx{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:20px 18px;width:min(94vw,430px);display:flex;flex-direction:column;gap:9px;max-height:92vh;overflow:auto}
+#lob h2{margin:0;color:var(--acc);font-size:22px;text-align:center}
+#lob label{font-size:14px;color:var(--mut)}
+#lob input,#lob select{font:inherit;font-size:18px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1117;color:var(--tx)}
+#lob input#lbcode{letter-spacing:6px;text-align:center;font-size:24px}
+#lob .row{display:flex;gap:8px;align-items:stretch}
+#lob .row>*{flex:1}
+#lob .hint{font-size:14px;color:var(--mut);line-height:1.5;text-align:center;min-height:1.2em}
+#lob .or{text-align:center;color:var(--mut);font-size:13px;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+#dtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);background:#2a2110;border:1px solid var(--acc);color:var(--tx);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
+#dtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style></head><body>
 <a href="./" style="color:#9ba2b2;font-size:13px;text-decoration:none;align-self:flex-start;margin-left:4px">← 게임방</a>
 <h1>만화방 스도쿠</h1>
@@ -52,6 +91,13 @@ button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
  <button class="p" id="nw">새 판</button>
  <button id="dy">오늘의 판</button>
 </div>
+<div class="duelbar"><button class="p" id="duel">👥 1:1 실시간 대결</button></div>
+<div id="dpanel">
+ <div class="dp-top"><b id="dp-code">방 ----</b><button id="dp-copy">초대 링크 복사</button><span class="sp"></span><button id="dp-again">재대국</button><button id="dp-out">나가기</button></div>
+ <div class="dpline me"><span class="nm" id="dp-me">나</span><span class="bg"><i id="dp-me-b"></i></span><span class="pc" id="dp-me-p">0%</span><span class="ms" id="dp-me-m">실수 0</span></div>
+ <div class="dpline"><span class="nm" id="dp-opp">상대</span><span class="bg"><i id="dp-opp-b"></i></span><span class="pc" id="dp-opp-p">0%</span><span class="ms" id="dp-opp-m">실수 0</span></div>
+</div>
+<div id="dwait">같은 판으로 겨루는 1:1 대결이에요.<br><b id="dwait-code">----</b><span id="dwait-msg">상대를 기다리는 중…</span><div class="lnk" id="dwait-link"></div></div>
 <div class="info"><span id="tm">00:00</span><span id="ms">실수 0</span><span id="ht">힌트 3</span></div>
 <div id="board"></div>
 <div id="msg"></div>
@@ -70,6 +116,22 @@ button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 </div>
 <div class="act" style="grid-template-columns:1fr 1fr"><button id="rk" class="p">오늘의 순위</button><button id="nk">닉네임</button></div>
 <div id="ov"><div id="ovb"></div></div>
+<div id="lob"><div class="bx">
+ <h2>👥 1:1 실시간 대결</h2>
+ <label for="lbname">닉네임</label>
+ <input id="lbname" maxlength="10" placeholder="닉네임 (10자 이내)" autocomplete="nickname">
+ <label for="lblv">난이도 (방을 만들 때만)</label>
+ <div class="row">
+  <select id="lblv"><option value="easy">쉬움</option><option value="mid" selected>보통</option><option value="hard">어려움</option></select>
+  <button class="p" id="lbmake">방 만들기</button>
+ </div>
+ <div class="or">또는 방 코드로 들어가기</div>
+ <input id="lbcode" inputmode="numeric" maxlength="4" placeholder="0000">
+ <button id="lbjoin">들어가기</button>
+ <div class="hint" id="lbhint"></div>
+ <button id="lbclose">닫기</button>
+</div></div>
+<div id="dtoast"></div>
 <script>
 const $=id=>document.getElementById(id);
 const CL={easy:40,mid:34,hard:28};
@@ -85,7 +147,7 @@ function make(level,seed){const R=rngS(seed);const sol=Array(81).fill(0);fill(so
  for(let k=80;k>0;k--){const j=Math.floor(R()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
  let clues=81;for(const i of ord){if(clues<=CL[level])break;const v=p[i];p[i]=0;const t=p.slice();if(count(t,2)!==1)p[i]=v;else clues--}
  return{puz:p,sol}}
-let G=null,sel=-1,noteMode=false,showErr=true,big=false,timer=null,hist=[];
+let G=null,sel=-1,noteMode=false,showErr=true,big=false,timer=null,hist=[],ONL=null;
 const cells=[];const B=$('board');
 for(let i=0;i<81;i++){const d=document.createElement('div');d.className='c'+((((i/9)|0)%3===2&&i<72)?' rb':'');d.onclick=()=>{sel=i;draw()};B.appendChild(d);cells.push(d)}
 const P=$('pad');for(let v=1;v<=9;v++){const b=document.createElement('button');b.textContent=v;b.id='p'+v;b.onclick=()=>put(v);P.appendChild(b)}
@@ -116,9 +178,10 @@ function put(v){let placed=false;if(!G||G.done||sel<0)return;if(G.puz[sel]){say(
  else{if(G.cur[sel]===v){G.cur[sel]=0}else{G.cur[sel]=v;G.notes[sel]=0;placed=true;if(v!==G.sol[sel]){G.mist++;say('앗, 이 숫자는 아니에요.')}else say('')}
   // clear notes of peers
   if(G.cur[sel]&&G.cur[sel]===G.sol[sel]){const r=(sel/9)|0,c=sel%9;for(let i=0;i<81;i++){const ir=(i/9)|0,ic=i%9;if(ir===r||ic===c||(ir-ir%3===r-r%3&&ic-ic%3===c-c%3))G.notes[i]&=~(1<<v)}}}
- save();draw();check();if(placed&&!G.done)advance()}
+ if(ONL){draw();ONL.cell(sel,G.cur[sel])}else{save();draw();check()}
+ if(placed&&!G.done)advance()}
 function advance(){for(let i=sel+1;i<81;i++){if(!G.cur[i]){sel=i;draw();return}}}
-function check(){for(let i=0;i<81;i++)if(G.cur[i]!==G.sol[i])return;G.done=true;save();localStorage.removeItem('mbsudoku');
+function check(){if(ONL)return;for(let i=0;i<81;i++)if(G.cur[i]!==G.sol[i])return;G.done=true;save();localStorage.removeItem('mbsudoku');
  const used=3-G.hint;let pr=null;if(G.daily)pr=recordRank(G,used);
  $('ovb').innerHTML='<h2>다 맞췄어요!</h2><span class="stat">'+fmt(G.el)+' · 실수 '+G.mist+' · 힌트 '+used+'</span>'+(G.daily?'<span id="rkmsg" class="rk">오늘의 판 기록을 저장하는 중…</span>':'')+'<span class="btns"><button class="p" id="again">새 판</button>'+(G.daily?'<button id="rk2">순위 보기</button>':'')+'<button id="cls">닫기</button></span>';
  $('ov').className='sheet';$('ov').style.display='flex';$('ov').scrollIntoView({block:'nearest'});
@@ -127,17 +190,17 @@ function check(){for(let i=0;i<81;i++)if(G.cur[i]!==G.sol[i])return;G.done=true;
  $('cls').onclick=()=>{$('ov').style.display='none'};
  if($('rk2'))$('rk2').onclick=()=>showRank(dd,lv);
  if(pr)pr.then(m=>{const el=$('rkmsg');if(el)el.textContent=m})}
-function go(){newGame($('lv').value,(Math.random()*4e9)>>>0,'새 판')}
+function go(){if(ONL){say('1:1 대결 중에는 새 판을 쓸 수 없어요.');return}newGame($('lv').value,(Math.random()*4e9)>>>0,'새 판')}
 $('nw').onclick=go;
-$('dy').onclick=()=>{const d=new Date();const s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();newGame($('lv').value,s*3+({easy:1,mid:2,hard:3}[$('lv').value]),'오늘의 판 ('+(d.getMonth()+1)+'/'+d.getDate()+')',String(s))};
+$('dy').onclick=()=>{if(ONL){say('1:1 대결 중에는 오늘의 판을 쓸 수 없어요.');return}const d=new Date();const s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();newGame($('lv').value,s*3+({easy:1,mid:2,hard:3}[$('lv').value]),'오늘의 판 ('+(d.getMonth()+1)+'/'+d.getDate()+')',String(s))};
 $('nt').onclick=()=>{noteMode=!noteMode;draw()};
-$('er').onclick=()=>{if(!G||G.done||sel<0||G.puz[sel])return;hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.cur[sel]=0;G.notes[sel]=0;save();draw()};
-$('hn').onclick=()=>{if(!G||G.done)return;if(sel<0){say('힌트를 받을 칸을 먼저 누르세요.');return}if(G.puz[sel]||G.cur[sel]===G.sol[sel]){say('이 칸은 이미 맞아요.');return}
+$('er').onclick=()=>{if(!G||G.done||sel<0||G.puz[sel])return;hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.cur[sel]=0;G.notes[sel]=0;if(ONL){draw();ONL.cell(sel,0)}else{save();draw()}};
+$('hn').onclick=()=>{if(ONL){say('대결에서는 힌트를 쓸 수 없어요.');return}if(!G||G.done)return;if(sel<0){say('힌트를 받을 칸을 먼저 누르세요.');return}if(G.puz[sel]||G.cur[sel]===G.sol[sel]){say('이 칸은 이미 맞아요.');return}
  if(G.hint<=0){say('힌트를 다 썼어요.');return}hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.hint--;G.cur[sel]=G.sol[sel];G.notes[sel]=0;say('정답을 채웠어요.');save();draw();check()};
 $('ck').onclick=()=>{showErr=!showErr;draw()};
 $('bg').onclick=()=>{big=!big;draw()};
-$('un').onclick=()=>{const h=hist.pop();if(!h||!G||G.done)return;G.cur=h.cur;G.notes=h.notes;G.mist=h.mist;save();draw()};
-$('rs').onclick=()=>{if(!G)return;if(!confirm('처음부터 다시 할까요?'))return;G.cur=G.puz.slice();G.notes=Array(81).fill(0);G.mist=0;G.hint=3;G.t0=Date.now();G.el=0;G.done=false;hist=[];save();draw()};
+$('un').onclick=()=>{if(ONL){say('대결 중에는 되돌리기를 쓸 수 없어요.');return}const h=hist.pop();if(!h||!G||G.done)return;G.cur=h.cur;G.notes=h.notes;G.mist=h.mist;save();draw()};
+$('rs').onclick=()=>{if(ONL){say('대결 중에는 처음부터 다시 할 수 없어요.');return}if(!G)return;if(!confirm('처음부터 다시 할까요?'))return;G.cur=G.puz.slice();G.notes=Array(81).fill(0);G.mist=0;G.hint=3;G.t0=Date.now();G.el=0;G.done=false;hist=[];save();draw()};
 $('hp').onclick=()=>{$('ovb').innerHTML='<h2>스도쿠 규칙</h2>빈칸에 1~9를 넣어요.<br>가로줄, 세로줄, 굵은 선 안의 3×3 칸마다<br>같은 숫자가 한 번씩만 들어가요.<br><br><button class="p" id="cl">닫기</button>';$('ov').className='';$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}};
 addEventListener('keydown',e=>{if(!G)return;if(e.key>='1'&&e.key<='9')put(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')$('er').onclick();
  else if(e.key.startsWith('Arrow')){if(sel<0)sel=40;else{const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];const n=sel+d;if(n>=0&&n<81&&!(d===1&&sel%9===8)&&!(d===-1&&sel%9===0))sel=n}draw();e.preventDefault()}});
@@ -184,4 +247,279 @@ async function showRank(day,level){day=day||todayStr();level=level||$('lv').valu
  $('ovb').innerHTML=h;$('ov').className='';$('ov').style.display='flex';$('cl').onclick=()=>{$('ov').style.display='none'}}
 $('rk').onclick=()=>showRank();$('nk').onclick=()=>{askNick()};
 if(load()){startTimer();apiStart(G);draw();say('이어서 하세요.')}else go();
+</script>
+<script>
+/* ===== 스도쿠 1:1 실시간 대결 (서버: /api/duel/sudoku) ===== */
+(function(){
+const API='https://manhwa-visitor-counter.wooinzip.workers.dev';
+const WSAPI='wss://manhwa-visitor-counter.wooinzip.workers.dev';
+const SSKEY='mbsudoku_room';
+const LN={easy:'쉬움',mid:'보통',hard:'어려움'};
+let S=null,pollT=null,beatT=null,lastMsg=0;
+const q=id=>document.getElementById(id);
+const esc=x=>String(x==null?'':x).replace(/[<>&"']/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]});
+function nickGet(){try{return localStorage.getItem('mbnick')||''}catch(e){return ''}}
+function nickSet(n){try{if(n)localStorage.setItem('mbnick',n)}catch(e){}}
+function toast(t){const el=q('dtoast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2600)}
+function api(path,opt){const c=new AbortController();const t=setTimeout(function(){c.abort()},9000);
+ return fetch(API+path,Object.assign({signal:c.signal,cache:'no-store'},opt||{})).then(function(r){return r.json()}).catch(function(){return null}).finally(function(){clearTimeout(t)})}
+function shareLink(code){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('room',code);return u.toString()}
+function copyLink(code){
+ if(!code){toast('방을 먼저 만들어 주세요.');return}
+ const link=shareLink(code);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(link).then(function(){toast('초대 링크를 복사했어요.')},function(){prompt('이 링크를 복사해 보내 주세요',link)});
+ }else prompt('이 링크를 복사해 보내 주세요',link);
+}
+
+/* ---- 로비 ---- */
+function openLobby(code){
+ q('lbhint').textContent=code?('초대받은 방 '+code+' — 닉네임을 넣고 「들어가기」를 눌러요.'):'';
+ q('lbname').value=nickGet();
+ if(code)q('lbcode').value=code;
+ q('lob').classList.add('on');
+ setTimeout(function(){try{q('lbname').focus()}catch(e){}},60);
+}
+function closeLobby(){q('lob').classList.remove('on')}
+
+async function doCreate(){
+ const name=(q('lbname').value||'').trim().slice(0,10)||'손님';
+ const level=q('lblv').value;
+ nickSet(name);
+ let mk=null;
+ try{mk=make(level,(Math.random()*4e9)>>>0)}catch(e){toast('퍼즐을 만들지 못했어요.');return}
+ const btn=q('lbmake');btn.disabled=true;btn.textContent='방 만드는 중…';
+ const d=await api('/api/duel/sudoku/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,level:level,puz:mk.puz,sol:mk.sol})});
+ btn.disabled=false;btn.textContent='방 만들기';
+ if(!d||!d.ok){toast('방을 만들지 못했어요. 잠시 뒤 다시 해 보세요.');return}
+ closeLobby();
+ startSession(d);
+}
+
+async function joinByCode(code,name){
+ const d=await api('/api/duel/sudoku/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,name:name})});
+ if(!d||!d.ok){
+  toast(d&&d.error==='full'?'방이 가득 찼어요. (이미 두 사람이 대결 중)':d&&d.error==='no_room'?'그런 방이 없어요. 코드를 다시 확인해 주세요.':'들어가지 못했어요. 잠시 뒤 다시 해 보세요.');
+  return false;
+ }
+ closeLobby();
+ startSession(d);
+ return true;
+}
+
+async function doJoin(){
+ const code=(q('lbcode').value||'').replace(/\D/g,'').slice(0,4);
+ if(code.length!==4){toast('4자리 방 코드를 넣어 주세요.');return}
+ const name=(q('lbname').value||'').trim().slice(0,10)||'손님';
+ nickSet(name);
+ await joinByCode(code,name);
+}
+
+/* ---- 세션 ---- */
+function startSession(d){
+ if(S&&S.ws){try{S.ws.close()}catch(e){}}
+ S={code:d.code,token:d.token,seat:d.me,view:d,ws:null,tries:0,ovShown:0};
+ try{sessionStorage.setItem(SSKEY,JSON.stringify({code:d.code,token:d.token}))}catch(e){}
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ ONL={cell:sendCell};
+ document.body.classList.add('duel');
+ q('dp-code').textContent='방 '+d.code;
+ q('dwait-code').textContent=d.code;
+ q('dwait-link').textContent=shareLink(d.code);
+ connect();
+ applyView(d);
+}
+
+function cleanup(){
+ if(S&&S.ws){try{S.ws.close()}catch(e){}}
+ S=null;ONL=null;
+ clearInterval(pollT);pollT=null;clearInterval(beatT);beatT=null;
+ try{sessionStorage.removeItem(SSKEY)}catch(e){}
+ document.body.classList.remove('duel');document.body.classList.remove('waiting');
+ document.body.classList.remove('ended');
+ q('dwait').classList.remove('on');
+ closeOv();
+ G=null;sel=-1;hist=[];
+ go();
+}
+
+function leaveRoom(){
+ if(!S)return;
+ const body={code:S.code,token:S.token,type:'leave'};
+ api('/api/duel/sudoku/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).finally(cleanup);
+}
+
+/* ---- 통신 ---- */
+function out(msg){
+ if(!S)return;
+ const body=Object.assign({code:S.code,token:S.token},msg);
+ if(S.ws&&S.ws.readyState===1){try{S.ws.send(JSON.stringify(body));return}catch(e){}}
+ api('/api/duel/sudoku/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(d){if(!d||!d.ok)fetchState()});
+}
+function sendCell(i,v){
+ if(!S||!S.view||S.view.status!=='playing')return;
+ out({type:'cell',i:i,v:v});
+}
+function fetchState(){
+ if(!S)return;
+ api('/api/duel/sudoku/state?code='+S.code+'&token='+S.token).then(function(d){
+  if(d&&d.ok)applyView(d);
+  else if(d&&(d.error==='bad_token'||d.error==='no_room')){toast('방이 닫혀서 혼자 풀기로 돌아갈게요.');cleanup()}
+ });
+}
+function connect(){
+ if(!S)return;
+ const s=S;
+ try{s.ws=new WebSocket(WSAPI+'/api/duel/sudoku/ws?code='+s.code+'&token='+s.token)}catch(e){s.ws=null}
+ startPoll();startBeat();
+ if(!s.ws)return;
+ s.ws.onopen=function(){lastMsg=Date.now()};
+ s.ws.onmessage=function(e){lastMsg=Date.now();let d=null;try{d=JSON.parse(e.data)}catch(x){return}
+  if(d&&d.ok&&Array.isArray(d.puz))applyView(d)};
+ s.ws.onclose=function(){if(S!==s)return;s.ws=null;s.tries++;setTimeout(function(){if(S===s)connect()},Math.min(5000,700*s.tries))};
+ s.ws.onerror=function(){};
+}
+function startPoll(){
+ if(pollT)return;
+ pollT=setInterval(function(){
+  if(!S)return;
+  const open=S.ws&&S.ws.readyState===1;
+  if(open&&Date.now()-lastMsg<5000)return;
+  fetchState();
+ },1500);
+}
+function startBeat(){
+ if(beatT)return;
+ beatT=setInterval(function(){
+  if(S&&S.ws&&S.ws.readyState===1){try{S.ws.send(JSON.stringify({type:'ping'}))}catch(e){}}
+ },20000);
+}
+
+/* ---- 화면 ---- */
+function applyView(d){
+ if(!S||!d||d.code!==S.code)return;
+ S.view=d;
+ if(d.status==='waiting'){showWait(d);updatePanel(d);return}
+ if(d.status==='playing'){
+  const fresh=!G||!G.duel||G.round!==d.round;
+  if(fresh)startLocal(d);
+  else{G.cur=d.board.slice();G.mist=d.mist||0;draw()}
+  if(S.ovShown&&S.ovShown!==d.round)closeOv();
+ }
+ updatePanel(d);
+ if(d.status==='ended'){
+  document.body.classList.add('ended');
+  if(S.ovShown!==d.round)showResult(d);
+  else{const h=q('drmhint');if(h)h.textContent=d.rematchOpp?'상대가 재대국을 기다려요.':'두 사람이 누르면 새 판이 시작돼요.'}
+ }
+}
+
+function showWait(d){
+ document.body.classList.add('duel');
+ document.body.classList.add('waiting');
+ q('dwait').classList.add('on');
+ q('dwait-code').textContent=d.code;
+ q('dwait-link').textContent=shareLink(d.code);
+ q('dwait-msg').textContent='상대가 들어오면 같은 판으로 바로 시작해요. 위의 「초대 링크 복사」로 친구를 불러 주세요.';
+ G=null;sel=-1;
+}
+
+function startLocal(d){
+ G={level:d.level,seed:0,label:'1:1 대결',daily:false,day:'',puz:d.puz.slice(),sol:d.sol.slice(),
+    cur:d.board.slice(),notes:new Array(81).fill(0),mist:d.mist||0,hint:0,
+    t0:Date.now()-Math.max(0,(d.now||Date.now())-(d.startedAt||Date.now())),done:false,el:0,duel:true,round:d.round};
+ sel=-1;hist=[];
+ document.body.classList.remove('waiting');
+ document.body.classList.remove('ended');
+ q('dwait').classList.remove('on');
+ closeOv();
+ startTimer();draw();
+ say(LN[d.level]+' · 같은 판이에요. 먼저 다 채우면 이겨요.');
+}
+
+function updatePanel(d){
+ const me=d.me,op=me==='a'?'b':'a';
+ const pm=d.players[me]||{},po=d.players[op]||{};
+ const b=d.blanks||(81-(d.clues||34));
+ const pct=function(n){return Math.min(100,Math.round((n||0)/b*100))};
+ q('dp-code').textContent='방 '+d.code;
+ q('dp-me').textContent=pm.name||'나';
+ q('dp-me-b').style.width=pct(pm.filled)+'%';
+ q('dp-me-p').textContent=pct(pm.filled)+'%';
+ q('dp-me-m').textContent='실수 '+(pm.mist||0);
+ q('dp-opp').textContent=po.name||'상대';
+ q('dp-opp-b').style.width=pct(po.filled)+'%';
+ q('dp-opp-p').textContent=pct(po.filled)+'%';
+ q('dp-opp-m').textContent='실수 '+(po.mist||0);
+}
+
+function closeOv(){q('ov').style.display='none';q('ov').className=''}
+
+function showResult(d){
+ S.ovShown=d.round;
+ const r=d.result||{},me=d.me,op=me==='a'?'b':'a';
+ const pm=d.players[me]||{},po=d.players[op]||{};
+ const iWon=r.winner===me;
+ const fms=function(ms){return ms>0?fmt(Math.round(ms/1000)):'—'};
+ let title;
+ if(r.reason==='left')title=iWon?'상대가 나갔어요':'내가 나갔어요';
+ else if(r.winner===0)title='무승부';
+ else title=iWon?'이겼어요! 🎉':'졌어요';
+ const lines=[];
+ const line=function(p,win){return '<div style="'+(win?'color:#f5a524;font-weight:700':'')+'">'+(win?'🥇 ':'　 ')+esc(p.name||'?')+' · '+fms(p.ms)+' · 실수 '+(p.mist||0)+'</div>'};
+ if(r.winner===me){lines.push(line(pm,true));lines.push(line(po,false))}
+ else{lines.push(line(po,r.winner===op));lines.push(line(pm,false))}
+ q('ovb').innerHTML='<h2>'+title+'</h2>'
+  +'<div style="font-size:14px;color:#9ba2b2">'+LN[d.level]+' · '+(d.round||1)+'판</div>'
+  +'<div style="text-align:left;display:inline-block;font-size:17px;line-height:1.9;margin:8px 0">'+lines.join('')+'</div>'
+  +'<div id="drmhint" style="font-size:14px;color:#9ba2b2;margin:4px 0 2px">'+(d.rematchOpp?'상대가 재대국을 기다려요.':'두 사람이 누르면 새 판이 시작돼요.')+'</div>'
+  +'<div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="p" id="drm">'+(d.rematchMe?'기다리는 중…':'재대국')+'</button><button id="dSee">판 보기</button><button id="dout">나가기</button></div>';
+ q('ov').className='';q('ov').style.display='flex';
+ const rm=q('drm');
+ if(rm){rm.disabled=!!d.rematchMe;rm.onclick=askRematch}
+ const ds=q('dSee');if(ds)ds.onclick=function(){closeOv()};
+ const dt=q('dout');if(dt)dt.onclick=leaveRoom;
+}
+
+function askRematch(){
+ if(!S||!S.view)return;
+ let mk=null;
+ try{mk=make(S.view.level||'mid',(Math.random()*4e9)>>>0)}catch(e){toast('새 판을 만들지 못했어요.');return}
+ const btn=q('drm');if(btn){btn.disabled=true;btn.textContent='기다리는 중…'}
+ const hint=q('drmhint');if(hint)hint.textContent='상대가 누르면 새 판이 시작돼요.';
+ out({type:'rematch',puz:mk.puz,sol:mk.sol});
+}
+
+/* ---- 버튼 ---- */
+q('duel').onclick=function(){openLobby('')};
+q('lbmake').onclick=doCreate;
+q('lbjoin').onclick=doJoin;
+q('lbclose').onclick=closeLobby;
+q('lob').onclick=function(e){if(e.target===q('lob'))closeLobby()};
+q('lbcode').addEventListener('keydown',function(e){if(e.key==='Enter')doJoin()});
+q('lbname').addEventListener('keydown',function(e){if(e.key==='Enter'){if(q('lbcode').value)doJoin();else q('lbcode').focus()}});
+q('dp-copy').onclick=function(){copyLink(S?S.code:'')};
+q('dp-again').onclick=askRematch;
+q('dp-out').onclick=function(){
+ if(!S)return;
+ if(confirm('대결방에서 나갈까요? 상대에게는 기권으로 보여요.'))leaveRoom();
+};
+
+/* ---- 이어서 / 초대 링크 ---- */
+(async function(){
+ let saved=null;
+ try{saved=JSON.parse(sessionStorage.getItem(SSKEY)||'null')}catch(e){}
+ if(saved&&saved.code&&saved.token){
+  const d=await api('/api/duel/sudoku/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:saved.code,token:saved.token})});
+  if(d&&d.ok){startSession(d);return}
+  try{sessionStorage.removeItem(SSKEY)}catch(e){}
+ }
+ const room=(new URLSearchParams(location.search)).get('room')||'';
+ if(/^\d{4}$/.test(room)){
+  const n=nickGet();
+  if(n){const ok=await joinByCode(room,n);if(!ok)openLobby(room)}
+  else openLobby(room);
+ }
+})();
+})();
 </script></body></html>
