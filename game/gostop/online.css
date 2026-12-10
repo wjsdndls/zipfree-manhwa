@@ -81,3 +81,10 @@
 .topbar nav #onlineMode:hover{background:#24553e;border-color:#24553e;color:#fff}
 .om-short{display:none}
 @media(max-width:580px){.om-full{display:none}.om-short{display:inline}}
+
+/* 좁은 화면 상단: 사람과 대전은 보이고, 게임 방법은 숨긴다(원래 규칙이 첫 버튼 자리였다) */
+@media(max-width:580px){
+  .topbar nav button:first-child{display:inline-block}
+  .topbar nav button#rulesButton{display:none}
+  .offline{display:none}
+}

@@ -299,7 +299,7 @@
     if (!v.game) return;
     $('modeTitle').textContent = '온라인 ' + v.maxPlayers + '인 · 방 ' + v.code;
     var off = document.querySelector('.offline');
-    if (off) off.innerHTML = '<i></i> 온라인 대전 · 방 ' + v.code;
+    if (off) off.innerHTML = '<i></i> 온라인 대전';
     $('roundLabel').textContent = v.round + '번째 판 · 온라인 ' + (v.maxPlayers === 3 ? '3인 고스톱' : '2인 맞고');
     $('newButton').textContent = '방 나가기';
     var nodes = document.querySelectorAll('#opponents .opponent');
