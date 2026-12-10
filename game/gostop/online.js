@@ -287,6 +287,7 @@
       REA.setOnline(true);
     }
     REA.setNames(v.players.map(function (p) { return p.name; }));
+    if (REA.cancelDeal) REA.cancelDeal();
     REA.game = shadowGame(v);
     REA.render();
     syncLabels(v);
