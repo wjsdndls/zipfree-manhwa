@@ -54,8 +54,12 @@
   function effectiveKind(c,p){return c.id==='9-0'&&game.sakeAsPi?.[p]?'pi':c.t;}
   function capturedPiles(p){
     const s=counts(p),owner=p===0?'내가':`${NAMES[p]}${p===1?'이':'가'}`;
-    const recent=game.captured[p].slice(-6);
-    return `<div class="capture-bar" data-player="${p}" aria-label="${owner} 먹은 패 ${game.captured[p].length}장"><span class="bar-title">${owner} 먹은 패<b class="bar-total">${game.captured[p].length}장</b></span><span class="bar-types">${Object.keys(TYPES).map(t=>`<button type="button" class="bar-type" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="bar-dot"></span>${TYPES[t]}<b>${s.counts[t]}</b></button>`).join('')}</span><span class="bar-recent">${recent.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="" title="${escape(c.name)}" draggable="false">`).join('')}</span><button type="button" class="bar-zoom" data-player="${p}" aria-label="${owner} 먹은 패 크게 보기">크게 보기</button></div>`;
+    const groups=Object.keys(TYPES).map(t=>{
+      const cs=game.captured[p].filter(c=>effectiveKind(c,p)===t);
+      const faces=cs.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="${escape(c.name)}" title="${escape(c.name)}" draggable="false">`).join('');
+      return `<span class="cap-group${cs.length?'':' empty'}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${cs.length}장"><span class="cap-tag"><i></i>${TYPES[t]}<b>${s.counts[t]}</b></span><span class="cap-strip">${faces}</span></span>`;
+    }).join('');
+    return `<div class="capture-bar" data-player="${p}" role="button" tabindex="0" title="${owner} 먹은 패 ${game.captured[p].length}장 · 눌러서 크게 보기" aria-label="${owner} 먹은 패 ${game.captured[p].length}장 · 누르면 크게 봅니다"><div class="cap-head"><span class="bar-title">${owner} 먹은 패<b class="bar-total">${game.captured[p].length}장</b></span><button type="button" class="bar-zoom" data-player="${p}" aria-label="${owner} 먹은 패 크게 보기">크게 보기</button></div><div class="cap-groups">${groups}</div></div>`;
   }
   function prepareDeal(){
     if(dealShown)return;
@@ -405,6 +409,30 @@
     if(e.key===' '&&game.turn===0&&game.phase==='play'&&game.blanks?.[0]){e.preventDefault();act(()=>game.playBlank());return;}
     if(/^[0-9]$/.test(e.key)&&game.turn===0&&game.phase==='play'){const i=e.key==='0'?9:Number(e.key)-1,c=orderedHand()[i];if(c){e.preventDefault();act(()=>game.play(c.id));}}
   });
+  const landscapeQuery=matchMedia('(orientation: landscape) and (max-height: 560px)');
+  const modeSwitch=$('modeSwitch'),modeSwitchHome=modeSwitch.parentElement,modeSwitchNext=modeSwitch.nextSibling;
+  function applyViewportLayout(){
+    if(landscapeQuery.matches){
+      const bar=document.querySelector('.topbar'),nav=bar.querySelector('nav');
+      if(modeSwitch.parentElement!==bar)bar.insertBefore(modeSwitch,nav);
+    }else if(modeSwitch.parentElement!==modeSwitchHome){
+      modeSwitchHome.insertBefore(modeSwitch,modeSwitchNext);
+    }
+  }
+  if(landscapeQuery.addEventListener)landscapeQuery.addEventListener('change',applyViewportLayout);
+  window.addEventListener('orientationchange',()=>setTimeout(applyViewportLayout,150));
+  window.addEventListener('resize',applyViewportLayout);
+  applyViewportLayout();
+  $('landscapeButton').onclick=async()=>{
+    try{
+      if(document.fullscreenElement){await document.exitFullscreen();toast('전체화면을 닫았습니다.');return;}
+      if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'});
+      if(screen.orientation&&screen.orientation.lock){
+        try{await screen.orientation.lock('landscape');toast('가로 화면으로 고정했습니다. 다시 누르면 풀립니다.');}
+        catch(err){toast('이 브라우저는 화면 방향 고정을 막습니다. 휴대폰을 가로로 돌려 주세요.');}
+      }else{toast('휴대폰을 옆으로 돌려 주세요. 가로 화면에 맞춰 다시 배치됩니다.');}
+    }catch(err){toast('전체화면을 열 수 없는 브라우저입니다. 휴대폰을 가로로 돌려 주세요.');}
+  };
   $('rulesButton').onclick=showRules;$('settingsButton').onclick=showSettings;$('allCardsButton').onclick=showCatalog;
   $('dealStart').onclick=()=>{if(dealState?.phase==='launch'){settings.sound=$('dealSound').checked;start();}beginDeal();};
   $('dealResume').onclick=()=>{if(dealState?.phase==='launch'){cancelDeal();settle();}};

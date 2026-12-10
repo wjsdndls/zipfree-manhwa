@@ -30,3 +30,36 @@
 @media(max-width:580px){.capture-summary{margin-top:9px;padding:7px 5px}.pile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.pile-face{width:25px;height:38px}.captured-title{font-size:10px}.captured-title small{font-size:8px}.my-captured{padding:9px;margin-top:12px}.my-captured .pile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.my-captured .pile-face{width:25px;height:38px}.my-captured .pile-label,.my-captured .pile-label b{font-size:9px}.my-captured .captured-title{font-size:11px;display:block}.my-captured .captured-title small{font-size:9px}.hand-label{font-size:10px}.center-play{min-height:225px}.field{min-height:190px}.hand{min-height:98px}.my-captured .pile-cards{min-height:39px}}
 .hand-month{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:10px;font-weight:700;line-height:14px;color:#f6e2ab;pointer-events:none}.hand{padding-bottom:19px;min-height:140px}.hand .card{overflow:visible}.hand .card:disabled{filter:none}@media(max-width:580px){.hand-month{font-size:9px;bottom:-16px}.hand{min-height:119px;padding-bottom:19px}}
 .captured-title .pile-zoom{font-size:9px;padding:3px 5px;color:#d9e6cd;background:#2d5945;border:1px solid #b9ceaa44;white-space:nowrap;border-radius:4px;margin-left:auto}
+
+/* 먹은 패 전부 보기 — 광·열끗·띠·피 종류별 겹침 스트립 (숫자만이 아니라 실제 카드가 전부 보인다) */
+.capture-bar{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.cap-head{display:none}
+.cap-groups{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;flex:1 1 auto;min-width:0}
+.cap-groups::before{content:'먹은 패';font-size:9px;color:#aac3a3;white-space:nowrap;flex:none;letter-spacing:.2px;margin-right:2px}
+.cap-groups:not(:has(.cap-group:not(.empty)))::after{content:'아직 없음';font-size:9px;color:#b2c6a780;white-space:nowrap}
+.cap-group{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.cap-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border:1px solid #c6d9b72c;border-radius:4px;background:#102e2238;color:#dbe7cf;font-size:10px;line-height:1.6;white-space:nowrap;flex:none}
+.cap-tag b{color:#f3d999;font-size:10px;font-weight:700;margin:0}
+.cap-tag i{display:block;width:6px;height:6px;border-radius:50%;background:#c5ab58;flex:none}
+.cap-group[data-type="animal"] .cap-tag i{background:#6d8f9c}
+.cap-group[data-type="ribbon"] .cap-tag i{background:#bb5b4d}
+.cap-group[data-type="pi"] .cap-tag i{background:#7d9a69}
+.cap-group.empty .cap-tag{opacity:.5}
+.cap-strip{display:inline-flex;align-items:center;min-width:0}
+.cap-strip .pile-face{width:23px;height:35px;margin-left:-12px;border:1px solid #0d2c2055;border-radius:3px;background:#f3efd856}
+.cap-strip .pile-face:first-child{margin-left:0}
+.cap-strip .pile-face:hover{position:relative;z-index:3;transform:translateY(-3px)}
+
+.my-captured .bar-title{font-size:12px}
+.my-captured .cap-tag{font-size:11px;padding:2px 7px}
+.my-captured .cap-tag b{font-size:11px}
+.my-captured .cap-strip .pile-face{width:28px;height:42px;margin-left:-14px}
+@media(max-width:580px){
+  .cap-head{margin-bottom:4px}
+  .bar-title{font-size:9px}
+  .cap-groups{gap:4px 8px}
+  .cap-tag{font-size:8.5px;padding:1px 4px}
+  .cap-tag b{font-size:9px}
+  .cap-strip .pile-face{width:22px;height:33px;margin-left:-12px}
+  .my-captured .cap-strip .pile-face{width:24px;height:36px;margin-left:-12px}
+}

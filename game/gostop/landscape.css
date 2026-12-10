@@ -1,0 +1,182 @@
+@charset "UTF-8";
+/* 모바일 가로 화면(랜드스케이프) 전용 — 한 화면에 게임판이 전부 들어오는 레이아웃
+   기준: 844×390, 780×360, 932×430, 896×414 등 (max-height: 560px)
+   위: 상대(다솜·마루) + 각자 먹은 패 스트립 · 가운데: 더미/뒤집은 패 + 바닥패
+   아래: 내 정보·점수 + 내가 먹은 패 스트립 + 내 손패 · 맨 아래: 버튼 줄 */
+
+@media (orientation: landscape) and (max-height: 560px) {
+  html, body { height: 100%; }
+  body { overflow-x: hidden; }
+
+  /* ---------- 상단 한 줄 ---------- */
+  .topbar { height: 34px; padding: 0 8px; gap: 8px; border-bottom: 1px solid #dde3d9; }
+  .brand { gap: 5px; }
+  .brand-mark { width: 20px; height: 24px; font-size: 13px; border-radius: 5px; }
+  .brand b { font-size: 12px; letter-spacing: -.2px; }
+  .brand small, .offline { display: none; }
+  .rb-full { display: none; }
+  .rb-short { display: inline; }
+  .room-back { font-size: 10px; padding: 4px 6px; gap: 2px; }
+  .topbar nav { gap: 3px; margin-left: auto; }
+  .topbar nav button { font-size: 10px; padding: 4px 7px; border-radius: 6px; }
+
+  /* 상단 바로 옮겨 온 모드 전환 */
+  .topbar #modeSwitch { padding: 2px; border-radius: 7px; background: #e6e9df; order: 3; margin-left: auto; }
+  .topbar #modeSwitch button { padding: 4px 8px; font-size: 9.5px; border-radius: 5px; border: 0; background: none; }
+  .topbar #modeSwitch .active { background: #fff; box-shadow: 0 1px 3px #00000012; color: #305b43; font-weight: 700; }
+  .topbar nav { order: 4; }
+  .room-bar { display: none; }
+
+  /* ---------- 틀 ---------- */
+  .layout { display: block; max-width: none; margin: 0; padding: 0 4px 4px; }
+  .play-area { display: flex; flex-direction: column; height: calc(100vh - 34px); height: calc(100dvh - 34px); min-height: 0; }
+  .table { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0;
+    border-width: 5px; border-radius: 14px; padding: 4px 7px 3px; }
+  .table:before { inset: 5px; border-radius: 9px; }
+  .table-watermark { font-size: 110px; top: 18px; }
+  .table-footer { flex: 0 0 auto; margin-top: 3px; padding: 0 2px; font-size: 9px; gap: 5px; }
+  .table-footer button { font-size: 9px; padding: 4px 7px; border-radius: 6px; }
+  .table-footer > div { gap: 3px; }
+
+  /* ---------- 상대 ---------- */
+  .opponents { flex: 0 0 auto; min-height: 0; gap: 8px; align-items: stretch; }
+  .opponent { width: auto; flex: 1 1 0; min-width: 0; padding: 0 2px; }
+  .opponent.single { width: 100%; max-width: none; }
+  .player-head { gap: 5px; font-size: 10px; padding: 0; margin: 0; }
+  .avatar { width: 19px; height: 19px; font-size: 9px; border-width: 1.5px; }
+  .avatar.me { width: 21px; height: 21px; }
+  .player-head small { font-size: 7.5px; margin-top: 0; }
+  .player-head .score { font-size: 8px; gap: 1px; }
+  .player-head .score strong { font-size: 15px; }
+  .turn-tag { font-size: 7px; padding: 1px 3px; margin-left: 2px; }
+  .go-tag { font-size: 8px; margin-left: 2px; }
+  .back-hand { display: none; }
+
+  /* 상대가 먹은 패 — 종류별 겹침 스트립 */
+  .capture-bar { margin-top: 2px; padding: 2px 5px; border-radius: 5px; min-height: 0; gap: 2px 7px; flex-wrap: wrap; }
+  .cap-groups::before { font-size: 7.5px; }
+  .cap-groups:not(:has(.cap-group:not(.empty)))::after { font-size: 7.5px; }
+  .bar-title { font-size: 8px; }
+  .bar-title .bar-total { font-size: 8px; margin-left: 3px; }
+  .bar-zoom { font-size: 7.5px; padding: 1px 5px; border-radius: 4px; }
+  .cap-groups { gap: 2px 7px; }
+  .cap-group { gap: 2px; }
+  .cap-group.empty { display: none; }
+  .cap-tag { font-size: 8px; padding: 0 4px; gap: 3px; line-height: 1.5; }
+  .cap-tag b { font-size: 8.5px; }
+  .cap-tag i { width: 5px; height: 5px; }
+  .cap-strip .pile-face { width: 20px; height: 30px; margin-left: -10px; border-radius: 2px; }
+
+  /* ---------- 가운데: 더미·뒤집은 패 + 바닥패 ---------- */
+  .center-play { flex: 1 1 auto; min-height: 0; gap: 8px; padding: 2px 2px 0; align-items: stretch; }
+  .deck-side { width: 132px; flex: 0 0 132px; align-self: stretch; display: grid;
+    grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 6px; align-content: start; }
+  .card-back { grid-column: 1; grid-row: 1; width: 26px; height: 39px; margin: 0 auto 3px; border-width: 2px;
+    box-shadow: 1px 1px #a9a394, 3px 3px #eee4c8, 4px 4px 4px #102a2b60; }
+  .deck-side b { grid-column: 1; grid-row: 2; text-align: center; }
+  .deck-side small { grid-column: 1; grid-row: 3; text-align: center; }
+  #drawnCard { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .card-back span { width: 15px; height: 15px; font-size: 10px; }
+  .deck-side b { font-size: 11px; }
+  .deck-side small { font-size: 7px; margin-top: 0; }
+  .replay-header { font-size: 7.5px; line-height: 1.3; margin-bottom: 2px; }
+  .replay-pair { gap: 4px; }
+  .replay-slot > strong { font-size: 7px; margin-bottom: 1px; }
+  .replay-face { height: 38px; border-radius: 4px; }
+  .replay-face img { width: 26px; height: 38px; }
+  .replay-placeholder { font-size: 6px; line-height: 1.25; }
+  .replay-name { font-size: 6.5px; line-height: 1.2; min-height: 0; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .replay-extra { margin-top: 2px; gap: 2px; }
+  .replay-extra img { width: 14px; height: 21px; }
+  .replay-summary { display: none; }
+
+  .field-wrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .field-label { margin-bottom: 2px; font-size: 8px; gap: 6px; }
+  .field-label span:last-child { font-size: 7.5px; }
+  .field { flex: 1 1 auto; min-height: 0; gap: 5px 7px; padding: 1px 0; align-content: center; overflow: hidden; }
+  :root { --card-w: 42px; --card-h: 63px; }
+  .month-stack .card:not(:first-child) { margin-left: -30px; }
+  .card { border-radius: 4px; }
+  .card.matchable:after { width: 6px; height: 6px; }
+
+  /* ---------- 차례 표시 ---------- */
+  .turn-banner { flex: 0 0 auto; margin: 2px 0 0; padding-top: 3px; min-height: 0; font-size: 10px; line-height: 1.4; }
+  .ai-watch-controls { position: relative; z-index: 3; margin: -16px 0 0; height: 15px; justify-content: flex-end; padding-right: 4px; font-size: 8px; gap: 3px; }
+  .ai-watch-controls > span { margin-right: 4px; }
+  .ai-watch-controls button { font-size: 8px; padding: 1px 5px; }
+
+  /* ---------- 내 영역 ---------- */
+  .my-zone { flex: 0 0 auto; padding-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .me-info { order: 1; flex: 0 0 auto; gap: 5px; align-items: center; white-space: nowrap; }
+  .me-info b { font-size: 10px; }
+  .me-info small { display: none; }
+  .my-score { gap: 2px; margin-left: 4px; }
+  .my-score strong { font-size: 17px; }
+  .my-score > span { font-size: 8px; }
+  .hand-label { display: none; }
+  .hand { order: 3; flex: 1 1 100%; min-height: 0; padding: 1px 0 2px; gap: 4px; align-items: flex-end; }
+  .hand .card { width: auto; height: 58px; max-width: 39px; aspect-ratio: 2 / 3; }
+  .hand-month { font-size: 7.5px; bottom: -12px; line-height: 11px; }
+  .hand { padding-bottom: 12px; }
+  .my-captured { order: 2; flex: 1 1 260px; margin-top: 0; padding: 0; min-height: 0; gap: 4px; justify-content: flex-end; }
+  .my-captured .capture-bar { flex: 1 1 auto; margin-top: 0; padding: 2px 5px 3px; }
+  .my-captured .cap-groups::before { content: '내가 먹은 패'; }
+  .my-captured .cap-groups { gap: 2px 10px; }
+  .my-captured .cap-strip .pile-face { width: 22px; height: 33px; margin-left: -11px; }
+  .my-captured .sake-toggle, .my-captured > button { font-size: 8px; padding: 3px 6px; }
+
+  /* ---------- 패 나누기 ---------- */
+  .deal-panel { top: 50%; padding: 12px 16px; width: min(320px, 72%); }
+  .deal-panel h2 { font-size: 15px; margin: 5px 0; }
+  .deal-panel p { font-size: 9.5px; line-height: 1.5; }
+  .deal-sound { margin: 8px 0; font-size: 9.5px; }
+  .deal-actions button { padding: 8px 14px; font-size: 11px; }
+  .deal-panel.dealing { top: 6px; padding: 3px 8px; gap: 8px; }
+  .deal-panel.dealing h2 { font-size: 10px; }
+  .deal-panel.dealing button { font-size: 9px; padding: 4px 8px; }
+
+  /* ---------- 안내 카드 · 모달 ---------- */
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-bottom: 10px; }
+  .log-card, .independent, .card-credit { grid-column: 1 / -1; }
+  dialog { max-height: 94dvh; width: min(560px, 92vw); }
+  .modal-inner { padding: 14px 16px; max-height: 90dvh; overflow: auto; }
+  .modal-inner h2 { font-size: 17px; margin: 4px 0 8px; }
+  .modal-inner p, .modal-inner li { font-size: 11px; line-height: 1.6; }
+  .modal-inner h3 { font-size: 12px; margin: 12px 0 4px; }
+  .modal-inner table { font-size: 10px; margin: 6px 0; }
+  .modal-inner th, .modal-inner td { padding: 5px 4px; }
+  .decision-points { font-size: 40px; }
+  .decision-buttons button { padding: 12px; font-size: 17px; }
+  .choice-cards { padding: 13px; gap: 14px; }
+  .choice-cards .card { width: 64px; height: 96px; }
+  .toast { bottom: 12px; font-size: 11px; padding: 9px 16px; }
+}
+
+/* 낮은 가로 화면(높이 380px 이하, 예: 780×360 · 800×360)은 한 단계 더 조인다 */
+@media (orientation: landscape) and (max-height: 380px) {
+  .table { padding: 3px 6px 2px; }
+  .deck-side { width: 118px; flex: 0 0 118px; grid-template-columns: 36px minmax(0, 1fr); column-gap: 5px; }
+  .card-back { width: 24px; height: 36px; }
+  .replay-face { height: 33px; }
+  .replay-face img { width: 22px; height: 33px; }
+  .replay-name { display: none; }
+  .opponents { gap: 6px; }
+  .player-head { font-size: 9.5px; }
+  .avatar { width: 17px; height: 17px; font-size: 8.5px; }
+  .player-head .score strong { font-size: 13px; }
+  .capture-bar { padding: 1px 4px; }
+  .cap-strip .pile-face { width: 18px; height: 27px; margin-left: -9px; }
+  .cap-tag { font-size: 7.5px; padding: 0 3px; }
+  .cap-tag b { font-size: 8px; }
+  .bar-title, .bar-title .bar-total { font-size: 7.5px; }
+  .bar-zoom { font-size: 7px; padding: 0 4px; }
+  .turn-banner { font-size: 9.5px; margin-top: 1px; padding-top: 2px; }
+  .my-zone { padding-top: 2px; }
+  .my-captured .cap-strip .pile-face { width: 19px; height: 28px; margin-left: -9px; }
+  .hand { padding-bottom: 11px; }
+  .hand .card { height: 54px; max-width: 36px; }
+  .hand-month { font-size: 7px; bottom: -11px; line-height: 10px; }
+  :root { --card-w: 40px; --card-h: 60px; }
+  .table-footer { margin-top: 2px; }
+  .table-footer button { font-size: 8.5px; padding: 3px 6px; }
+}
