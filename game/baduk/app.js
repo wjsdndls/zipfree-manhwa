@@ -466,7 +466,7 @@
     if (!S.room || !v || !v.result) return;
     var myC = v.myColor === 2 ? 2 : 1;
     var other = v.players ? (v.players[myC === 1 ? 'white' : 'black'] || {}).name : '';
-    postRecord({
+    var body = {
       player: S.nickname || '손님',
       opponent: other || '상대',
       mode: 'online',
@@ -478,7 +478,10 @@
       margin: v.result.margin || 0,
       moves: v.moveNumber || 0,
       dedupeKey: 'r' + S.room.code + '-' + (v.round || 1) + '-' + new Date().toISOString().slice(0, 10)
-    });
+    };
+    // 방을 연 쪽(호스트)이 먼저 남긴다 — 손님은 잠시 미루어 한 판에 한 건, 호스트 기준으로
+    if (S.room.isHost) postRecord(body);
+    else setTimeout(function () { postRecord(body); }, 2500);
   }
 
   /* --------------------------------------------- AI 고수 동시 대국 자리 */
@@ -956,7 +959,7 @@
         setSetupMsg('방을 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.', true);
         return;
       }
-      S.room = { code: String(res.code), token: res.token, myColor: res.myColor, view: res, moveLog: [] };
+      S.room = { code: String(res.code), token: res.token, myColor: res.myColor, view: res, moveLog: [], isHost: true };
       S.resultShown = false;
       closeAll();
       $('roomCode').textContent = S.room.code;
@@ -982,7 +985,7 @@
         setSetupMsg(why, true);
         return;
       }
-      S.room = { code: String(res.code || code), token: res.token, myColor: res.myColor, view: res, moveLog: [] };
+      S.room = { code: String(res.code || code), token: res.token, myColor: res.myColor, view: res, moveLog: [], isHost: false };
       S.resultShown = false;
       S.size = res.size; S.handicap = res.handicap; S.komi = res.komi;
       closeAll();
@@ -1347,7 +1350,7 @@
   }
 
   function resumeRoom(saved) {
-    S.room = { code: saved.code, token: saved.token, myColor: saved.myColor || 1, view: null, moveLog: [] };
+    S.room = { code: saved.code, token: saved.token, myColor: saved.myColor || 1, view: null, moveLog: [], isHost: true };
     S.mode = 'online';
     S.nickname = saved.name || S.nickname;
     api('/api/baduk/state?code=' + saved.code + '&token=' + saved.token, null, { timeout: 8000 }).then(function (v) {
