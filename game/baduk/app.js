@@ -1087,11 +1087,21 @@
     b.addEventListener('click', function () {
       var d = b.closest('dialog');
       if (d && d.open) d.close();
+      if (d && d.id === 'setupDialog' && !S.game && !S.room) {
+        openMenu();
+        return;
+      }
       if (d && d.id === 'waitDialog' && S.room) {
         // 대기실만 닫고 방은 유지 (들어오면 시작)
         $('hintLine').textContent = '친구가 들어오면 시작합니다. 방 코드 ' + S.room.code;
       }
     });
+  });
+  $('setupDialog').addEventListener('cancel', function (e) {
+    if (!S.game && !S.room) {
+      e.preventDefault();
+      openMenu();
+    }
   });
 
   window.addEventListener('resize', function () { resize(); });
