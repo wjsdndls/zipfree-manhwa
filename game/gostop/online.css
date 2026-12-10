@@ -39,7 +39,7 @@
 .online-note{margin:14px 0 0;font-size:10px;line-height:1.8;color:#9aa693;text-align:center}
 
 /* 대국 중 방 배지 */
-.online-badge{position:fixed;left:14px;bottom:14px;z-index:80;display:none;align-items:center;gap:8px;background:#22463a;color:#f2e6c6;border:1px solid #6d8a6e;border-radius:999px;padding:8px 14px;font-size:12px;box-shadow:0 6px 22px #0b241a66;cursor:pointer}
+.online-badge{display:none;align-items:center;gap:6px;background:#22463a;color:#f2e6c6;border:1px solid #6d8a6e;border-radius:999px;padding:6px 11px;font-size:11px;cursor:pointer;white-space:nowrap;flex:none;margin-left:2px}
 .online-badge.show{display:inline-flex}
 .online-badge i{width:7px;height:7px;border-radius:50%;background:#8fd39a;box-shadow:0 0 0 0 #8fd39a80;animation:onlinePulse 2s infinite}
 .online-badge.wait i{background:#e9c661;animation:none}
@@ -60,7 +60,7 @@
   .online-inner{padding:20px 18px 18px}
   .online-dialog{width:min(360px,96vw)}
   .wait-code b{font-size:36px}
-  .online-badge{left:8px;bottom:8px;font-size:11px;padding:7px 11px}
+  .online-badge{font-size:10px;padding:5px 8px}
 }
 @media(orientation:landscape) and (max-height:560px){
   .online-dialog{width:min(560px,92vw);max-height:96vh}
@@ -73,7 +73,6 @@
   .wait-code b{font-size:30px}
   .wait-players li{padding:7px 10px;font-size:12px}
   .online-foot{margin-top:10px}
-  .online-badge{bottom:6px}
 }
 
 /* 상단 메뉴의 사람과 대전 버튼 */
