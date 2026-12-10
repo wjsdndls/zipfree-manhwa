@@ -18,7 +18,7 @@ button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 #st{min-height:28px;font-size:19px;font-weight:700;color:var(--acc);text-align:center}
 #rec{font-size:15px;color:var(--mut)}
 canvas{display:block;border:3px solid #5a3a1a;border-radius:6px;touch-action:manipulation}
-#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:9}
+#ov{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);z-index:9;padding-bottom:16px}
 #ov div{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:24px 20px;text-align:center;max-width:88vw;line-height:1.7;font-size:17px}
 #ov h2{margin:0 0 8px;color:var(--acc);font-size:26px}
 /* ===== 사람과 대전 (1:1 온라인) ===== */
@@ -471,8 +471,8 @@ function updatePanel(v){
  $('dp-code').textContent='방 '+v.code;
  $('dp-me').textContent=mine.name||'나';
  $('dp-opp').textContent=opp.name||'상대';
- $('dp-me-sub').textContent=(me===1?'흑':'백')+(v.status==='playing'&&v.turn===me?' · 두실 차례':'')+(v.status==='ended'&&v.winner===me?' · 승':'')+(v.status==='ended'&&v.winner===op?' · 패':'');
- $('dp-opp-sub').textContent=(op===1?'흑':'백')+(v.status==='playing'&&v.turn===op?' · 두는 중':'')+(v.status==='ended'&&v.winner===op?' · 승':'')+(v.status==='ended'&&v.winner===me?' · 패':'');
+ $('dp-me-sub').textContent=(me===1?'흑':'백')+(v.status==='playing'&&v.turn===me?' · 내 차례':'')+(v.status==='ended'&&v.winner===me?' · 승':'')+(v.status==='ended'&&v.winner===op?' · 패':'');
+ $('dp-opp-sub').textContent=(op===1?'흑':'백')+(v.status==='playing'&&v.turn===op?' · 상대 차례':'')+(v.status==='ended'&&v.winner===op?' · 승':'')+(v.status==='ended'&&v.winner===me?' · 패':'');
  $('dp-me-st').className='st'+(me===2?' w':'');
  $('dp-opp-st').className='st'+(op===2?' w':'');
  $('dp-me-row').classList.toggle('turn',v.status==='playing'&&v.turn===me);
