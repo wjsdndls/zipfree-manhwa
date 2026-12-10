@@ -403,7 +403,7 @@ function applyView(d){
  if(d.status==='playing'){
   const fresh=!G||!G.duel||G.round!==d.round;
   if(fresh)startLocal(d);
-  else{G.cur=d.board.slice();G.mist=d.mist||0;draw()}
+  else{G.cur=mergeBoard(d);G.mist=d.mist||0;draw()}
   if(S.ovShown&&S.ovShown!==d.round)closeOv();
  }
  updatePanel(d);
@@ -424,9 +424,15 @@ function showWait(d){
  G=null;sel=-1;
 }
 
+/* 서버 상태 → 화면 판: 처음부터 있는 숫자(퍼즐) 위에 내가 넣은 숫자를 덮는다 */
+function mergeBoard(d){
+ const c=d.puz.slice();
+ for(let i=0;i<81;i++){const v=d.board[i];if(v)c[i]=v}
+ return c;
+}
 function startLocal(d){
  G={level:d.level,seed:0,label:'1:1 대결',daily:false,day:'',puz:d.puz.slice(),sol:d.sol.slice(),
-    cur:d.board.slice(),notes:new Array(81).fill(0),mist:d.mist||0,hint:0,
+    cur:mergeBoard(d),notes:new Array(81).fill(0),mist:d.mist||0,hint:0,
     t0:Date.now()-Math.max(0,(d.now||Date.now())-(d.startedAt||Date.now())),done:false,el:0,duel:true,round:d.round};
  sel=-1;hist=[];
  document.body.classList.remove('waiting');
