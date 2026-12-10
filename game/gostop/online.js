@@ -494,6 +494,9 @@
   });
   var onlineNav = $('onlineMode');
   if (onlineNav) onlineNav.addEventListener('click', function () { openLobby(roomParam()); });
+  // 대국 시작 전 '패 나누기' 옆 버튼도 같은 로비를 연다.
+  var dealOnlineBtn = $('dealOnline');
+  if (dealOnlineBtn) dealOnlineBtn.addEventListener('click', function () { openLobby(roomParam()); });
 
   window.addEventListener('beforeunload', function () { storeSession(); });
 

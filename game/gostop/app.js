@@ -205,7 +205,7 @@
   function cancelDeal(){
     dealGeneration++;for(const t of dealTimers)clearTimeout(t);dealTimers.clear();
     for(const f of dealFlights){f.animation.cancel();f.node.remove();}dealFlights.clear();dealState=null;
-    $('gameTable').classList.remove('is-dealing');$('dealPanel').classList.remove('dealing','launch');$('dealPanel').hidden=true;
+    $('gameTable').classList.remove('is-dealing');$('dealPanel').classList.remove('dealing','launch');$('dealPanel').hidden=true;const dOn=$('dealOnline');if(dOn){dOn.hidden=false;dOn.disabled=false;}
   }
   function renderDeal(){
     const running=dealState?.phase==='running';
@@ -220,6 +220,7 @@
     $('dealStart').textContent=launch?'새 판 패 나누기':'패 나누기';
     $('dealResume').hidden=!launch;$('dealResume').textContent=game.phase==='ended'?'이전 결과 보기':'이전 판 이어하기';
     $('dealStart').hidden=running;$('dealSkip').hidden=!running;$('dealSound').checked=settings.sound;
+    const dealOnline=$('dealOnline');if(dealOnline){dealOnline.hidden=running;dealOnline.disabled=running;}
     $('hintButton').disabled=true;$('sortButton').disabled=true;$('bombButton').hidden=true;$('shakeButton').hidden=true;
     $('myScore').textContent='0';$('myGo').textContent='';$('myTurn').hidden=true;
     document.querySelectorAll('.opponent .score strong').forEach(n=>n.textContent='0');

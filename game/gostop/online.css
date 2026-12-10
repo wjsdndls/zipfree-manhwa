@@ -79,7 +79,29 @@
 .topbar nav #onlineMode{background:#2f6649;border-color:#2f6649;color:#fff;font-weight:700}
 .topbar nav #onlineMode:hover{background:#24553e;border-color:#24553e;color:#fff}
 .om-short{display:none}
-@media(max-width:580px){.om-full{display:none}.om-short{display:inline}}
+/* 휴대폰 세로에서도 '사람과 대전' 글자가 아이콘과 함께 보이게 한다. 아주 좁은 화면에서만 '👥 대전'으로 준다. */
+@media(max-width:580px){
+  .topbar nav #onlineMode{padding:6px 9px;font-size:11px;letter-spacing:-.3px}
+  .topbar nav #onlineMode .om-full{display:inline}
+}
+@media(max-width:380px){
+  .brand b{font-size:13px}
+  .topbar nav{gap:3px}
+  .topbar nav button{font-size:9.5px;padding:5px 4px}
+  .topbar nav #onlineMode{padding:5px 6px;font-size:10px}
+}
+@media(max-width:345px){
+  .topbar nav #onlineMode .om-full{display:none}
+  .topbar nav #onlineMode .om-short{display:inline}
+}
+
+/* 대국 시작 전 패 나누기 옆의 사람과 대전 버튼 */
+.deal-online{border:1.5px solid #2f6649;background:#fff;color:#24553e;font-weight:700;white-space:nowrap}
+.deal-online:hover{background:#e9f1e5;border-color:#24553e;color:#1c4632}
+.deal-actions [hidden]{display:none}
+@media(max-width:580px){
+  .deal-online{font-size:12px;padding:10px 12px}
+}
 
 /* 좁은 화면 상단: 사람과 대전은 보이고, 게임 방법은 숨긴다(원래 규칙이 첫 버튼 자리였다) */
 @media(max-width:580px){
