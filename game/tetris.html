@@ -426,7 +426,11 @@ var API='https://manhwa-visitor-counter.wooinzip.workers.dev/api/tetris/leaderbo
 function nick(){
   var n='';
   try{ n=localStorage.getItem('mbtet_nick')||''; }catch(e){}
-  return n||'손님';
+  if(n) return n;
+  // 처음 하는 사람은 「손님」 뒤에 세 자리를 붙여, 여러 사람이 같은 이름으로 겹치지 않게 한다.
+  n='손님'+(100+Math.floor(Math.random()*900));
+  try{ localStorage.setItem('mbtet_nick',n); }catch(e){}
+  return n;
 }
 function api(url,opt){
   var ctl=new AbortController();
