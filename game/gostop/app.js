@@ -46,7 +46,7 @@
     }catch(e){/* Audio is optional. */}
   }
   function card(c,{disabled=true,action='',extra='',monthLabel=false}={}){
-    return `<button type="button" class="card ${extra}" data-card="${c.id}" ${action?`data-action="${action}"`:''} ${disabled?'disabled':''} title="${escape(c.name)}" aria-label="${escape(c.name)}"><img src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}" draggable="false">${monthLabel?`<span class="hand-month" aria-hidden="true">${c.bonus?'보너스':c.m+'월'}</span>`:''}</button>`;
+    return `<button type="button" class="card ${extra}" data-card="${c.id}" ${action?`data-action="${action}"`:''} ${disabled?'disabled':''} title="${escape(c.name)}" aria-label="${escape(c.name)}"><img src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="${escape(c.name)}" draggable="false">${monthLabel?`<span class="hand-month" aria-hidden="true">${c.bonus?'보너스':c.m+'월'}</span>`:''}</button>`;
   }
   function orderedHand(){return [...game.hands[0]].sort((a,b)=>(a.m||99)-(b.m||99)||a.id.localeCompare(b.id));}
   function counts(p){return game.getScore?game.getScore(p):GoStop.score(game.captured[p]);}
@@ -57,7 +57,7 @@
     const s=counts(p),owner=p===0?'내가':`${NAMES[p]}${p===1?'이':'가'}`;
     return `<div class="captured-title">${owner} 먹은 패 <small>${game.captured[p].length}장 · 점수 계산에 사용</small><button class="pile-zoom" data-player="${p}">크게 보기</button></div><div class="pile-grid">${Object.keys(TYPES).map(t=>{
       const pile=game.captured[p].filter(c=>effectiveKind(c,p)===t).sort((a,b)=>(a.m||99)-(b.m||99)||a.id.localeCompare(b.id));
-      return `<button class="capture-pile pile-${t}" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="pile-label">${TYPES[t]}<b>${s.counts[t]}${t==='pi'?'피':'장'}</b></span><span class="pile-cards">${pile.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}" title="${escape(c.name)}" draggable="false">`).join('')||'<span class="pile-empty">아직 없음</span>'}</span></button>`;
+      return `<button class="capture-pile pile-${t}" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="pile-label">${TYPES[t]}<b>${s.counts[t]}${t==='pi'?'피':'장'}</b></span><span class="pile-cards">${pile.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="${escape(c.name)}" title="${escape(c.name)}" draggable="false">`).join('')||'<span class="pile-empty">아직 없음</span>'}</span></button>`;
     }).join('')}</div>`;
   }
   function prepareDeal(){
@@ -92,7 +92,7 @@
     const end=target.getBoundingClientRect();if(!end.width||!end.height)return;
     const node=document.createElement('div');node.className='turn-flight';node.setAttribute('aria-hidden','true');
     node.style.width=end.width+'px';node.style.height=end.height+'px';
-    const img=document.createElement('img');img.src=`assets/cards/${c.id}.svg?v=hwatu-20261210`;img.alt='';node.append(img);document.body.append(node);
+    const img=document.createElement('img');img.src=`assets/cards/${c.id}.svg?v=hwatu-20261210b`;img.alt='';node.append(img);document.body.append(node);
     target.classList.add('capture-arriving');
     const finish=`translate(${end.left}px,${end.top}px) scale(1,1)`;
     const begin=`translate(${origin.left}px,${origin.top}px) scale(${origin.width/end.width},${origin.height/end.height})`;
@@ -108,9 +108,9 @@
     document.querySelectorAll('.opponent').forEach((n,i)=>n.classList.toggle('ai-active',!!aiScene&&i+1===aiScene.trace.player));
     const played=stage?.playedCards||trace?.playedCards||[],drawn=stage?stage.drawn:trace?.drawn;
     const extra=stage?.extras||(trace?[...(trace.bonuses||[]),...played.slice(1)]:[]);
-    const face=(c,id)=>`<div class="replay-face" id="${id}">${c?`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}">`:'<span class="replay-placeholder">아직<br>공개되지 않음</span>'}</div>`;
+    const face=(c,id)=>`<div class="replay-face" id="${id}">${c?`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="${escape(c.name)}">`:'<span class="replay-placeholder">아직<br>공개되지 않음</span>'}</div>`;
     const summary=stage?.text||(trace?(trace.after.phase==='choose'?'가져갈 바닥패를 고르는 중입니다.':trace.action==='shake'?'같은 월 세 장을 공개했습니다.':`${trace.gained.length}장 가져옴${trace.left.length?' · 바닥에 남은 패 있음':''}`):'상대가 내고 뒤집는 패를 여기서 확인하세요.');
-    $('drawnCard').innerHTML=`<div class="replay-header">${trace?(aiScene?'지금: ':'방금: ')+NAMES[trace.player]:'진행하는 패'}</div><div class="replay-pair"><div class="replay-slot"><strong>${stage?.playedLabel||'낸 패'}</strong>${face(played[0],'replayPlayed')}<div class="replay-name">${escape(compactCard(played[0]))}</div></div><div class="replay-slot"><strong>뒤집은 패</strong>${face(drawn,'replayDraw')}<div class="replay-name">${escape(compactCard(drawn))}</div></div></div><div class="replay-extra">${[...new Map(extra.filter(c=>c.id!==played[0]?.id&&c.id!==drawn?.id).map(c=>[c.id,c])).values()].map(c=>`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210" alt="${escape(c.name)}" title="${escape(c.name)}">`).join('')}</div><div class="replay-summary">${escape(summary)}</div>`;
+    $('drawnCard').innerHTML=`<div class="replay-header">${trace?(aiScene?'지금: ':'방금: ')+NAMES[trace.player]:'진행하는 패'}</div><div class="replay-pair"><div class="replay-slot"><strong>${stage?.playedLabel||'낸 패'}</strong>${face(played[0],'replayPlayed')}<div class="replay-name">${escape(compactCard(played[0]))}</div></div><div class="replay-slot"><strong>뒤집은 패</strong>${face(drawn,'replayDraw')}<div class="replay-name">${escape(compactCard(drawn))}</div></div></div><div class="replay-extra">${[...new Map(extra.filter(c=>c.id!==played[0]?.id&&c.id!==drawn?.id).map(c=>[c.id,c])).values()].map(c=>`<img data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="${escape(c.name)}" title="${escape(c.name)}">`).join('')}</div><div class="replay-summary">${escape(summary)}</div>`;
     if(dealState)return;
     if(aiScene){
       $('turnBanner').textContent=stage.text;$('myTurn').hidden=true;
@@ -234,7 +234,7 @@
     if(item.capture)target={left:target.left+target.width/2-18,top:target.top-14,width:36,height:54};
     const node=document.createElement('div');node.className=`deal-flight${item.back?' deal-back':''}`;
     node.setAttribute('aria-hidden','true');node.style.width=target.width+'px';node.style.height=target.height+'px';
-    if(!item.back){const img=document.createElement('img');img.src=`assets/cards/${item.c.id}.svg?v=hwatu-20261210`;img.alt='';node.append(img);}
+    if(!item.back){const img=document.createElement('img');img.src=`assets/cards/${item.c.id}.svg?v=hwatu-20261210b`;img.alt='';node.append(img);}
     document.body.append(node);
     const end=`translate(${target.left}px,${target.top}px) rotate(0deg) scale(1,1)`;
     const start=`translate(${origin.left}px,${origin.top}px) rotate(-12deg) scale(${origin.width/target.width},${origin.height/target.height})`;
