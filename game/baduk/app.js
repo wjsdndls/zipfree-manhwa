@@ -1177,7 +1177,7 @@
   });
   $('soundBtn').addEventListener('click', function () {
     S.sound = !S.sound; store.set('sound', S.sound);
-    this.textContent = S.sound ? '🔊' : '🔇';
+    this.textContent = S.sound ? '소리' : '무음';
     this.setAttribute('aria-pressed', String(S.sound));
   });
 
@@ -1343,7 +1343,7 @@
   /* --------------------------------------------------------- 시작 */
   function boot() {
     var params = new URLSearchParams(location.search);
-    $('soundBtn').textContent = S.sound ? '🔊' : '🔇';
+    $('soundBtn').textContent = S.sound ? '소리' : '무음';
     $('previewChk').checked = !!S.previewMode;
     resize();
     updateHud();
