@@ -358,7 +358,7 @@
     $('pvActions').hidden = !pv;
     if (pv) {
       var pn = st ? st.size : S.size;
-      $('hintLine').textContent = '미리보기 ' + R.coordOf(S.preview, pn) + ' — 같은 자리를 한 번 더 누르거나 옆 [여기에 착수]를 누르세요.';
+      $('hintLine').textContent = '미리보기 ' + R.coordOf(S.preview, pn) + ' — 같은 자리를 한 번 더 누르거나 [여기에 착수]를 누르세요.';
     } else {
       $('hintLine').textContent = S.hintBase || '바둑판을 눌러 돌을 놓으세요.';
     }
@@ -1144,7 +1144,6 @@
     lv[2].textContent = mode === 'pc' ? '프로 1단' : '입문';
     $('handicapField').hidden = mode !== 'online' ? false : false;
     $('startBtn').textContent = mode === 'online' ? '방 만들기' : '시작하기';
-    if (mode === 'online') applyInviteUI();
     if (mode === 'pc') {
       api('/api/baduk/ai-config', null, { timeout: 8000 }).then(function (r) {
         var pf = $('passcodeField');
@@ -1162,6 +1161,7 @@
     }
     $('nickInput').value = S.nickname || '';
     setSetupMsg('');
+    if (mode === 'online') applyInviteUI();
     openDialog('setupDialog');
   }
 
