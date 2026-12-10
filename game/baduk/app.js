@@ -910,12 +910,11 @@
     $('passcodeField').hidden = mode !== 'pc';
     $('nickField').hidden = mode !== 'online';
     $('roomField').hidden = mode !== 'online';
-    $('levelField').hidden = mode !== 'local';
-    if (mode === 'pc') S.level = 'pro';
+    $('levelField').hidden = mode === 'online';
     var lv = $('levelSeg').querySelectorAll('button');
-    lv[0].textContent = '어려움';
-    lv[1].textContent = '보통';
-    lv[2].textContent = '입문';
+    lv[0].textContent = mode === 'pc' ? '프로 9단' : '어려움';
+    lv[1].textContent = mode === 'pc' ? '프로 5단' : '보통';
+    lv[2].textContent = mode === 'pc' ? '프로 1단' : '입문';
     $('handicapField').hidden = mode !== 'online' ? false : false;
     $('startBtn').textContent = mode === 'online' ? '방 만들기' : '시작하기';
     if (mode === 'pc') {
