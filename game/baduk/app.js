@@ -310,7 +310,7 @@
       $('pBlack').querySelector('.pcap').textContent = '잡은 돌 ' + st.captures[1];
       $('pWhite').querySelector('.pcap').textContent = '잡은 돌 ' + st.captures[2];
     }
-    var turnTxt = '—';
+    var turnTxt = st ? '' : '대국을 시작하세요';
     var myC = myStoneColor();
     if (S.mode === 'online' && S.room && S.room.view) {
       var v = S.room.view;
@@ -335,6 +335,8 @@
   }
 
   function playerNames() {
+    var st0 = boardState();
+    if (!st0) return { black: '흑', white: '백' };          // 아직 시작 전
     if (S.mode === 'online' && S.room && S.room.view) {
       var v = S.room.view;
       var meName = (S.nickname || '나');
