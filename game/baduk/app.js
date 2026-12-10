@@ -385,7 +385,7 @@
     S.preview = -1;
     S.resultShown = false;
     S.myColor = S.colorPick === 'random' ? (Math.random() < 0.5 ? 1 : 2) : (S.colorPick === 'white' ? 2 : 1);
-    if (S.handicap > 0) S.myColor = 2;                 // 접바둑은 백이 먼저 둡니다
+    if (S.handicap > 0) S.myColor = 1;                 // 접바둑은 도전자(나)가 흑, 백(AI)이 먼저 둡니다
     closeAll();
     setMsg('');
     resize();
