@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-09T21:58:13.212Z",
+  "updated": "2026-12-10T10:00:26.443Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -9,6 +9,26 @@
     "shorts": "PLaZfE3ETOxh0"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "explain",
+      "series": "희귀만화 시대 해설",
+      "title": "레슬러",
+      "singer": "박기정 · 1965~1967",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/wLDNoLw3QVk/maxresdefault.jpg",
+      "yt": "wLDNoLw3QVk",
+      "dur": "5:11",
+      "release": "2026.12.10",
+      "published": "2026-12-10T08:00:27+00:00",
+      "note": "방명록 요청으로 찾아낸 만화방의 링, 6권 표지에 남은 검열의 기록",
+      "src": "유튜브 공개 영상 — 2026.12.10",
+      "desc": "저희 만화방 소장 아카이브에는 《레슬러》 원본이 없어, 방명록(Paul Kim 님) 요청에 힘입어 부천 한국만화박물관 기증 기록과 언론·전시에 공개된 표지 5종(1·4·5·6·7권) 및 시대 자료를 모아 특별 편성했습니다.",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "song",
