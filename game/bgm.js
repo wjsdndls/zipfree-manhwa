@@ -35,6 +35,7 @@
   var playing = false, booted = false, ticker = null;
   var panelOpen = false, mounted = false;
   var errSkips = 0, lastMsg = '';
+  var lastFit = 'none', fitWhy = '';
 
   var btn = null, panel = null, listEl = null, titleEl = null, singerEl = null,
       progEl = null, toggleEl = null, host = null, inner = null;
@@ -409,13 +410,13 @@
   }
   function looksFine(bar, snap) {
     if (!bar) return true;
-    if (document.documentElement.scrollWidth > snap.docW + 1) return false;
-    if (bar.scrollWidth > snap.barSW + 1) return false;
+    if (document.documentElement.scrollWidth > snap.docW + 1) { fitWhy = 'doc:' + snap.docW + '>' + document.documentElement.scrollWidth; return false; }
+    if (bar.scrollWidth > snap.barSW + 1) { fitWhy = 'bar:' + snap.barSW + '>' + bar.scrollWidth; return false; }
     for (var i = 0; i < snap.items.length; i++) {
       var s = snap.items[i];
       if (!s.keep || s.el === btn || btn.contains(s.el)) continue;
       if (!s.el.isConnected) continue;
-      if (s.w - s.el.getBoundingClientRect().width > 1) return false;  /* 글자·버튼이 눌렸다 */
+      if (s.w - s.el.getBoundingClientRect().width > 1) { fitWhy = 'squeeze:' + (s.el.className || s.el.tagName) + ' ' + Math.round(s.w) + '>' + Math.round(s.el.getBoundingClientRect().width); return false; }
     }
     return true;
   }
@@ -453,8 +454,8 @@
     }
 
     /* 1) 상단바에 그대로 → 2) 상단바에 ♪ 만 → 3) 페이지 자체 조작줄 → 4) 화면 위쪽에 띄우기 */
-    if (barHost && tryInto(barHost, header, null)) { paint(); return; }
-    if (barHost && tryInto(barHost, header, null, 'mh-ico')) { paint(); return; }
+    if (barHost && tryInto(barHost, header, null)) { lastFit = 'bar'; paint(); return; }
+    if (barHost && tryInto(barHost, header, null, 'mh-ico')) { lastFit = 'bar-ico'; paint(); return; }
 
     var row = null, rowRef = null;
     if (document.querySelector('.room-bar .mode-switch')) {           /* 고스톱: 제목줄 오른쪽 */
@@ -470,14 +471,15 @@
         var snap2 = snapshotWidths(row);
         btn.style.marginLeft = 'auto';
         row.insertBefore(btn, rowRef);
-        if (looksFine(row, snap2)) { paint(); return; }
+        if (looksFine(row, snap2)) { lastFit = 'row'; paint(); return; }
         row.removeChild(btn);
         btn.style.marginLeft = '';
-      } else if (tryInto(row, row, null)) { paint(); return; }
+      } else if (tryInto(row, row, null)) { lastFit = 'row'; paint(); return; }
       btn.classList.remove('mh-inrow');
     }
 
     /* 마지막: 화면 위쪽 오른쪽에 작은 버튼 하나만 띄운다 */
+    lastFit = 'float';
     btn.classList.add('mh-float');
     document.body.appendChild(btn);
     var hb = header ? header.getBoundingClientRect() : null;
@@ -537,7 +539,7 @@
       var st = null;
       try { st = (player && playerReady) ? player.getPlayerState() : null; } catch (e) {}
       return { songs: songs.length, idx: idx, title: songs[idx] ? songs[idx].t : '', playing: playing,
-               ready: playerReady, yt: st, open: panelOpen, mounted: mounted };
+               ready: playerReady, yt: st, open: panelOpen, mounted: mounted, fit: lastFit, why: fitWhy };
     }
   };
 
