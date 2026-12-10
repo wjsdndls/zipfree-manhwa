@@ -343,9 +343,11 @@
     var text = v.game.lastEvent || '';
     var last = v.game.lastPlayed;
     draw.classList.add('online-draw');
-    draw.innerHTML = '<div class="online-recent">' +
-      (last ? '<img src="assets/cards/' + esc(last.id) + '.svg?v=hwatu-20261210b" alt="' + esc(last.name) + '">' : '') +
-      '<div class="online-recent-text">' + esc(text) + '</div></div>';
+    var who = /^([^:]{1,12}): /.exec(text);
+    var brief = last ? (who ? who[1] + ' · ' : '') + last.m + '월' : '';
+    draw.innerHTML = last
+      ? '<div class="online-recent"><img src="assets/cards/' + esc(last.id) + '.svg?v=hwatu-20261210b" alt="' + esc(last.name) + '" title="' + esc(last.name) + '"><div class="online-recent-text">' + esc(brief) + '</div></div>'
+      : '';
     var myTurn = v.game.phase !== 'ended' && v.game.turn === 0;
     badge('방 ' + v.code + ' · ' + v.players.map(function (p) { return p.left ? '나감' : p.name; }).join(' / '), myTurn ? 'turn' : '', '방 ' + v.code);
     $('threeMode').disabled = true;
