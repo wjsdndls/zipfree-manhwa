@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.17-baduk">
+<link rel="stylesheet" href="style.css?v=1.18-baduk">
 </head>
 <body>
 <header class="topbar">
@@ -15,7 +15,7 @@
   <div class="brand"><span class="mark" aria-hidden="true">碁</span><div><b>만화방 바둑</b><small>추억의 만화방</small></div></div>
   <div class="top-actions">
     <span id="netBadge" class="badge" role="status" aria-live="polite">연결 확인 중</span>
-    <button id="recordsBtn" type="button" class="ghost" title="대국 기록">📜 <span class="rec-label">대국 기록</span></button>
+    <button id="recordsBtn" type="button" class="ghost" title="대국 기록"><span class="rec-label"><span class="rec-prefix">대국 </span>기록</span></button>
     <button id="helpBtn" type="button" class="ghost">게임 방법</button>
     <button id="soundBtn" type="button" class="ghost" aria-pressed="true" aria-label="소리 켜기/끄기">🔊</button>
   </div>
@@ -82,6 +82,7 @@
     <div class="resume-row" id="resumeRow" hidden>
       <button id="resumeBtn" type="button" class="ghost">지난 친구 대전 이어하기 <b id="resumeCode"></b></button>
     </div>
+    <div class="sheet-actions" style="margin-top:8px"><button id="menuRecordsBtn" type="button" class="ghost">대국 기록 보기</button></div>
     <p class="sheet-note" id="menuNote">AI 고수는 zipfree 승인 후 열립니다.</p>
   </div>
 </dialog>
@@ -162,7 +163,7 @@
   </div>
 </dialog>
 
-<script src="rules.js?v=1.17-baduk"></script>
-<script src="app.js?v=1.17-baduk"></script>
+<script src="rules.js?v=1.18-baduk"></script>
+<script src="app.js?v=1.18-baduk"></script>
 </body>
 </html>

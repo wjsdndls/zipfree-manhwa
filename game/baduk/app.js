@@ -1167,6 +1167,7 @@
   $('newBtn').addEventListener('click', function () { openMenu(); });
   $('helpBtn').addEventListener('click', function () { openDialog('helpDialog'); });
   $('recordsBtn').addEventListener('click', function () { openRecords(); });
+  if ($('menuRecordsBtn')) $('menuRecordsBtn').addEventListener('click', function () { openRecords(); });
   $('recordsRefresh').addEventListener('click', function () { loadRecords(); });
   $('recordFilterSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;

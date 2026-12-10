@@ -145,13 +145,13 @@ input:focus{outline:2px solid rgba(245,165,36,.5);border-color:var(--acc)}
 
 /* ---------- 모바일 ---------- */
 @media (max-width:860px){
-  .topbar{padding:8px 10px;gap:8px}
+  .topbar{padding:8px 10px;gap:6px}
   .brand small{display:none}
-  .brand b{font-size:16px}
+  .brand b{font-size:15px}
   .badge{font-size:12px;padding:4px 8px}
   #helpBtn{display:none}
-  .rec-label{display:none}
-  #recordsBtn{padding:8px 9px}
+  .rec-prefix{display:none}
+  #recordsBtn{padding:6px 10px;font-size:13px}
   .record-list{max-height:min(62dvh,480px)}
   .rec{grid-template-columns:42px minmax(0,1fr);grid-template-areas:'res main' 'right right';row-gap:6px;padding:9px 11px}
   .rec-res{grid-area:res}
