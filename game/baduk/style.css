@@ -5,6 +5,7 @@
   --wood1:#e6bb85; --wood2:#d29a5c; --grid:#7a5230;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;padding:0}
 body{
   background:radial-gradient(1200px 600px at 50% -10%,#1a1f2b 0%,var(--bg) 60%);
