@@ -1,0 +1,104 @@
+/* ==========================================================================
+   추억의 만화방 — 공통 상단 메뉴 (하위 페이지용)
+   홈페이지(index.html) 헤더와 같은 모양을 쓰되, 이 파일 하나만 불러오면 되도록
+   독립 변수(--sh-*)로 적었다. 페이지의 다른 CSS와 이름이 겹치지 않게
+   모든 선택자를 .site-hdr 안으로 한정했다.
+   사용법: <body> 첫 줄에 아래 마크업(주석 참고)을 두고 이 CSS를 <head>에서 불러온다.
+   position: sticky; top: 0 이라 스크롤을 내려도 화면 위에 붙어 있고,
+   본문은 헤더 높이만큼 자연히 아래에서 시작한다(자바스크립트 여백 계산 불필요).
+   ========================================================================== */
+
+.site-hdr{
+  --sh-line:rgba(255,255,255,.10);
+  --sh-red:#FF3B57;
+  --sh-teal:#35E0C0;
+  --sh-muted:#9BA2B2;
+  --sh-gb:#F5B544;
+  --sh-gb-soft:#FFD28A;
+  --sh-gb-ink:#2A1A00;
+  --sh-wrap:1320px;
+  --sh-pad:clamp(20px,4vw,48px);
+  --sh-h:72px;
+  position:-webkit-sticky;
+  position:sticky;
+  top:0;
+  left:0;
+  right:0;
+  z-index:60;
+  width:100%;
+  background:rgba(8,9,12,.9);
+  border-bottom:1px solid var(--sh-line);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  color:#F3F4F7;
+  font-family:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  line-height:1.62;
+  text-align:left;
+  word-break:keep-all;
+}
+.site-hdr *{box-sizing:border-box}
+.site-hdr .sh-wrap{max-width:var(--sh-wrap);margin:0 auto;padding:0 var(--sh-pad);display:flex;align-items:center;gap:12px;height:var(--sh-h)}
+
+/* 브랜드 */
+.site-hdr .sh-brand{display:flex;align-items:baseline;gap:9px;flex:0 0 auto;text-decoration:none;color:inherit}
+.site-hdr .sh-brand b{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:21px;letter-spacing:-.01em;color:#fff}
+.site-hdr .sh-brand i{font-style:normal;font-size:10px;letter-spacing:.32em;color:var(--sh-red);font-weight:900}
+
+/* 메뉴 */
+.site-hdr .sh-menu{display:flex;gap:5px;margin-left:10px;padding:4px;border:1px solid var(--sh-line);border-radius:999px;background:rgba(255,255,255,.035);min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.site-hdr .sh-menu::-webkit-scrollbar{display:none}
+.site-hdr .sh-menu a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:18px;font-weight:700;color:#C2C8D5;padding:0 7px;border-radius:999px;flex:0 0 auto;white-space:nowrap;text-decoration:none;transition:background .18s,color .18s}
+.site-hdr .sh-menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.site-hdr .sh-menu a[aria-current="page"]{background:#fff;color:#0B0C10}
+.site-hdr .sh-menu .sm{display:none}
+.site-hdr .sh-menu a:focus-visible{outline:2px solid var(--sh-teal);outline-offset:2px}
+
+/* 오른쪽 — 소개 칩 · 구독 버튼 */
+.site-hdr .sh-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.site-hdr .sh-chip{font-size:11.5px;color:var(--sh-muted);border:1px solid var(--sh-line);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.site-hdr .sh-sub{background:var(--sh-red);color:#fff;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:8px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap;text-decoration:none;transition:background .2s}
+.site-hdr .sh-sub:hover{background:#ff2f4d}
+.site-hdr .sh-sub svg{width:16px;height:16px;fill:#fff}
+
+/* 방명록 — 골드 테두리·배지로 다른 메뉴와 구분 */
+.site-hdr .sh-menu a[data-nav="guestbook"]{position:relative;color:var(--sh-gb-soft);background:linear-gradient(180deg,rgba(245,181,68,.2),rgba(245,181,68,.07));border:1px solid rgba(245,181,68,.6);box-shadow:inset 0 1px 0 rgba(255,225,170,.28),0 0 16px rgba(245,181,68,.2)}
+.site-hdr .sh-menu a[data-nav="guestbook"]::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:linear-gradient(180deg,#FFE6B8,#F5A623);box-shadow:0 0 8px rgba(245,181,68,.9);vertical-align:1.5px}
+.site-hdr .sh-menu a[data-nav="guestbook"]:hover{color:var(--sh-gb-ink);background:linear-gradient(180deg,#FFD48A,#EFA62A);border-color:#FFE3B4;box-shadow:0 6px 20px rgba(245,181,68,.34)}
+.site-hdr .sh-menu a[data-nav="guestbook"]:hover::before{background:#3A2500;box-shadow:none}
+.site-hdr .sh-menu a[data-nav="guestbook"][aria-current="page"]{background:linear-gradient(180deg,#FFD48A,#EFA62A);color:var(--sh-gb-ink);border-color:#FFE3B4;box-shadow:0 8px 22px rgba(245,181,68,.38)}
+.site-hdr .sh-menu a[data-nav="guestbook"][aria-current="page"]::before{background:#3A2500;box-shadow:none}
+
+/* 성인 만화방 — 붉은 글자 */
+.site-hdr .sh-menu a[data-nav="adult"]{color:#FFAEB9}
+.site-hdr .sh-menu a[data-nav="adult"]:hover{color:#fff;background:rgba(255,59,87,.2)}
+.site-hdr .sh-menu a[data-nav="adult"][aria-current="page"]{background:var(--sh-red);color:#fff}
+
+/* ---------- 반응형 ---------- */
+/* 8개 메뉴가 한 줄에 빠듯할 때는 브랜드 옆 ZIPFREE 표기만 접는다 */
+@media (max-width:1360px){
+  .site-hdr .sh-menu a{padding:0 8px}
+  .site-hdr .sh-brand i{display:none}
+}
+@media (max-width:1180px){
+  .site-hdr .sh-chip{display:none}
+}
+@media (max-width:1200px) and (min-width:901px){
+  .site-hdr .sh-menu .lg{display:none}
+  .site-hdr .sh-menu .sm{display:inline}
+}
+@media (max-width:900px){
+  .site-hdr .sh-wrap{height:auto;flex-wrap:wrap;padding-block:10px 0;gap:8px 12px;align-items:center}
+  .site-hdr .sh-brand b{font-size:18px}
+  .site-hdr .sh-menu{order:5;width:100%;margin:0 -4px 8px;padding:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-radius:12px;overflow:visible}
+  /* 좁은 화면에서는 4×2 격자 — 8개가 되어도 4+4로 줄바꿈·가려짐이 없다 */
+  .site-hdr .sh-menu a{padding:0 4px;font-size:18px;min-height:48px;text-align:center;justify-content:center}
+  .site-hdr .sh-menu .lg{display:none}
+  .site-hdr .sh-menu .sm{display:inline}
+}
+@media (max-width:420px){
+  .site-hdr .sh-sub{padding:8px 12px;font-size:12.5px}
+  .site-hdr .sh-menu a[data-nav="guestbook"]::before{width:5px;height:5px;margin-right:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-hdr .sh-menu a,.site-hdr .sh-sub{transition:none}
+}

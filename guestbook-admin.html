@@ -6,6 +6,10 @@
 <title>방명록 관리 · 추억의 만화방</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site-nav.css?v=20261211">
 <style>
 :root{--bg:#0B0C10;--card:#12141B;--line:rgba(255,255,255,.12);--txt:#F3F4F7;--muted:#9BA2B2;--teal:#35E0C0;--red:#FF5C74}
 *{box-sizing:border-box}
@@ -48,6 +52,31 @@ li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:
 </style>
 </head>
 <body>
+
+<!-- 상단 고정 메뉴 — 홈페이지와 같은 메뉴(assets/site-nav.css). -->
+<header class="site-hdr" id="siteHdr">
+  <div class="sh-wrap">
+    <a class="sh-brand" href="./" aria-label="추억의 만화방 홈"><b>추억의 만화방</b><i>ZIPFREE</i></a>
+    <nav class="sh-menu" aria-label="주요 메뉴">
+      <a href="./#home" data-nav="home"><span class="lg">홈</span><span class="sm">홈</span></a>
+      <a href="./#lineup" data-nav="lineup"><span class="lg">상영작 라인업</span><span class="sm">라인업</span></a>
+      <a href="./#people" data-nav="people"><span class="lg">만화방 가수</span><span class="sm">가수</span></a>
+      <a href="./#archive" data-nav="archive"><span class="lg">원본 아카이브</span><span class="sm">아카이브</span></a>
+      <a href="./#about" data-nav="about"><span class="lg">원칙</span><span class="sm">원칙</span></a>
+      <a href="./#adult" data-nav="adult"><span class="lg">성인 만화방</span><span class="sm">성인관</span></a>
+      <a href="./game/" data-nav="game"><span class="lg">게임방</span><span class="sm">게임방</span></a>
+      <a href="./#guestbook" data-nav="guestbook" aria-current="page"><span class="lg">방명록</span><span class="sm">방명록</span></a>
+    </nav>
+    <div class="sh-right">
+      <span class="sh-chip">7080 만화 주제가 · 희귀만화 해설</span>
+      <a class="sh-sub" href="https://www.youtube.com/@zipfree-manhwa?sub_confirmation=1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7c-.3-1-1.1-1.8-2.1-2.1C18.6 3.7 12 3.7 12 3.7s-6.6 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.1 1 12 1 12s0 3.9.5 5.7c.3 1 1.1 1.8 2.1 2.1 1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.8.5-5.7.5-5.7zM9.8 15.5v-7l5.9 3.5-5.9 3.5z"/></svg>
+        구독
+      </a>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
   <h1>방명록 관리</h1>
   <p class="lead">우인 님 전용 화면입니다. 관리자 비밀번호를 넣으면 글을 지우거나 답글을 달 수 있고, 방문자 댓글은 하나씩 따로 지울 수 있습니다.</p>
