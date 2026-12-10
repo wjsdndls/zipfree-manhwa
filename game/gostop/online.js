@@ -21,7 +21,7 @@
   var busy = false;
   var netErrors = 0;
   var shownResultSeq = -1;
-  var countedResultSeq = -1;
+  var countedResultRound = -1;
   var myWins = 0;
   var myNet = 0;
   var chosenPlayers = 3;
@@ -174,6 +174,7 @@
   }
 
   function enter(data) {
+    myWins = 0; myNet = 0; countedResultRound = -1; shownResultSeq = -1;
     session = { code: data.code, token: data.token, seat: data.seat, name: data.youName, maxPlayers: data.maxPlayers };
     seq = data.seq;
     storeSession();
@@ -184,7 +185,7 @@
   }
 
   function clearSession() {
-    session = null; state = null; seq = -1; shownResultSeq = -1; countedResultSeq = -1;
+    session = null; state = null; seq = -1; shownResultSeq = -1; countedResultRound = -1; myWins = 0; myNet = 0;
     storeSession();
     stopPolling();
     hideBadge();
@@ -364,12 +365,14 @@
   function updateScoreNote(v) {
     var g = v.game;
     if (!g) return;
-    if (g.phase === 'ended' && g.result && countedResultSeq !== v.seq) {
-      countedResultSeq = v.seq;
+    if (g.phase === 'ended' && g.result && countedResultRound !== v.round) {
+      countedResultRound = v.round;
       var net = g.result.net[0] || 0;
       myNet += net;
       if (g.result.winner === 0) myWins++;
     }
+    var foot = document.querySelector('.record-foot');
+    if (foot) foot.textContent = '이 방에서의 기록입니다';
     $('wins').textContent = myWins;
     $('played').textContent = Math.max(0, v.round - (g.phase === 'ended' ? 0 : 1));
     $('points').textContent = myNet.toLocaleString('ko-KR');
