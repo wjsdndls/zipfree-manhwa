@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.1-baduk">
+<link rel="stylesheet" href="style.css?v=1.2-baduk">
 </head>
 <body>
 <header class="topbar">
@@ -78,6 +78,9 @@
         <span class="mode-go">두기 →</span>
       </button>
     </div>
+    <div class="resume-row" id="resumeRow" hidden>
+      <button id="resumeBtn" type="button" class="ghost">지난 친구 대전 이어하기 <b id="resumeCode"></b></button>
+    </div>
     <p class="sheet-note" id="menuNote">AI 고수는 우인 님이 승인할 때만 열립니다.</p>
   </div>
 </dialog>
@@ -147,7 +150,7 @@
   </div>
 </dialog>
 
-<script src="rules.js?v=1.1-baduk"></script>
-<script src="app.js?v=1.1-baduk"></script>
+<script src="rules.js?v=1.2-baduk"></script>
+<script src="app.js?v=1.2-baduk"></script>
 </body>
 </html>

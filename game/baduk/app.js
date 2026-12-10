@@ -878,6 +878,7 @@
   function openMenu() {
     closeAll();
     S.thinking = false;
+    S.preview = -1;
     updateHud();
     // PC AI 상태 미리 확인
     api('/api/baduk/ai-status', null, { timeout: 7000 }).then(function (r) {
@@ -1102,19 +1103,36 @@
       openMenu();
     }
 
-    // 최근 방으로 자동 복귀
-    try {
-      var saved = JSON.parse(sessionStorage.getItem('baduk:room') || 'null');
-      if (saved && saved.code && saved.token && !roomCode) {
-        S.room = { code: saved.code, token: saved.token, myColor: saved.myColor || 1, view: null, moveLog: [] };
-        S.mode = 'online';
-        S.nickname = saved.name || S.nickname;
-        api('/api/baduk/state?code=' + saved.code + '&token=' + saved.token, null, { timeout: 8000 }).then(function (v) {
-          if (v && v.ok) { handleView(v); connectRoomWs(); closeAll(); }
-          else { S.room = null; }
-        });
+    // 지난 친구 대전은 '이어하기' 버튼으로만 복원합니다 (저절로 열지 않음)
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('baduk:room') || 'null'); } catch (e) { saved = null; }
+    if (saved && saved.code && saved.token && !roomCode) {
+      S.savedRoom = saved;
+      $('resumeRow').hidden = false;
+      $('resumeCode').textContent = '방 ' + saved.code;
+      $('resumeBtn').addEventListener('click', function () { resumeRoom(saved); });
+    } else {
+      $('resumeRow').hidden = true;
+    }
+  }
+
+  function resumeRoom(saved) {
+    S.room = { code: saved.code, token: saved.token, myColor: saved.myColor || 1, view: null, moveLog: [] };
+    S.mode = 'online';
+    S.nickname = saved.name || S.nickname;
+    api('/api/baduk/state?code=' + saved.code + '&token=' + saved.token, null, { timeout: 8000 }).then(function (v) {
+      if (v && v.ok) {
+        closeAll();
+        handleView(v);
+        connectRoomWs();
+        updateNetBadge();
+      } else {
+        S.room = null;
+        $('resumeRow').hidden = true;
+        try { sessionStorage.removeItem('baduk:room'); } catch (e) {}
+        setSetupMsg('지난 방은 이미 끝났어요. 새로 시작해 주세요.', true);
       }
-    } catch (e) {}
+    });
   }
 
   function saveRoom() {
@@ -1126,6 +1144,10 @@
 
   // 방 정보가 바뀔 때마다 저장
   setInterval(saveRoom, 3000);
+
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted) { try { location.reload(); } catch (e) {} }
+  });
 
   window.addEventListener('load', boot);
 })();

@@ -154,3 +154,6 @@ input:focus{outline:2px solid rgba(245,165,36,.5);border-color:var(--acc)}
 
 .check{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tx)}
 .check input{width:20px;height:20px;accent-color:#f5a524}
+.resume-row{margin-top:-4px}
+.resume-row button{width:100%;justify-content:center;color:#ffe0a8;border-color:#5a3f1c;background:#1d1710}
+.resume-row button b{color:var(--acc)}
