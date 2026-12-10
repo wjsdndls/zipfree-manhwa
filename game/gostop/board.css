@@ -1,0 +1,32 @@
+/* All captured cards are visible, separated from cards that may be played. */
+.capture-summary{display:block;cursor:default;margin-top:12px;padding:10px 9px;border:1px solid #d9e7cd35;border-radius:9px;background:#173c2d30}
+.captured-title{font-size:12px;font-weight:700;color:#f4dfaa;display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-bottom:8px}
+.captured-title small{font-size:9px;font-weight:400;color:#b3c9ad}
+.pile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:start}
+.capture-pile,.my-captured .capture-pile{display:block;width:100%;min-width:0;padding:6px;background:#102e2238;color:#dbe7cf;border:1px solid #c6d9b72c;border-radius:6px;text-align:left;cursor:zoom-in}
+.capture-pile:hover,.my-captured .capture-pile:hover{background:#38674f;border-color:#b5cca3}
+.pile-label{font-size:10px;display:flex;justify-content:space-between;gap:3px;margin-bottom:6px;white-space:nowrap}
+.pile-label b,.my-captured .pile-label b{font-size:10px;color:#f3d999;margin:0}
+.pile-cards{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;align-items:flex-start;min-height:40px}
+.pile-face{display:block;width:26px;height:39px;border-radius:2px;box-shadow:0 1px 2px #08291d66;object-fit:fill;flex:none}
+.pile-empty{font-size:9px;color:#b2c6a780;display:block;line-height:39px;text-align:center;width:100%}
+.my-captured{display:block;margin-top:16px;padding:12px;border-radius:10px;border:1px solid #e2ca834d;background:#102d2233}
+.my-captured .captured-title{font-size:13px}
+.my-captured .pile-cards{min-height:49px}
+.my-captured .pile-face{width:32px;height:48px}
+.my-captured .pile-label,.my-captured .pile-label b{font-size:11px}
+.my-captured .sake-toggle{margin-top:9px}
+.hand-label{font-size:11px;color:#f0dfb4;letter-spacing:.2px;margin-top:15px;text-align:center}
+.hand{min-height:118px;padding-top:12px}
+.opponents{align-items:flex-start}
+.opponent{width:48%}
+.opponent.single{max-width:600px}
+.center-play{min-height:217px;padding-top:15px}
+.field{min-height:176px}
+.is-dealing .hand-label{color:#b0c6ac80}
+.manual-link{display:inline-block;border-radius:7px;background:#e8eee0;padding:10px 15px;color:#3a6047;text-decoration:none;font-size:13px;margin:3px 0 12px}
+@media(min-width:1450px){.my-captured .pile-face{width:36px;height:54px}.pile-face{width:29px;height:44px}.center-play{min-height:238px}.field{min-height:190px}}
+@media(max-width:1150px){.captured-title{display:block;font-size:11px}.captured-title small{display:block;margin-top:3px}.capture-summary{padding:8px 6px}.pile-grid{gap:4px}.capture-pile,.my-captured .capture-pile{padding:5px 4px}.pile-face{width:24px;height:36px}.pile-label,.pile-label b{font-size:9px}.my-captured .captured-title{display:flex}.my-captured .pile-face{width:30px;height:45px}}
+@media(max-width:580px){.capture-summary{margin-top:9px;padding:7px 5px}.pile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.pile-face{width:25px;height:38px}.captured-title{font-size:10px}.captured-title small{font-size:8px}.my-captured{padding:9px;margin-top:12px}.my-captured .pile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.my-captured .pile-face{width:25px;height:38px}.my-captured .pile-label,.my-captured .pile-label b{font-size:9px}.my-captured .captured-title{font-size:11px;display:block}.my-captured .captured-title small{font-size:9px}.hand-label{font-size:10px}.center-play{min-height:225px}.field{min-height:190px}.hand{min-height:98px}.my-captured .pile-cards{min-height:39px}}
+.hand-month{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:10px;font-weight:700;line-height:14px;color:#f6e2ab;pointer-events:none}.hand{padding-bottom:19px;min-height:140px}.hand .card{overflow:visible}.hand .card:disabled{filter:none}@media(max-width:580px){.hand-month{font-size:9px;bottom:-16px}.hand{min-height:119px;padding-bottom:19px}}
+.captured-title .pile-zoom{font-size:9px;padding:3px 5px;color:#d9e6cd;background:#2d5945;border:1px solid #b9ceaa44;white-space:nowrap;border-radius:4px;margin-left:auto}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>REA 고스톱 · 나만의 화투방</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=1.2.1-launch"><link rel="stylesheet" href="board.css?v=1.3-piles"><link rel="stylesheet" href="turn.css?v=1.4-watch"></head>
+<body>
+<header class="topbar"><a class="room-back" href="../" aria-label="게임방으로 돌아가기"><span aria-hidden="true">←</span> <span class="rb-full">게임방으로</span><span class="rb-short">게임방</span></a><div class="brand"><span class="brand-mark">花</span><div><b>REA 고스톱</b><small>나만의 화투방 · v1.4</small></div></div><div class="offline"><i></i> 오프라인 · 로그인 없음</div><nav><button id="rulesButton">게임 방법</button><button id="settingsButton" aria-label="설정 열기">⚙ 설정</button></nav></header>
+<main class="layout">
+<section class="play-area" aria-label="고스톱 게임판">
+<div class="room-bar"><div><span class="eyebrow">PRIVATE TABLE</span><h1 id="modeTitle">여유롭게, 한 판</h1></div><div class="mode-switch" aria-label="게임 모드"><button id="threeMode" class="active">3인 고스톱</button><button id="twoMode">2인 맞고</button></div></div>
+<div class="table" id="gameTable">
+<div class="table-watermark" aria-hidden="true">花</div>
+<div class="opponents" id="opponents"></div>
+<div class="center-play"><div class="deck-side"><div class="card-back"><span>花</span></div><b id="deckCount">21</b><small>남은 패</small><div id="drawnCard" aria-label="최근에 낸 패"></div></div><div class="field-wrap"><div class="field-label"><span>바닥패 · 모두가 맞추는 곳</span><span id="fieldHint">같은 월의 패를 모아보세요</span></div><div id="field" class="field"></div></div></div>
+<div class="turn-banner" id="turnBanner" role="status" aria-live="polite">패를 준비하고 있습니다</div>
+<div class="ai-watch-controls" id="aiWatchControls" hidden><span id="aiWatchStep"></span><button id="aiWatchPause">일시정지</button><button id="aiWatchNext">다음</button><button id="aiWatchSkip">바로 결과</button></div>
+<div class="my-zone"><div class="me-info"><span class="avatar me">나</span><div><b>나 <span id="myTurn" class="turn-tag">내 차례</span></b><small id="myCount">손패 7장</small></div><div class="my-score"><strong id="myScore">0</strong><span>점</span><span id="myGo" class="go-tag"></span></div></div><div class="hand-label">내 손패 · 여기에서 한 장 내세요</div><div id="myHand" class="hand" aria-label="내 손패"></div><div id="myCaptured" class="my-captured"></div></div>
+<div id="dealPanel" class="deal-panel" hidden><span class="eyebrow">새로운 한 판</span><h2 id="dealTitle">패부터 나눠볼까요?</h2><p id="dealCopy" class="deal-copy">빈 판에서 손패와 바닥패를 차례로 나눕니다.</p><label class="deal-sound"><input id="dealSound" type="checkbox"> 착착 효과음</label><div class="deal-actions"><button id="dealStart" class="primary">패 나누기</button><button id="dealResume" hidden>이전 판 이어하기</button><button id="dealSkip" hidden>바로 시작</button></div></div>
+</div>
+<div class="table-footer"><span id="roundLabel">첫 번째 판</span><div><button id="bombButton" hidden>폭탄</button><button id="shakeButton" hidden>흔들기</button><button id="hintButton">✧ 추천 패</button><button id="sortButton">1→12월 정렬</button><button id="newButton" class="primary">새 판 시작</button></div></div>
+</section>
+<aside class="sidebar">
+<section class="side-card session-card"><span class="eyebrow">오늘의 한 판</span><h2>가볍게 즐기세요</h2><p>오직 실력과 운으로.<br>충전도, 환전도 없는 나만의 공간.</p><div class="stat-grid"><div><strong id="wins">0</strong><span>이긴 판</span></div><div><strong id="played">0</strong><span>완료한 판</span></div><div><strong id="points">0</strong><span>연습 점수</span></div></div><div class="record-foot">기록은 이 컴퓨터에만 저장됩니다</div></section>
+<section class="side-card score-guide"><div class="section-head"><h2>한눈에 보는 족보</h2><button id="allCardsButton" class="text-button">화투패 보기 ↗</button></div><dl><div><dt><span class="score-dot gold"></span>광</dt><dd>3장부터 3점 <small>비광 포함 2점</small></dd></div><div><dt><span class="score-dot blue"></span>열끗</dt><dd>5장부터 1점 <small>고도리 5점</small></dd></div><div><dt><span class="score-dot red"></span>띠</dt><dd>5장부터 1점 <small>홍·청·초단 각 3점</small></dd></div><div><dt><span class="score-dot green"></span>피</dt><dd>10피부터 1점 <small>쌍피는 2피</small></dd></div></dl><div class="threshold" id="thresholdLabel">3점부터 <b>고!</b> 또는 <b>스톱!</b></div></section>
+<section class="side-card log-card"><div class="section-head"><h2>대국 기록</h2><span class="live-dot">LOCAL</span></div><ol id="gameLog" aria-live="off"></ol></section>
+<p class="independent">공개 규칙을 참고한 독립 로컬 게임입니다.<br>한게임의 공식 제품이 아닙니다.</p>
+</aside></main>
+<dialog id="modal"><div id="modalContent"></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="engine.js?v=1.1-hangame"></script><script src="replay.js?v=1.4-watch"></script><script src="app.js?v=1.4-watch"></script>
+</body></html>
