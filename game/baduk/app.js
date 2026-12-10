@@ -1038,10 +1038,17 @@
     if (S.mode === 'online') { createRoom(); return; }
     if (S.mode === 'pc') {
       var code = ($('passcodeInput').value || '').trim();
+      if (!$('passcodeField').hidden && !code) {
+        setSetupMsg('초대 코드를 입력해 주세요.', true);
+        $('passcodeInput').focus();
+        return;
+      }
       S.passcode = code;
-      setSetupMsg('AI 고수와 연결을 확인하는 중…');
-      api('/api/baduk/ai-status', null, { timeout: 8000 }).then(function (r) {
+      setSetupMsg('초대 코드와 AI 고수 연결을 확인하는 중…');
+      api('/api/baduk/ai-verify', { passcode: code }, { timeout: 8000 }).then(function (r) {
         if (r.locked) { setSetupMsg('현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태)', true); return; }
+        if (r.error === 'bad_passcode') { setSetupMsg('초대 코드가 맞지 않아요. 다시 확인해 주세요.', true); $('passcodeInput').focus(); return; }
+        if (!r.ok) { setSetupMsg('지금은 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.', true); return; }
         if (!r.online) { setSetupMsg('지금은 AI 고수(PC)가 쉬고 있어요 · 친구와 대국이나 연습 AI를 이용해 주세요', true); return; }
         startLocalGame();
       });
