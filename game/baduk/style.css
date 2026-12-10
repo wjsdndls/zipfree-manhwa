@@ -125,6 +125,24 @@ input:focus{outline:2px solid rgba(245,165,36,.5);border-color:var(--acc)}
 .result-detail{margin:0;color:var(--mut);font-size:14px;line-height:1.6}
 .help-list{margin:0;padding-left:20px;line-height:1.75;font-size:15px;color:rgba(243,244,247,.9)}
 
+/* ---------- 대국 기록 ---------- */
+.record-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:min(58dvh,520px);overflow:auto}
+.rec{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rec-res{display:grid;place-items:center;height:30px;border-radius:9px;font-size:14px;font-weight:800;letter-spacing:.02em}
+.rec-res.win{color:#bff5cf;background:#12251a;border:1px solid #2f6b45}
+.rec-res.lose{color:#ffd0d0;background:#251216;border:1px solid #6b2f37}
+.rec-res.draw{color:#d6d9e0;background:#1b1f29;border:1px solid var(--line)}
+.rec-main{min-width:0}
+.rec-top{display:flex;align-items:baseline;gap:6px;font-size:14px;min-width:0}
+.rec-top b{white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis}
+.rec-vs{color:var(--mut);font-size:12px;flex:none}
+.rec-opp{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-meta{color:var(--mut);font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
+.rec-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rec-score{color:var(--tx);font-size:13px;font-weight:700}
+.rec-at{color:var(--mut);font-size:12px}
+.rec-label{white-space:nowrap}
+
 /* ---------- 모바일 ---------- */
 @media (max-width:860px){
   .topbar{padding:8px 10px;gap:8px}
@@ -132,6 +150,13 @@ input:focus{outline:2px solid rgba(245,165,36,.5);border-color:var(--acc)}
   .brand b{font-size:16px}
   .badge{font-size:12px;padding:4px 8px}
   #helpBtn{display:none}
+  .rec-label{display:none}
+  #recordsBtn{padding:8px 9px}
+  .record-list{max-height:min(62dvh,480px)}
+  .rec{grid-template-columns:42px minmax(0,1fr);grid-template-areas:'res main' 'right right';row-gap:6px;padding:9px 11px}
+  .rec-res{grid-area:res}
+  .rec-main{grid-area:main}
+  .rec-right{grid-area:right;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;border-top:1px dashed var(--line);padding-top:6px}
   .layout{grid-template-columns:1fr;padding:8px 10px 12px;gap:8px}
   .side{flex-direction:row;gap:8px;overflow:auto}
   .side .card{padding:10px 12px;flex:1;min-width:0}

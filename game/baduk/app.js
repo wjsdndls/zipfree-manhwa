@@ -378,6 +378,8 @@
 
   /* ------------------------------------------------------- 로컬 대국 */
   function startLocalGame() {
+    var nick = ($('nickInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (nick) { S.nickname = nick; store.set('nick', nick); }
     var g = R.newGame({ size: S.size, komi: S.komi, handicap: S.handicap });
     S.game = g;
     S.moves = [];
@@ -400,6 +402,7 @@
 
   function finishLocal(winner, reason, detail) {
     S.game.finished = true;
+    saveLocalRecord(winner, reason, detail);
     beep('capture');
     showResult(winner, reason, detail);
   }
@@ -423,6 +426,122 @@
     $('resultDetail').textContent = d;
     $('resultRematch').hidden = S.mode === 'online' ? false : false;
     openDialog('resultDialog');
+  }
+
+  /* --------------------------------------------------------- 대국 기록 */
+  function levelLabelOf() {
+    return ({ pro: '프로 9단', mid: '프로 5단', easy: '프로 1단' })[S.level] || '프로 9단';
+  }
+
+  function postRecord(body) {
+    api('/api/baduk/records', body, { timeout: 8000 }).then(function (res) {
+      if (res && res.ok === false && res.error && res.error !== 'limited') {
+        setMsg('대국 기록을 저장하지 못했어요. (연결 확인)', true);
+      }
+    });
+  }
+
+  function saveLocalRecord(winner, reason, detail) {
+    if (S.mode !== 'pc' && S.mode !== 'local') return;
+    if (!S.game) return;
+    postRecord({
+      player: S.nickname || '손님',
+      opponent: S.mode === 'pc' ? ('AI 고수 · ' + levelLabelOf()) : '연습 AI',
+      mode: S.mode,
+      level: S.mode === 'pc' ? S.level : '',
+      size: S.game.size,
+      handicap: S.game.handicap,
+      myColor: S.myColor === 1 ? 'black' : 'white',
+      winner: winner,
+      reason: reason,
+      margin: detail && detail.margin != null ? detail.margin : 0,
+      moves: S.game.moveNumber || S.moves.length
+    });
+  }
+
+  function saveOnlineRecord(v) {
+    if (!S.room || !v || !v.result) return;
+    var myC = v.myColor === 2 ? 2 : 1;
+    var other = v.players ? (v.players[myC === 1 ? 'white' : 'black'] || {}).name : '';
+    postRecord({
+      player: S.nickname || '손님',
+      opponent: other || '상대',
+      mode: 'online',
+      size: v.size,
+      handicap: v.handicap,
+      myColor: myC === 1 ? 'black' : 'white',
+      winner: v.result.winner,
+      reason: v.result.reason,
+      margin: v.result.margin || 0,
+      moves: v.moveNumber || 0,
+      dedupeKey: 'r' + S.room.code + '-' + (v.round || 1)
+    });
+  }
+
+  function openRecords() {
+    openDialog('recordsDialog');
+    loadRecords();
+  }
+
+  function loadRecords() {
+    var note = $('recordsNote'), list = $('recordList');
+    if (!note || !list) return;
+    note.textContent = '불러오는 중…';
+    note.className = 'sheet-note';
+    list.innerHTML = '';
+    api('/api/baduk/records', null, { timeout: 10000 }).then(function (res) {
+      if (!res || !res.ok || !Array.isArray(res.items)) {
+        note.textContent = '기록을 불러오지 못했어요. 잠시 뒤 새로고침을 눌러 주세요.';
+        note.className = 'sheet-note bad';
+        return;
+      }
+      var items = res.items;
+      if (!items.length) {
+        note.textContent = '아직 저장된 대국 기록이 없습니다. AI와 한 판 두면 여기에 차곡차곡 쌓입니다.';
+        return;
+      }
+      note.textContent = '최근 ' + items.length + '국 · 최신순';
+      var html = '';
+      items.forEach(function (it) {
+        var rt = String(it.resultText || '');
+        var at = rt.indexOf(' · ');
+        var head = at >= 0 ? rt.slice(0, at) : rt;
+        var detail = at >= 0 ? rt.slice(at + 3) : '';
+        var cls = head === '승' ? 'win' : (head === '패' ? 'lose' : 'draw');
+        var meta = [
+          (it.size || 19) + '줄',
+          it.handicap ? it.handicap + '점' : '접바둑 없음',
+          it.myColor === 'white' ? '백' : '흑',
+          (it.moves || 0) + '수'
+        ].join(' · ');
+        html += '<li class="rec">' +
+          '<span class="rec-res ' + cls + '">' + esc(head) + '</span>' +
+          '<div class="rec-main">' +
+            '<div class="rec-top"><b>' + esc(it.player || '손님') + '</b><span class="rec-vs">vs</span><span class="rec-opp">' + esc(it.opponent || '상대') + '</span></div>' +
+            '<div class="rec-meta">' + esc(meta) + '</div>' +
+          '</div>' +
+          '<div class="rec-right"><span class="rec-score">' + esc(detail) + '</span><span class="rec-at">' + esc(fmtAt(it.at)) + '</span></div>' +
+        '</li>';
+      });
+      list.innerHTML = html;
+    });
+  }
+
+  function fmtAt(ms) {
+    var d = new Date(ms || 0);
+    if (isNaN(d.getTime())) return '';
+    try {
+      var parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(d);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return (o.month || '') + '/' + (o.day || '') + ' ' + (o.hour || '') + ':' + (o.minute || '');
+    } catch (e) {
+      return ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2) + ' ' +
+        ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    }
   }
 
   /* --------------------------------------------------------- 수 두기 */
@@ -756,6 +875,7 @@
       if ($('scoreDialog').open) $('scoreDialog').close();
       if (!S.resultShown && v.result) {
         S.resultShown = true;
+        saveOnlineRecord(v);
         showResult(v.result.winner, v.result.reason, v.result.detail || {
           black: v.result.black, white: v.result.white, margin: v.result.margin, komi: v.komi,
           blackStones: 0, blackTerr: 0, whiteStones: 0, whiteTerr: 0
@@ -861,7 +981,7 @@
     }
   }
   function closeAll() {
-    ['menuDialog', 'setupDialog', 'waitDialog', 'scoreDialog', 'resultDialog', 'helpDialog'].forEach(function (id) {
+    ['menuDialog', 'setupDialog', 'waitDialog', 'scoreDialog', 'resultDialog', 'helpDialog', 'recordsDialog'].forEach(function (id) {
       var d = $(id);
       if (d && d.open) d.close();
     });
@@ -908,7 +1028,7 @@
     $('setupMode').textContent = mode === 'pc' ? 'AI 고수 (PC)' : mode === 'local' ? '연습 AI' : '친구와 대전';
     $('setupTitle').textContent = mode === 'online' ? '방을 만들거나 들어가세요' : '판을 골라 주세요';
     $('passcodeField').hidden = mode !== 'pc';
-    $('nickField').hidden = mode !== 'online';
+    $('nickField').hidden = false;
     $('roomField').hidden = mode !== 'online';
     $('levelField').hidden = mode === 'online';
     var lv = $('levelSeg').querySelectorAll('button');
@@ -980,6 +1100,8 @@
   });
   $('newBtn').addEventListener('click', function () { openMenu(); });
   $('helpBtn').addEventListener('click', function () { openDialog('helpDialog'); });
+  $('recordsBtn').addEventListener('click', function () { openRecords(); });
+  $('recordsRefresh').addEventListener('click', function () { loadRecords(); });
   $('soundBtn').addEventListener('click', function () {
     S.sound = !S.sound; store.set('sound', S.sound);
     this.textContent = S.sound ? '🔊' : '🔇';

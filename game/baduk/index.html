@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.10-baduk">
+<link rel="stylesheet" href="style.css?v=1.11-baduk">
 </head>
 <body>
 <header class="topbar">
@@ -15,6 +15,7 @@
   <div class="brand"><span class="mark" aria-hidden="true">碁</span><div><b>만화방 바둑</b><small>추억의 만화방</small></div></div>
   <div class="top-actions">
     <span id="netBadge" class="badge" role="status" aria-live="polite">연결 확인 중</span>
+    <button id="recordsBtn" type="button" class="ghost" title="대국 기록">📜 <span class="rec-label">대국 기록</span></button>
     <button id="helpBtn" type="button" class="ghost">게임 방법</button>
     <button id="soundBtn" type="button" class="ghost" aria-pressed="true" aria-label="소리 켜기/끄기">🔊</button>
   </div>
@@ -135,6 +136,16 @@
   </div>
 </dialog>
 
+<!-- 대국 기록 -->
+<dialog id="recordsDialog" class="sheet">
+  <div class="sheet-in">
+    <div class="sheet-top"><div><span class="eyebrow">전적</span><h2>📜 대국 기록</h2></div><button class="x" data-close aria-label="닫기">×</button></div>
+    <p class="sheet-note" id="recordsNote">불러오는 중…</p>
+    <ul class="record-list" id="recordList"></ul>
+    <div class="sheet-actions"><button id="recordsRefresh" type="button" class="ghost">새로고침</button><button class="primary" data-close>닫기</button></div>
+  </div>
+</dialog>
+
 <!-- 게임 방법 -->
 <dialog id="helpDialog" class="sheet">
   <div class="sheet-in">
@@ -150,7 +161,7 @@
   </div>
 </dialog>
 
-<script src="rules.js?v=1.10-baduk"></script>
-<script src="app.js?v=1.10-baduk"></script>
+<script src="rules.js?v=1.11-baduk"></script>
+<script src="app.js?v=1.11-baduk"></script>
 </body>
 </html>
