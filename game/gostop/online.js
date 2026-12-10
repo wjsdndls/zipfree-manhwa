@@ -101,21 +101,28 @@
     $('waitLink').value = inviteLink(v.code);
     $('waitTitle').textContent = v.maxPlayers === 3 ? '3인 고스톱 방' : '2인 맞고 방';
   }
-  function badge(text, cls) {
+  function badge(text, cls, short) {
     var el = $('onlineBadge');
-    el.innerHTML = '<i></i><span>' + esc(text) + '</span>';
+    el.innerHTML = '<i></i><span class="ob-full">' + esc(text) + '</span><span class="ob-mini">' + esc(short || text) + '</span>';
     el.className = 'online-badge show' + (cls ? ' ' + cls : '');
   }
   function hideBadge() { $('onlineBadge').className = 'online-badge'; }
 
   async function api(path, options) {
-    var res = await fetch(API + path, Object.assign({
-      cache: 'no-store',
-      headers: { 'Content-Type': 'application/json' }
-    }, options || {}));
-    var data;
-    try { data = await res.json(); } catch (e) { data = { ok: false, message: '서버 응답을 읽지 못했습니다.' }; }
-    return { status: res.status, data: data };
+    var out = null;
+    for (var attempt = 1; attempt <= 3; attempt++) {
+      var res = await fetch(API + path, Object.assign({
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' }
+      }, options || {}));
+      var data;
+      try { data = await res.json(); } catch (e) { data = { ok: false, message: '서버 응답을 읽지 못했습니다.' }; }
+      out = { status: res.status, data: data };
+      var busy = res.status >= 500 && data && /잠시/.test(data.message || '');
+      if (!busy || attempt === 3) return out;
+      await new Promise(function (resolve) { setTimeout(resolve, 900 * attempt); });
+    }
+    return out;
   }
 
   async function createRoom() {
@@ -188,7 +195,13 @@
       try { await api('/leave', { method: 'POST', body: JSON.stringify({ code: session.code, token: session.token }) }); } catch (e) { /* leaving anyway */ }
     }
     clearSession();
-    if (window.REA) { REA.setOnline(false); online = false; if (prevGame) REA.game = prevGame; REA.render(); }
+    if (window.REA) {
+      REA.setOnline(false); online = false;
+      if (prevGame) REA.game = prevGame;
+      ['threeMode', 'twoMode', 'settingsButton'].forEach(function (id) { var el = $(id); if (el) el.disabled = false; });
+      var draw = $('drawnCard'); if (draw) draw.classList.remove('online-draw');
+      REA.render();
+    }
     closeLobby();
     if (!silent) {
       var url = location.pathname;
@@ -329,11 +342,17 @@
     var draw = $('drawnCard');
     var text = v.game.lastEvent || '';
     var last = v.game.lastPlayed;
-    draw.innerHTML = '<div class="replay-header">온라인 대국</div>' +
-      (last ? '<div class="online-recent"><img src="assets/cards/' + esc(last.id) + '.svg?v=hwatu-20261210b" alt="' + esc(last.name) + '"><div class="online-recent-text">최근에 낸 패<br>' + esc(last.name) + '</div></div>' : '') +
-      '<div class="replay-summary">' + esc(text) + '</div>';
+    draw.classList.add('online-draw');
+    draw.innerHTML = '<div class="online-recent">' +
+      (last ? '<img src="assets/cards/' + esc(last.id) + '.svg?v=hwatu-20261210b" alt="' + esc(last.name) + '">' : '') +
+      '<div class="online-recent-text">' + esc(text) + '</div></div>';
     var myTurn = v.game.phase !== 'ended' && v.game.turn === 0;
-    badge('방 ' + v.code + ' · ' + v.players.map(function (p) { return p.left ? '나감' : p.name; }).join(' / '), myTurn ? 'turn' : '');
+    badge('방 ' + v.code + ' · ' + v.players.map(function (p) { return p.left ? '나감' : p.name; }).join(' / '), myTurn ? 'turn' : '', '방 ' + v.code);
+    $('threeMode').disabled = true;
+    $('twoMode').disabled = true;
+    $('settingsButton').disabled = true;
+    $('threeMode').classList.toggle('active', v.maxPlayers === 3);
+    $('twoMode').classList.toggle('active', v.maxPlayers === 2);
     var isMyTurn = v.game.turn === 0 && v.game.phase !== 'ended';
     $('turnBanner').textContent = isMyTurn
       ? (v.game.phase === 'play' ? '내 차례입니다 · 손패 한 장을 선택하세요' : v.game.phase === 'decision' ? '고 또는 스톱을 선택하세요' : '가져올 패를 선택하세요')

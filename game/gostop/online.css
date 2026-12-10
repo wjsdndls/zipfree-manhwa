@@ -87,3 +87,22 @@
   .topbar nav button#rulesButton{display:none}
   .offline{display:none}
 }
+
+/* 상단 방 칩: 좁은 화면에서는 짧게, 아주 좁으면 숨김 */
+.ob-mini{display:none}
+@media(max-width:940px){.ob-full{display:none}.ob-mini{display:inline}}
+@media(max-width:580px){.online-badge{display:none!important}}
+.topbar nav{flex-wrap:nowrap}
+.topbar nav button{white-space:nowrap}
+.brand b{white-space:nowrap}
+
+/* 최근에 낸 패: 더미 옆 좁은 칸에 맞춘 압축 표시 */
+#drawnCard.online-draw{height:auto;max-height:112px;overflow:hidden}
+.online-recent{display:flex;align-items:flex-start;gap:6px}
+.online-recent img{width:34px;height:51px;border-radius:3px;flex:none;box-shadow:0 2px 5px #10291970}
+.online-recent .online-recent-text{font-size:9px;line-height:1.5;color:#dbe6cc;word-break:keep-all;max-height:66px;overflow:hidden}
+@media(orientation:landscape) and (max-height:560px){
+  #drawnCard.online-draw{max-height:74px}
+  .online-recent img{width:26px;height:39px}
+  .online-recent .online-recent-text{font-size:8px;line-height:1.4;max-height:56px}
+}
