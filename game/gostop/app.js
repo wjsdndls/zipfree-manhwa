@@ -52,13 +52,10 @@
   function counts(p){return game.getScore?game.getScore(p):GoStop.score(game.captured[p]);}
   function remaining(p){return game.hands[p].length+(game.blanks?.[p]||0);}
   function effectiveKind(c,p){return c.id==='9-0'&&game.sakeAsPi?.[p]?'pi':c.t;}
-  function summary(p){const c=counts(p).counts;return Object.keys(TYPES).map(k=>`<span class="capture-pill">${TYPES[k]}<b>${c[k]}</b></span>`).join('');}
   function capturedPiles(p){
     const s=counts(p),owner=p===0?'내가':`${NAMES[p]}${p===1?'이':'가'}`;
-    return `<div class="captured-title">${owner} 먹은 패 <small>${game.captured[p].length}장 · 점수 계산에 사용</small><button class="pile-zoom" data-player="${p}">크게 보기</button></div><div class="pile-grid">${Object.keys(TYPES).map(t=>{
-      const pile=game.captured[p].filter(c=>effectiveKind(c,p)===t).sort((a,b)=>(a.m||99)-(b.m||99)||a.id.localeCompare(b.id));
-      return `<button class="capture-pile pile-${t}" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="pile-label">${TYPES[t]}<b>${s.counts[t]}${t==='pi'?'피':'장'}</b></span><span class="pile-cards">${pile.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="${escape(c.name)}" title="${escape(c.name)}" draggable="false">`).join('')||'<span class="pile-empty">아직 없음</span>'}</span></button>`;
-    }).join('')}</div>`;
+    const recent=game.captured[p].slice(-6);
+    return `<div class="capture-bar" data-player="${p}" aria-label="${owner} 먹은 패 ${game.captured[p].length}장"><span class="bar-title">${owner} 먹은 패<b class="bar-total">${game.captured[p].length}장</b></span><span class="bar-types">${Object.keys(TYPES).map(t=>`<button type="button" class="bar-type" data-player="${p}" data-type="${t}" aria-label="${owner} 먹은 ${TYPES[t]} ${s.counts[t]}${t==='pi'?'피':'장'} 크게 보기"><span class="bar-dot"></span>${TYPES[t]}<b>${s.counts[t]}</b></button>`).join('')}</span><span class="bar-recent">${recent.map(c=>`<img class="pile-face" data-card="${c.id}" src="assets/cards/${c.id}.svg?v=hwatu-20261210b" alt="" title="${escape(c.name)}" draggable="false">`).join('')}</span><button type="button" class="bar-zoom" data-player="${p}" aria-label="${owner} 먹은 패 크게 보기">크게 보기</button></div>`;
   }
   function prepareDeal(){
     if(dealShown)return;
@@ -218,7 +215,7 @@
     }
     for(const c of game.table){const target=$('field').querySelector(`[data-card="${c.id}"]`);if(target)items.push({target,c,field:true});}
     for(let seat=0;seat<game.players;seat++)for(const c of game.captured[seat]){
-      const target=seat===0?$('myCaptured').querySelector('[data-type="pi"]'):$('opponents').children[seat-1]?.querySelector('.capture-summary');
+      const target=seat===0?$('myCaptured').querySelector('.capture-bar'):$('opponents').children[seat-1]?.querySelector('.capture-bar');
       if(target)items.push({target,c,seat,capture:true});
     }
     return items;
@@ -268,7 +265,7 @@
     $('threeMode').classList.toggle('active',game.players===3);$('twoMode').classList.toggle('active',game.players===2);
     $('threeMode').setAttribute('aria-pressed',game.players===3);$('twoMode').setAttribute('aria-pressed',game.players===2);
     $('thresholdLabel').innerHTML=`${game.players===3?3:7}점부터 <b>고!</b> 또는 <b>스톱!</b>`;
-    $('opponents').innerHTML=Array.from({length:game.players-1},(_,i)=>i+1).map(p=>`<div class="opponent ${game.players===2?'single':''}"><div class="player-head"><span class="avatar ai${p}">${p===1?'솜':'루'}</span><div><b>${NAMES[p]}</b>${game.turn===p&&game.phase!=='ended'?'<span class="turn-tag">차례</span>':''}<small>AI · ${remaining(p)}장 <span class="go-tag">${[game.gos[p]?game.gos[p]+'고':'',game.shakes[p]?game.shakes[p]+'흔들':'',game.bombs?.[p]?game.bombs[p]+'폭탄':''].filter(Boolean).join(' · ')}</span></small></div><div class="back-hand" aria-hidden="true">${game.hands[p].map(()=>'<i class="mini-back"></i>').join('')}</div><div class="score"><strong>${counts(p).total}</strong>점</div></div><div class="capture-summary" data-player="${p}" aria-label="${NAMES[p]}가 먹은 패">${capturedPiles(p)}</div></div>`).join('');
+    $('opponents').innerHTML=Array.from({length:game.players-1},(_,i)=>i+1).map(p=>`<div class="opponent ${game.players===2?'single':''}"><div class="player-head"><span class="avatar ai${p}">${p===1?'솜':'루'}</span><div><b>${NAMES[p]}</b>${game.turn===p&&game.phase!=='ended'?'<span class="turn-tag">차례</span>':''}<small>AI · ${remaining(p)}장 <span class="go-tag">${[game.gos[p]?game.gos[p]+'고':'',game.shakes[p]?game.shakes[p]+'흔들':'',game.bombs?.[p]?game.bombs[p]+'폭탄':''].filter(Boolean).join(' · ')}</span></small></div><div class="back-hand" aria-hidden="true">${game.hands[p].map(()=>'<i class="mini-back"></i>').join('')}</div><div class="score"><strong>${counts(p).total}</strong>점</div></div>${capturedPiles(p)}</div>`).join('');
     const groups={},lockedBonuses=new Map(Object.entries(game.ppukBonusGroups||{}).flatMap(([m,ids])=>ids.map(id=>[id,Number(m)])));
     game.table.forEach(c=>{const month=lockedBonuses.get(c.id)||c.m;(groups[month]||(groups[month]=[])).push(c);});
     $('field').innerHTML=Object.values(groups).map(cs=>`<div class="month-stack">${cs.map(c=>card(c,{disabled:!(game.turn===0&&game.phase==='choose'&&game.choice.options.some(x=>x.id===c.id)),action:'choose',extra:game.turn===0&&game.choice?.options.some(x=>x.id===c.id)?'selectable':''})).join('')}</div>`).join('')||'<span class="draw-label">바닥이 비었습니다</span>';
