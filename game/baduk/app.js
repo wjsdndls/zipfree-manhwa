@@ -414,7 +414,7 @@
     else title = (winner === myC ? '🎉 이겼습니다!' : '아쉽게 졌습니다');
     if (winner === 0) line = '두 사람의 집이 같습니다.';
     else line = (winner === 1 ? '흑' : '백') + ' 승';
-    if (reason === 'resign') line += ' · 상대 기권';
+    if (reason === 'resign') line += ' · ' + (winner === myC ? '상대 기권' : '내 기권');
     else if (detail) line += ' · ' + (winner === 0 ? '' : (winner === 1 ? '흑' : '백') + ' ' + detail.margin.toFixed(1) + '집 앞');
     $('resultTitle').textContent = title;
     $('resultLine').textContent = line;
