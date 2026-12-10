@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.16-baduk">
+<link rel="stylesheet" href="style.css?v=1.17-baduk">
 </head>
 <body>
 <header class="topbar">
@@ -65,7 +65,7 @@
     <div class="mode-cards">
       <button class="mode" id="modePc" type="button">
         <span class="mode-ico">🔥</span>
-        <span class="mode-txt"><b>AI 고수 (PC)</b><small id="pcState">우인 님 PC의 KataGo · 9단급</small></span>
+        <span class="mode-txt"><b>AI 고수 (PC)</b><small id="pcState">zipfree PC의 KataGo · 9단급</small></span>
         <span class="mode-go">두기 →</span>
       </button>
       <button class="mode" id="modeLocal" type="button">
@@ -82,7 +82,7 @@
     <div class="resume-row" id="resumeRow" hidden>
       <button id="resumeBtn" type="button" class="ghost">지난 친구 대전 이어하기 <b id="resumeCode"></b></button>
     </div>
-    <p class="sheet-note" id="menuNote">AI 고수는 우인 님이 승인할 때만 열립니다.</p>
+    <p class="sheet-note" id="menuNote">AI 고수는 zipfree 승인 후 열립니다.</p>
   </div>
 </dialog>
 
@@ -95,7 +95,7 @@
     <div class="field" id="handicapField"><span class="flabel">접바둑</span><div class="seg wrap" id="handicapSeg"><button data-h="0" class="on">없음</button><button data-h="2">2점</button><button data-h="3">3점</button><button data-h="4">4점</button><button data-h="5">5점</button><button data-h="6">6점</button><button data-h="7">7점</button><button data-h="8">8점</button><button data-h="9">9점</button></div></div>
     <div class="field" id="levelField"><span class="flabel">AI 강도</span><div class="seg" id="levelSeg"><button data-level="pro" class="on">고수 9단급</button><button data-level="mid">중수</button><button data-level="easy">입문</button></div></div>
     <div class="field" id="passcodeField" hidden><span class="flabel">초대 코드</span><input id="passcodeInput" inputmode="numeric" maxlength="12" placeholder="호스트에게 받은 코드"></div>
-    <div class="field" id="nickField" hidden><span class="flabel">닉네임</span><input id="nickInput" maxlength="12" placeholder="예: 우인" autocomplete="nickname"></div>
+    <div class="field" id="nickField" hidden><span class="flabel">닉네임</span><input id="nickInput" maxlength="12" placeholder="예: zipfree" autocomplete="nickname"></div>
     <div class="field"><label class="check"><input type="checkbox" id="previewChk"> 두 번 눌러 착수 (미리보기)</label></div>
     <div class="field" id="roomField" hidden><span class="flabel">방 코드로 들어가기</span><div class="join-row"><input id="roomCodeInput" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="방 코드 4자리"><button type="button" id="joinBtn" class="ghost">들어가기</button></div></div>
     <p class="msg" id="setupMsg" role="alert"></p>
@@ -140,6 +140,7 @@
 <dialog id="recordsDialog" class="sheet">
   <div class="sheet-in">
     <div class="sheet-top"><div><span class="eyebrow">전적</span><h2>📜 대국 기록</h2></div><button class="x" data-close aria-label="닫기">×</button></div>
+    <div class="seg" id="recordFilterSeg"><button data-rf="all" class="on">전체</button><button data-rf="pc">AI 고수</button><button data-rf="normal">일반 대국</button></div>
     <p class="sheet-note" id="recordsNote">불러오는 중…</p>
     <ul class="record-list" id="recordList"></ul>
     <div class="sheet-actions"><button id="recordsRefresh" type="button" class="ghost">새로고침</button><button class="primary" data-close>닫기</button></div>
@@ -161,7 +162,7 @@
   </div>
 </dialog>
 
-<script src="rules.js?v=1.16-baduk"></script>
-<script src="app.js?v=1.16-baduk"></script>
+<script src="rules.js?v=1.17-baduk"></script>
+<script src="app.js?v=1.17-baduk"></script>
 </body>
 </html>

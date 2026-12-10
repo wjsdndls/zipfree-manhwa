@@ -507,6 +507,51 @@
     loadRecords();
   }
 
+  var recordFilter = 'all';
+  var recordCache = [];
+
+  function renderRecords() {
+    var note = $('recordsNote'), list = $('recordList');
+    if (!note || !list) return;
+    var items = recordCache.filter(function (it) {
+      if (recordFilter === 'pc') return it.mode === 'pc';
+      if (recordFilter === 'normal') return it.mode !== 'pc';
+      return true;
+    });
+    var label = recordFilter === 'pc' ? 'AI 고수' : (recordFilter === 'normal' ? '일반 대국' : '전체');
+    if (!items.length) {
+      list.innerHTML = '';
+      note.textContent = recordCache.length
+        ? (label + ' 기록이 아직 없습니다.')
+        : '아직 저장된 대국 기록이 없습니다. 한 판 두면 여기에 차곡차곡 쌓입니다.';
+      return;
+    }
+    note.textContent = label + ' ' + items.length + '국 · 최신순';
+    var html = '';
+    items.forEach(function (it) {
+      var rt = String(it.resultText || '');
+      var at = rt.indexOf(' · ');
+      var head = at >= 0 ? rt.slice(0, at) : rt;
+      var detail = at >= 0 ? rt.slice(at + 3) : '';
+      var cls = head === '승' ? 'win' : (head === '패' ? 'lose' : 'draw');
+      var meta = [
+        (it.size || 19) + '줄',
+        it.handicap ? it.handicap + '점' : '접바둑 없음',
+        it.myColor === 'white' ? '백' : '흑',
+        (it.moves || 0) + '수'
+      ].join(' · ');
+      html += '<li class="rec">' +
+        '<span class="rec-res ' + cls + '">' + esc(head) + '</span>' +
+        '<div class="rec-main">' +
+          '<div class="rec-top"><b>' + esc(it.player || '손님') + '</b><span class="rec-vs">vs</span><span class="rec-opp">' + esc(it.opponent || '상대') + '</span></div>' +
+          '<div class="rec-meta">' + esc(meta) + '</div>' +
+        '</div>' +
+        '<div class="rec-right"><span class="rec-score">' + esc(detail) + '</span><span class="rec-at">' + esc(fmtAt(it.at)) + '</span></div>' +
+      '</li>';
+    });
+    list.innerHTML = html;
+  }
+
   function loadRecords() {
     var note = $('recordsNote'), list = $('recordList');
     if (!note || !list) return;
@@ -519,35 +564,8 @@
         note.className = 'sheet-note bad';
         return;
       }
-      var items = res.items;
-      if (!items.length) {
-        note.textContent = '아직 저장된 대국 기록이 없습니다. AI와 한 판 두면 여기에 차곡차곡 쌓입니다.';
-        return;
-      }
-      note.textContent = '최근 ' + items.length + '국 · 최신순';
-      var html = '';
-      items.forEach(function (it) {
-        var rt = String(it.resultText || '');
-        var at = rt.indexOf(' · ');
-        var head = at >= 0 ? rt.slice(0, at) : rt;
-        var detail = at >= 0 ? rt.slice(at + 3) : '';
-        var cls = head === '승' ? 'win' : (head === '패' ? 'lose' : 'draw');
-        var meta = [
-          (it.size || 19) + '줄',
-          it.handicap ? it.handicap + '점' : '접바둑 없음',
-          it.myColor === 'white' ? '백' : '흑',
-          (it.moves || 0) + '수'
-        ].join(' · ');
-        html += '<li class="rec">' +
-          '<span class="rec-res ' + cls + '">' + esc(head) + '</span>' +
-          '<div class="rec-main">' +
-            '<div class="rec-top"><b>' + esc(it.player || '손님') + '</b><span class="rec-vs">vs</span><span class="rec-opp">' + esc(it.opponent || '상대') + '</span></div>' +
-            '<div class="rec-meta">' + esc(meta) + '</div>' +
-          '</div>' +
-          '<div class="rec-right"><span class="rec-score">' + esc(detail) + '</span><span class="rec-at">' + esc(fmtAt(it.at)) + '</span></div>' +
-        '</li>';
-      });
-      list.innerHTML = html;
+      recordCache = res.items;
+      renderRecords();
     });
   }
 
@@ -716,7 +734,7 @@
         S.thinking = false; openSetup('pc'); return null;
       }
       if (res.error === 'capacity_full') {
-        setMsg('지금 ' + (res.max || 3) + '명이 대국 중입니다. 추가 입장은 우인 님 승인 후 가능합니다.', true);
+        setMsg('지금 ' + (res.max || 3) + '명이 대국 중입니다. 추가 입장은 zipfree 승인 후 가능합니다.', true);
         S.thinking = false; updateHud(); draw();
         return null;
       }
@@ -1059,8 +1077,8 @@
         card.classList.add('locked');
       } else if (r.online) {
         st.textContent = r.capacityFull
-          ? ('지금 ' + (r.max || 3) + '명이 대국 중 · 추가 입장은 우인 님 승인 후')
-          : ('우인 님 PC의 KataGo · 지금 연결됨' + (r.max ? ' (' + (r.active || 0) + '/' + r.max + ')' : ''));
+          ? ('지금 ' + (r.max || 3) + '명이 대국 중 · 추가 입장은 zipfree 승인 후')
+          : ('zipfree PC의 KataGo · 지금 연결됨' + (r.max ? ' (' + (r.active || 0) + '/' + r.max + ')' : ''));
         card.classList.remove('locked');
       } else {
         st.textContent = 'PC가 쉬고 있어요 · 잠시 뒤 다시';
@@ -1150,6 +1168,12 @@
   $('helpBtn').addEventListener('click', function () { openDialog('helpDialog'); });
   $('recordsBtn').addEventListener('click', function () { openRecords(); });
   $('recordsRefresh').addEventListener('click', function () { loadRecords(); });
+  $('recordFilterSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    recordFilter = b.dataset.rf || 'all';
+    [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+    renderRecords();
+  });
   $('soundBtn').addEventListener('click', function () {
     S.sound = !S.sound; store.set('sound', S.sound);
     this.textContent = S.sound ? '🔊' : '🔇';
@@ -1159,15 +1183,15 @@
   $('modePc').addEventListener('click', function () {
     api('/api/baduk/ai-status', null, { timeout: 7000 }).then(function (r) {
       if (r.locked) {
-        $('menuNote').textContent = '현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태). 우인 님이 열어 주면 이용할 수 있어요.';
+        $('menuNote').textContent = '현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태). zipfree 승인 후 이용할 수 있어요.';
         $('menuNote').className = 'sheet-note bad';
         return;
       }
       if (r.capacityFull) {
-        $('menuNote').textContent = '지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 우인 님 승인 후 가능합니다.';
+        $('menuNote').textContent = '지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 zipfree 승인 후 가능합니다.';
         $('menuNote').className = 'sheet-note bad';
       } else {
-        $('menuNote').textContent = 'AI 고수는 우인 님이 승인할 때만 열립니다.';
+        $('menuNote').textContent = 'AI 고수는 zipfree 승인 후 열립니다.';
         $('menuNote').className = 'sheet-note';
       }
       openSetup('pc');
@@ -1226,7 +1250,7 @@
         if (r.locked) { setSetupMsg('현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태)', true); return; }
         if (r.error === 'bad_passcode') { setSetupMsg('초대 코드가 맞지 않아요. 다시 확인해 주세요.', true); $('passcodeInput').focus(); return; }
         if (r.error === 'capacity_full') {
-          setSetupMsg('지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 우인 님 승인 후 가능합니다.', true);
+          setSetupMsg('지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 zipfree 승인 후 가능합니다.', true);
           return;
         }
         if (!r.ok) { setSetupMsg('지금은 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.', true); return; }
