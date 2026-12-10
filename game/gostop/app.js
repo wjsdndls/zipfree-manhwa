@@ -61,6 +61,25 @@
     }).join('');
     return `<div class="capture-bar" data-player="${p}" role="button" tabindex="0" title="${owner} 먹은 패 ${game.captured[p].length}장 · 눌러서 크게 보기" aria-label="${owner} 먹은 패 ${game.captured[p].length}장 · 누르면 크게 봅니다"><div class="cap-head"><span class="bar-title">${owner} 먹은 패<b class="bar-total">${game.captured[p].length}장</b></span><button type="button" class="bar-zoom" data-player="${p}" aria-label="${owner} 먹은 패 크게 보기">크게 보기</button></div><div class="cap-groups">${groups}</div></div>`;
   }
+  function fitCaptureBars(){
+    if(window.innerWidth<700)return;
+    document.querySelectorAll('.capture-bar .cap-groups').forEach(groups=>{
+      const items=[...groups.children].filter(n=>n.classList.contains('cap-group'));
+      if(items.length<2)return;
+      groups.style.removeProperty('--pile-overlap');
+      const card=groups.querySelector('.cap-strip .pile-face');
+      const cardW=card?card.getBoundingClientRect().width:20;
+      const maxOverlap=Math.max(6,Math.round(cardW-6));
+      const rows=()=>new Set(items.map(n=>Math.round(n.getBoundingClientRect().top))).size;
+      let guard=0;
+      while(rows()>1&&guard<10){
+        const current=parseFloat(getComputedStyle(groups).getPropertyValue('--pile-overlap'))||10;
+        if(current>=maxOverlap)break;
+        groups.style.setProperty('--pile-overlap',Math.min(maxOverlap,current+2)+'px');
+        guard++;
+      }
+    });
+  }
   function prepareDeal(){
     if(dealShown)return;
     const untouched=game.turnCount===0&&!game.lastPlayed&&!game.pending&&!game.shakes.some(Boolean);
@@ -292,6 +311,7 @@
     $('gameLog').innerHTML=game.logs.slice(-12).reverse().map(s=>`<li>${escape(s)}</li>`).join('');
     renderDeal();
     renderTurnReplay();
+    fitCaptureBars();
     }finally{game=logicalGame;}
   }
   function settle(){

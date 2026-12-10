@@ -34,10 +34,10 @@
 /* 먹은 패 전부 보기 — 광·열끗·띠·피 종류별 겹침 스트립 (숫자만이 아니라 실제 카드가 전부 보인다) */
 .capture-bar{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .cap-head{display:none}
-.cap-groups{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;flex:1 1 auto;min-width:0}
+.cap-groups{--pile-overlap:12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;flex:1 1 auto;min-width:0}
 .cap-groups::before{content:'먹은 패';font-size:9px;color:#aac3a3;white-space:nowrap;flex:none;letter-spacing:.2px;margin-right:2px}
 .cap-groups:not(:has(.cap-group:not(.empty)))::after{content:'아직 없음';font-size:9px;color:#b2c6a780;white-space:nowrap}
-.cap-group{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.cap-group{display:inline-flex;align-items:center;gap:4px;min-width:0;flex:0 0 auto}
 .cap-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border:1px solid #c6d9b72c;border-radius:4px;background:#102e2238;color:#dbe7cf;font-size:10px;line-height:1.6;white-space:nowrap;flex:none}
 .cap-tag b{color:#f3d999;font-size:10px;font-weight:700;margin:0}
 .cap-tag i{display:block;width:6px;height:6px;border-radius:50%;background:#c5ab58;flex:none}
@@ -46,14 +46,15 @@
 .cap-group[data-type="pi"] .cap-tag i{background:#7d9a69}
 .cap-group.empty .cap-tag{opacity:.5}
 .cap-strip{display:inline-flex;align-items:center;min-width:0}
-.cap-strip .pile-face{width:23px;height:35px;margin-left:-12px;border:1px solid #0d2c2055;border-radius:3px;background:#f3efd856}
+.cap-strip .pile-face{flex:0 0 auto;width:23px;height:35px;margin-left:calc(-1 * var(--pile-overlap,12px));border:1px solid #0d2c2055;border-radius:3px;background:#f3efd856}
 .cap-strip .pile-face:first-child{margin-left:0}
 .cap-strip .pile-face:hover{position:relative;z-index:3;transform:translateY(-3px)}
 
 .my-captured .bar-title{font-size:12px}
 .my-captured .cap-tag{font-size:11px;padding:2px 7px}
 .my-captured .cap-tag b{font-size:11px}
-.my-captured .cap-strip .pile-face{width:28px;height:42px;margin-left:-14px}
+.my-captured .cap-groups{--pile-overlap:14px}
+.my-captured .cap-strip .pile-face{width:28px;height:42px}
 @media(max-width:580px){
   .cap-head{margin-bottom:4px}
   .bar-title{font-size:9px}

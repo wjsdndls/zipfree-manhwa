@@ -273,10 +273,15 @@ h1{font-size:19px;letter-spacing:-1px;margin-top:2px}
 
 /* 1280×800 같은 노트북에서 게임판·버튼까지 한 화면에 들어오게 조금 더 조인다 */
 @media (min-width: 941px) and (max-width: 1330px) {
-  .table { padding: 10px 16px 8px; }
-  .hand { min-height: 112px; padding-top: 12px; }
-  .my-captured { margin-top: 12px; }
-  .table-footer { margin-top: 12px; }
-  .center-play { min-height: 200px; }
-  .field { min-height: 160px; }
+  .layout { padding: 18px 24px 16px; gap: 18px; grid-template-columns: minmax(560px, 1fr) 282px; }
+  .table { padding: 9px 15px 7px; }
+  .hand { min-height: 104px; padding-top: 10px; }
+  .my-captured { margin-top: 10px; }
+  .table-footer { margin-top: 10px; }
+  .center-play { min-height: 176px; }
+  .field { min-height: 130px; }
+  .deck-side { width: 104px; }
+  .replay-face { height: 52px; }
+  .replay-face img { width: 35px; height: 52px; }
+  .room-bar { margin-bottom: 12px; }
 }

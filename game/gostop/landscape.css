@@ -59,13 +59,13 @@
   .bar-title { font-size: 8px; }
   .bar-title .bar-total { font-size: 8px; margin-left: 3px; }
   .bar-zoom { font-size: 7.5px; padding: 1px 5px; border-radius: 4px; }
-  .cap-groups { gap: 2px 7px; }
+  .cap-groups { gap: 2px 7px; --pile-overlap: 8px; }
   .cap-group { gap: 2px; }
   .cap-group.empty { display: none; }
   .cap-tag { font-size: 8px; padding: 0 4px; gap: 3px; line-height: 1.5; }
   .cap-tag b { font-size: 8.5px; }
   .cap-tag i { width: 5px; height: 5px; }
-  .cap-strip .pile-face { width: 20px; height: 30px; margin-left: -8px; border-radius: 2px; }
+  .cap-strip .pile-face { width: 20px; height: 30px; border-radius: 2px; }
 
   /* ---------- 가운데: 더미·뒤집은 패 + 바닥패 ---------- */
   .center-play { flex: 1 1 auto; min-height: 0; gap: 8px; padding: 2px 2px 0; align-items: stretch; }
@@ -121,8 +121,8 @@
   .my-captured { order: 2; flex: 1 1 260px; margin-top: 0; padding: 0; min-height: 0; gap: 4px; justify-content: flex-end; }
   .my-captured .capture-bar { flex: 1 1 auto; margin-top: 0; padding: 2px 5px 3px; }
   .my-captured .cap-groups::before { content: '내가 먹은 패'; }
-  .my-captured .cap-groups { gap: 2px 10px; }
-  .my-captured .cap-strip .pile-face { width: 22px; height: 33px; margin-left: -8px; }
+  .my-captured .cap-groups { gap: 2px 10px; --pile-overlap: 8px; }
+  .my-captured .cap-strip .pile-face { width: 22px; height: 33px; }
   .my-captured .sake-toggle, .my-captured > button { font-size: 8px; padding: 3px 6px; }
 
   /* ---------- 패 나누기 ---------- */
@@ -165,14 +165,14 @@
   .avatar { width: 17px; height: 17px; font-size: 8.5px; }
   .player-head .score strong { font-size: 13px; }
   .capture-bar { padding: 1px 4px; }
-  .cap-strip .pile-face { width: 18px; height: 27px; margin-left: -8px; }
+  .cap-strip .pile-face { width: 18px; height: 27px; }
   .cap-tag { font-size: 7.5px; padding: 0 3px; }
   .cap-tag b { font-size: 8px; }
   .bar-title, .bar-title .bar-total { font-size: 7.5px; }
   .bar-zoom { font-size: 7px; padding: 0 4px; }
   .turn-banner { font-size: 9.5px; margin-top: 1px; padding-top: 2px; }
   .my-zone { padding-top: 2px; }
-  .my-captured .cap-strip .pile-face { width: 19px; height: 28px; margin-left: -8px; }
+  .my-captured .cap-strip .pile-face { width: 19px; height: 28px; }
   .hand { padding-bottom: 11px; }
   .hand .card { height: 54px; max-width: 36px; }
   .hand-month { font-size: 7px; bottom: -11px; line-height: 10px; }
