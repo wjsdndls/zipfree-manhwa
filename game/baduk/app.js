@@ -474,7 +474,7 @@
       reason: v.result.reason,
       margin: v.result.margin || 0,
       moves: v.moveNumber || 0,
-      dedupeKey: 'r' + S.room.code + '-' + (v.round || 1)
+      dedupeKey: 'r' + S.room.code + '-' + (v.round || 1) + '-' + new Date().toISOString().slice(0, 10)
     });
   }
 
