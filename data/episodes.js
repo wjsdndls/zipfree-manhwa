@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-11T04:39:12.593Z",
+  "updated": "2026-12-11T07:00:20.789Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -333,6 +333,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "7jDN4u5vbgs",
+      "work": "골목길 명탐정",
+      "hook": "골목길 명탐정 나가신다",
+      "title": "'골목길 명탐정' | 윤보라 | 골목길 명탐정 나가신다 #shorts #윤보라",
+      "published": "2026-12-11T06:00:23+00:00"
+    },
     {
       "id": "Kff4Jgm-cA0",
       "work": "별똥별 원정대",
