@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-11T07:00:20.789Z",
+  "updated": "2026-12-11T10:00:09.619Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -333,6 +333,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "MUHsiU1BFoY",
+      "work": "골목길 명탐정",
+      "hook": "숨은 비밀 보인다네, 동그라미 별을 따라",
+      "title": "'골목길 명탐정' | 윤보라 | 숨은 비밀 보인다네, 동그라미 별을 따라 #shorts #윤보라",
+      "published": "2026-12-11T09:00:07+00:00"
+    },
     {
       "id": "7jDN4u5vbgs",
       "work": "골목길 명탐정",
