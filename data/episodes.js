@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-10T10:00:26.443Z",
+  "updated": "2026-12-11T04:39:12.593Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -12,6 +12,26 @@ window.MH_DATA = {
     "shorts": "PLaZfE3ETOxh0"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "골목길 명탐정",
+      "singer": "윤보라",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/esuR-zzrf4I/maxresdefault.jpg",
+      "yt": "esuR-zzrf4I",
+      "dur": "4:24",
+      "release": "2026.12.11",
+      "published": "2026-12-11T03:00:37+00:00",
+      "note": "동그라미 별을 따라, 1980년대 골목길의 작은 비밀",
+      "src": "유튜브 공개 영상 — 2026.12.11",
+      "desc": "1980년대 어느 가을 저녁, 비가 갠 서울의 좁은 골목. 주인 아저씨가 친한 손님에게만 몰래 꺼내주던 만화책. 그 만화에, 주제가가 있었다면.",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "explain",
