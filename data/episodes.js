@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-11T10:00:09.619Z",
+  "updated": "2026-12-11T14:00:21.665Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -333,6 +333,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "lqLnGWSoIxE",
+      "work": "골목길 명탐정",
+      "hook": "찾아낸 건 작은 행복",
+      "title": "'골목길 명탐정' | 윤보라 | 찾아낸 건 작은 행복 #shorts #윤보라",
+      "published": "2026-12-11T13:00:38+00:00"
+    },
     {
       "id": "MUHsiU1BFoY",
       "work": "골목길 명탐정",
