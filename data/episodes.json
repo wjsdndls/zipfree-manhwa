@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-12T09:00:10.272Z",
+  "updated": "2026-12-12T11:00:24.946Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -350,6 +350,13 @@
     }
   ],
   "shorts": [
+    {
+      "id": "ZNS285SQukk",
+      "work": "파도야 덤벼라",
+      "hook": "저 등대 앞에 깃발 꽂고 셋이 손을 높이 든다",
+      "title": "'파도야 덤벼라' | 강철호 | 저 등대 앞에 깃발 꽂고 셋이 손을 높이 든다 #shorts #강철호",
+      "published": "2026-12-12T09:00:13+00:00"
+    },
     {
       "id": "Xj49LcsCKwc",
       "work": "'얇은 벽 303호' 3화",
