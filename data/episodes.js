@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-11T14:00:21.665Z",
+  "updated": "2026-12-12T09:00:10.272Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -12,6 +12,26 @@ window.MH_DATA = {
     "shorts": "PLaZfE3ETOxh0"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "파도야 덤벼라",
+      "singer": "강철호",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/x9_Emg6nNi0/maxresdefault.jpg",
+      "yt": "x9_Emg6nNi0",
+      "dur": "5:19",
+      "release": "2026.12.12",
+      "published": "2026-12-12T03:00:14+00:00",
+      "note": "빨간 돛 나룻배 타고 등대섬까지! 단오날 바다 모험 추억의 만화 주제가",
+      "src": "유튜브 공개 영상 — 2026.12.12",
+      "desc": "파도야 덤벼라, 어기여차! 빨간 돛 펼치고 등대섬까지 간다!",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "song",
@@ -333,6 +353,20 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "Xj49LcsCKwc",
+      "work": "'얇은 벽 303호' 3화",
+      "hook": "밤마다 304호에서 들리는 \"다리가 안 올라가…\"",
+      "title": "'얇은 벽 303호' 3화 | 오여사의 수사 일지 | 밤마다 304호에서 들리는 \"다리가 안 올라가…\"",
+      "published": "2026-12-12T09:00:06+00:00"
+    },
+    {
+      "id": "GC8n2ejLnBE",
+      "work": "파도야 덤벼라",
+      "hook": "빨간 돛 펼치고 등대섬까지, 어기여차!",
+      "title": "'파도야 덤벼라' | 강철호 | 빨간 돛 펼치고 등대섬까지, 어기여차! #shorts #강철호",
+      "published": "2026-12-12T06:00:24+00:00"
+    },
     {
       "id": "lqLnGWSoIxE",
       "work": "골목길 명탐정",
