@@ -21,7 +21,6 @@
     myColor: 1,
     colorPick: 'black',
     level: 'pro',
-    passcode: '',
     nickname: store.get('nick', ''),
     previewMode: store.get('preview', matchMedia('(pointer:coarse)').matches),
     sound: store.get('sound', true),
@@ -520,7 +519,7 @@
     if (S.sessionTimer) clearInterval(S.sessionTimer);
     S.sessionTimer = setInterval(function () {
       if (S.mode !== 'pc' || !S.sessionId) { clearInterval(S.sessionTimer); S.sessionTimer = null; return; }
-      api('/api/baduk/ai-verify', { passcode: S.passcode, name: S.nickname || '손님', sessionId: S.sessionId }, { timeout: 8000 })
+      api('/api/baduk/ai-verify', { name: S.nickname || '손님', sessionId: S.sessionId }, { timeout: 8000 })
         .then(function (r) { if (r && r.ok && r.sessionId) S.sessionId = r.sessionId; });
     }, 120000);
   }
@@ -745,7 +744,7 @@
   function requestPcMove(tries) {
     tries = tries || 0;
     var moves = R.gtpMoves(S.game);
-    var body = { size: S.size, komi: S.komi, handicap: S.handicap, moves: moves, level: S.level, passcode: S.passcode,
+    var body = { size: S.size, komi: S.komi, handicap: S.handicap, moves: moves, level: S.level,
                  sessionId: S.sessionId || '', name: S.nickname || '손님' };
     return api('/api/baduk/ai-move', body, { timeout: 14000 }).then(function (res) {
       if (res.ok && res.move) return res.move;
@@ -763,10 +762,6 @@
         S.thinking = false; updateHud(); draw();
         openMenu();
         return null;
-      }
-      if (res.error === 'bad_passcode') {
-        setMsg('초대 코드가 맞지 않아요. 다시 확인해 주세요.', true);
-        S.thinking = false; openSetup('pc'); return null;
       }
       if (res.error === 'capacity_full') {
         setMsg('지금 ' + (res.max || 3) + '명이 대국 중입니다. 추가 입장은 zipfree 승인 후 가능합니다.', true);
@@ -1135,7 +1130,6 @@
     closeAll();
     $('setupMode').textContent = mode === 'pc' ? 'AI 고수 (PC)' : mode === 'local' ? '연습 AI' : '친구와 대전';
     $('setupTitle').textContent = mode === 'online' ? '방을 만들거나 들어가세요' : '판을 골라 주세요';
-    $('passcodeField').hidden = mode !== 'pc';
     $('nickField').hidden = false;
     $('roomField').hidden = mode !== 'online';
     $('levelField').hidden = mode === 'online';
@@ -1146,17 +1140,9 @@
     $('handicapField').hidden = mode !== 'online' ? false : false;
     $('startBtn').textContent = mode === 'online' ? '방 만들기' : '시작하기';
     if (mode === 'pc') {
+      // 초대 코드는 더 묻지 않는다 — 잠금 상태만 안내
       api('/api/baduk/ai-config', null, { timeout: 8000 }).then(function (r) {
-        var pf = $('passcodeField');
-        var inp = $('passcodeInput');
-        if (r.passcodeSet) {
-          pf.hidden = false;
-          inp.placeholder = '호스트에게 받은 초대 코드';
-          inp.value = S.passcode || '';
-        } else {
-          pf.hidden = true;
-        }
-        if (r.locked) setSetupMsg('지금은 잠금 상태입니다. 호스트 승인 후 이용할 수 있어요.', true);
+        if (r && r.locked) setSetupMsg('지금은 잠금 상태입니다. 호스트 승인 후 이용할 수 있어요.', true);
         else setSetupMsg('');
       });
     }
@@ -1313,17 +1299,9 @@
       createRoom(); return;
     }
     if (S.mode === 'pc') {
-      var code = ($('passcodeInput').value || '').trim();
-      if (!$('passcodeField').hidden && !code) {
-        setSetupMsg('초대 코드를 입력해 주세요.', true);
-        $('passcodeInput').focus();
-        return;
-      }
-      S.passcode = code;
-      setSetupMsg('초대 코드와 AI 고수 연결을 확인하는 중…');
-      api('/api/baduk/ai-verify', { passcode: code, name: S.nickname || '손님', sessionId: S.sessionId || '' }, { timeout: 8000 }).then(function (r) {
+      setSetupMsg('AI 고수 연결을 확인하는 중…');
+      api('/api/baduk/ai-verify', { name: S.nickname || '손님', sessionId: S.sessionId || '' }, { timeout: 8000 }).then(function (r) {
         if (r.locked) { setSetupMsg('현재 PC AI 고수는 호스트 승인 대기 중입니다 (잠금 상태)', true); return; }
-        if (r.error === 'bad_passcode') { setSetupMsg('초대 코드가 맞지 않아요. 다시 확인해 주세요.', true); $('passcodeInput').focus(); return; }
         if (r.error === 'capacity_full') {
           setSetupMsg('지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 zipfree 승인 후 가능합니다.', true);
           return;
@@ -1362,7 +1340,7 @@
     if (S.mode === 'online') { sendAction({ type: 'rematch' }); closeAll(); return; }
     if (S.mode === 'pc') {
       // 기권·계가로 자리를 반환했으니 재대국 전에 다시 확인한다 (정원이 차면 메뉴로)
-      api('/api/baduk/ai-verify', { passcode: S.passcode, name: S.nickname || '손님', sessionId: '' }, { timeout: 8000 }).then(function (r) {
+      api('/api/baduk/ai-verify', { name: S.nickname || '손님', sessionId: '' }, { timeout: 8000 }).then(function (r) {
         if (r && r.ok && r.sessionId) {
           S.sessionId = r.sessionId;
           startSessionTimer();

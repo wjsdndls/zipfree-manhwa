@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C10">
 <title>만화방 바둑 · 추억의 만화방</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.22-baduk">
+<link rel="stylesheet" href="style.css?v=1.23-baduk">
 </head>
 <body>
 <header class="topbar">
@@ -88,7 +88,7 @@
       <button id="resumeBtn" type="button" class="ghost">지난 친구 대전 이어하기 <b id="resumeCode"></b></button>
     </div>
     <div class="sheet-actions" style="margin-top:8px"><button id="menuRecordsBtn" type="button" class="ghost">대국 기록 보기</button></div>
-    <p class="sheet-note" id="menuNote">AI 고수는 zipfree 승인 후 열립니다.</p>
+    <p class="sheet-note" id="menuNote">AI 고수(PC)는 초대 코드 없이 바로 시작할 수 있어요.</p>
   </div>
 </dialog>
 
@@ -100,7 +100,6 @@
     <div class="field" id="colorField"><span class="flabel">내 돌</span><div class="seg" id="colorSeg"><button data-color="black" class="on">흑</button><button data-color="white">백</button><button data-color="random">랜덤</button></div></div>
     <div class="field" id="handicapField"><span class="flabel">접바둑</span><div class="seg wrap" id="handicapSeg"><button data-h="0" class="on">없음</button><button data-h="2">2점</button><button data-h="3">3점</button><button data-h="4">4점</button><button data-h="5">5점</button><button data-h="6">6점</button><button data-h="7">7점</button><button data-h="8">8점</button><button data-h="9">9점</button></div></div>
     <div class="field" id="levelField"><span class="flabel">AI 강도</span><div class="seg" id="levelSeg"><button data-level="pro" class="on">고수 9단급</button><button data-level="mid">중수</button><button data-level="easy">입문</button></div></div>
-    <div class="field" id="passcodeField" hidden><span class="flabel">초대 코드</span><input id="passcodeInput" inputmode="numeric" maxlength="12" placeholder="호스트에게 받은 코드"></div>
     <div class="field" id="nickField" hidden><span class="flabel">닉네임</span><input id="nickInput" maxlength="12" placeholder="예: zipfree" autocomplete="nickname"></div>
     <div class="field"><label class="check"><input type="checkbox" id="previewChk"> 두 번 눌러 착수 (첫 번째 누름은 미리보기)</label></div>
     <div class="field" id="roomField" hidden><span class="flabel">방 코드로 들어가기</span><div class="join-row"><input id="roomCodeInput" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="방 코드 4자리"><button type="button" id="joinBtn" class="ghost">들어가기</button></div></div>
@@ -168,8 +167,8 @@
   </div>
 </dialog>
 
-<script src="rules.js?v=1.22-baduk"></script>
-<script src="app.js?v=1.22-baduk"></script>
+<script src="rules.js?v=1.23-baduk"></script>
+<script src="app.js?v=1.23-baduk"></script>
 <script src="../bgm.js?v=1" defer></script>
 </body>
 </html>
