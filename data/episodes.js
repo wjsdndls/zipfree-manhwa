@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-12T11:00:24.946Z",
+  "updated": "2026-12-12T14:00:28.031Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -353,6 +353,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "8kRwG6yrEe8",
+      "work": "파도야 덤벼라",
+      "hook": "일등 아니어도 좋아라, 처음 건넌 바다",
+      "title": "'파도야 덤벼라' | 강철호 | 일등 아니어도 좋아라, 처음 건넌 바다 #shorts #강철호",
+      "published": "2026-12-12T13:00:04+00:00"
+    },
     {
       "id": "ZNS285SQukk",
       "work": "파도야 덤벼라",
