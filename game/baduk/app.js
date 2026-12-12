@@ -1246,7 +1246,7 @@
         $('menuNote').textContent = '지금 ' + (r.max || 3) + '명이 대국 중입니다. 추가 입장은 zipfree 승인 후 가능합니다.';
         $('menuNote').className = 'sheet-note bad';
       } else {
-        $('menuNote').textContent = 'AI 고수는 zipfree 승인 후 열립니다.';
+        $('menuNote').textContent = 'AI 고수(PC)는 초대 코드 없이 바로 시작할 수 있어요.';
         $('menuNote').className = 'sheet-note';
       }
       openSetup('pc');
