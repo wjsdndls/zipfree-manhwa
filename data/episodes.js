@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-13T10:00:54.902Z",
+  "updated": "2026-12-13T14:00:19.307Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -393,6 +393,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "rO4QRHTB21s",
+      "work": "무쇠주먹 꼬마장사",
+      "hook": "모래판 위에 웃음 꽃피네",
+      "title": "'무쇠주먹 꼬마장사' | 강철호 | 모래판 위에 웃음 꽃피네 #shorts #강철호",
+      "published": "2026-12-13T13:00:15+00:00"
+    },
     {
       "id": "iVOVw_9GOp8",
       "work": "무쇠주먹 꼬마장사",
