@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-13T04:00:09.474Z",
+  "updated": "2026-12-13T06:00:32.176Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -373,6 +373,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "MqAk_gZZ2gc",
+      "work": "무쇠주먹 꼬마장사",
+      "hook": "무쇠주먹 꼬마장사, 얼쑤",
+      "title": "'무쇠주먹 꼬마장사' | 강철호 | 무쇠주먹 꼬마장사, 얼쑤 #shorts #강철호",
+      "published": "2026-12-13T06:00:27+00:00"
+    },
     {
       "id": "8kRwG6yrEe8",
       "work": "파도야 덤벼라",
