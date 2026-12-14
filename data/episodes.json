@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-14T01:46:01.928Z",
+  "updated": "2026-12-14T04:00:06.360Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -324,6 +324,29 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제2화",
+      "cat": "adult",
+      "adult": true,
+      "mark": "극장",
+      "markSub": "심야",
+      "singer": "만 19세 이상",
+      "series": "희망극장 심야 상영",
+      "title": "희망극장 심야 상영",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/uEg0wYp8Rs4/maxresdefault.jpg",
+      "yt": "uEg0wYp8Rs4",
+      "dur": null,
+      "release": "2026.12.14",
+      "published": "2026-12-14T03:00:30+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "희망극장 심야 상영 — 2026.12.14",
+      "desc": "1983년 이월, 눈 그친 새벽의 희망극장. 영사실에서 장 영감이 낡은 과자 상자를 내립니다. 서른 해 동안 가위로 잘라 낸 필름 조각이 가득 든 상자입니다. 그 속에서 달수가 웃고 있는 여자 얼굴이 담긴 조각을 찾아냅니다. 천구백오십칠 년, 검열 때문에 잘려 나간 사 초. 세 사람은 마흔두 조각을 이어 붙여, 새벽 빈 극장에서 한 번 틀어 봅니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube"
+    },
     {
       "no": "제1화",
       "cat": "adult",
