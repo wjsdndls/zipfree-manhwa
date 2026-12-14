@@ -1246,7 +1246,7 @@ function adultCardHTML(e){
   return `
     <div class="adult-shot">${shot}</div>
     <div class="adult-info">
-      <span class="kicker">B급 성인 연재 · ${e.no}</span>
+      <span class="kicker">${e.series || 'B급 성인 연재'} · ${e.no}</span>
       <div class="cmeta">${badge}<span class="cat">${e.note}</span></div>
       <h3>「${cleanTitle(e.title)}」</h3>
       <p>${e.desc}</p>

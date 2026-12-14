@@ -187,25 +187,59 @@ async function durationsFromChannel() {
 }
 
 /* ------------------------------------------------------------------ classify */
+/* 성인 만화방(성인 연재)으로 보내는 표지 — 제목이든 설명이든 이 말이 있으면 성인 연재다.
+   '희망극장 심야 상영'처럼 3분 미만 세로 영상으로 올라오는 화도 쇼츠가 아니라 성인관 본편으로
+   보낸다(예전에는 세로 영상이라는 이유로 쇼츠 줄에 섞였다).
+   다만 예고·티저는 본편이 아니므로 세로 쇼츠로 올라왔으면 쇼츠 줄에 그대로 둔다. */
+const ADULT_MARK = /(희망\s*극장|성인\s*만화방|고시방|303\s*호|얇은\s*벽)/;
+const ADULT_TEASER = /(예고|티저|trailer|teaser)/i;
+
+const isShortsLike = v =>
+  Boolean(v.inShorts || /\/shorts\//.test(v.link || '') || /#shorts/i.test(v.title || ''));
+
 function classify(v) {
   const t = v.title || '';
-  if (v.inShorts || /\/shorts\//.test(v.link || '') || /#shorts/i.test(t)) return 'shorts';
-  if (/(303호|성인|고시방|얇은\s*벽)/.test(t)) return 'adult';
+  const text = `${t}\n${v.desc || ''}`;
+  const shortsLike = isShortsLike(v);
+  if (ADULT_MARK.test(text) && !(shortsLike && ADULT_TEASER.test(t))) return 'adult';
+  if (shortsLike) return 'shorts';
   if (v.inExplain) return 'explain';
   return 'song';
 }
 
 const ytMax = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
+/* 성인관은 연재가 둘이고 앞으로 더 는다 — 희망극장은 자기 화 번호(1화·2화…)를 그대로 쓴다. */
+const ADULT_SERIES = [
+  { re: /희망\s*극장/, series: '희망극장 심야 상영', mark: '극장', markSub: '심야' },
+  { re: /(303\s*호|얇은\s*벽|고시방|성인\s*만화방)/, series: 'B급 성인 연재', mark: '303', markSub: '새 화' },
+];
+
+function adultSeriesOf(v) {
+  const text = `${v.title || ''}\n${v.desc || ''}`;
+  return ADULT_SERIES.find(s => s.re.test(text)) || ADULT_SERIES[1];
+}
+
+/* "'희망극장 심야 상영' 2화 | …" → 제2화. 화 번호가 없으면 그 시리즈의 다음 번호를 쓴다. */
+function adultNoOf(v, series, adultEps) {
+  const m = String(v.title || '').match(/(\d+)\s*화/);
+  if (m) return `제${Number(m[1])}화`;
+  const used = adultEps
+    .filter(e => (e.series || '') === series)
+    .map(e => Number(String(e.no || '').replace(/[^0-9]/g, '')) || 0);
+  return `제${(used.length ? Math.max(...used) : 0) + 1}화`;
+}
+
 function makeLongEntry(v, kind, dur) {
   const { name, singer, tagline } = splitTitle(v.title);
   const release = kstDate(v.published);
   const cat = kind === 'adult' ? 'adult' : kind;
+  const adultPick = cat === 'adult' ? adultSeriesOf(v) : null;
   return {
     no: '',
     cat,
-    ...(cat === 'adult' ? { adult: true, mark: '303', markSub: '새 화', singer: '만 19세 이상' } : {}),
-    series: cat === 'explain' ? EXP : cat === 'adult' ? 'B급 성인 연재' : SONG,
+    ...(adultPick ? { adult: true, mark: adultPick.mark, markSub: adultPick.markSub, singer: '만 19세 이상' } : {}),
+    series: cat === 'explain' ? EXP : adultPick ? adultPick.series : SONG,
     title: name || stripTags(v.title),
     singer: cat === 'adult' ? '만 19세 이상' : singer,
     status: 'live',
@@ -217,7 +251,7 @@ function makeLongEntry(v, kind, dur) {
     release: release || '',
     published: v.published,
     note: (cat === 'adult' ? '만화 컷 · 대사 보이스 · 효과음' : (tagline || v.desc.split('\n')[0] || '')).slice(0, 80),
-    src: (cat === 'adult' ? 'B급 성인 연재 — ' : '유튜브 공개 영상 — ') + (release || ''),
+    src: (adultPick ? `${adultPick.series} — ` : '유튜브 공개 영상 — ') + (release || ''),
     desc: firstParagraph(v.desc) || tagline || '',
     lyrics: cat === 'adult' ? '만화 컷 · 대사 보이스 · 효과음' : '',
     source: 'youtube',
@@ -247,6 +281,41 @@ function merge(data, videos, durations) {
   const pruned = before - (data.eps.length + data.adultEps.length);
   if (pruned) changes.push(`정리: 공개 예정·제작 중 카드 ${pruned}건 제거`);
 
+  // 0-b) 표지가 성인 연재인데 주제가·쇼츠로 잘못 들어간 편을 제자리(성인 만화방)로 돌린다.
+  //      손으로 쓴 항목(source: "manual")과 예고·티저 쇼츠는 건드리지 않는다.
+  const movedEps = [];
+  for (const e of data.eps) {
+    if (e.source === 'manual' || e.adult) { movedEps.push(e); continue; }
+    if (!ADULT_MARK.test(`${e.title || ''}\n${e.desc || ''}`)) { movedEps.push(e); continue; }
+    const pick = adultSeriesOf(e);
+    const moved = {
+      ...e,
+      cat: 'adult',
+      adult: true,
+      series: pick.series,
+      mark: pick.mark,
+      markSub: pick.markSub,
+      singer: '만 19세 이상',
+      src: `${pick.series} — ${e.release || ''}`,
+    };
+    moved.no = adultNoOf(e, pick.series, data.adultEps);
+    data.adultEps.push(moved);
+    changes.push(`성인으로 바로잡음: ${e.yt} 「${e.title}」`);
+  }
+  data.eps = movedEps;
+
+  const keptShorts = [];
+  for (const s of data.shorts) {
+    const v = videos.get(s.id);
+    const text = `${s.title || ''} ${s.work || ''}`;
+    if (!v || ADULT_TEASER.test(s.title || '') || !ADULT_MARK.test(text)) { keptShorts.push(s); continue; }
+    const entry = makeLongEntry(v, 'adult', durations.get(v.id));
+    entry.no = adultNoOf(v, entry.series, data.adultEps);
+    data.adultEps.push(entry);
+    changes.push(`성인으로 바로잡음(쇼츠에서): ${v.id} 「${entry.title}」`);
+  }
+  data.shorts = keptShorts;
+
   // 1) 처음 보는 영상 추가
   const fresh = [...videos.values()].filter(v => !known.has(v.id));
   const added = { song: 0, explain: 0, adult: 0, shorts: 0 };
@@ -260,7 +329,7 @@ function merge(data, videos, durations) {
     }
     const entry = makeLongEntry(v, kind, durations.get(v.id));
     if (kind === 'adult') {
-      entry.no = `제${data.adultEps.length + 1}화`;
+      entry.no = adultNoOf(v, entry.series, data.adultEps);
       data.adultEps.push(entry);
       added.adult++;
     } else {

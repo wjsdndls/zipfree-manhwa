@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-13T14:00:19.307Z",
+  "updated": "2026-12-14T01:46:01.928Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -12,26 +12,6 @@ window.MH_DATA = {
     "shorts": "PLaZfE3ETOxh0"
   },
   "eps": [
-    {
-      "no": "",
-      "cat": "song",
-      "series": "7080 만화 주제가",
-      "title": "희망극장 심야 상영",
-      "singer": "동시상영 두 편, 오백 원",
-      "status": "live",
-      "st": "공개 중",
-      "img": null,
-      "thumb": "https://i.ytimg.com/vi/JCtAyA80ATk/maxresdefault.jpg",
-      "yt": "JCtAyA80ATk",
-      "dur": "3:08",
-      "release": "2026.12.13",
-      "published": "2026-12-13T09:00:12+00:00",
-      "note": "폐관 전 마지막 밤, 필름 릴이 뒤바뀌자 로맨스가 전쟁영화가 됐다",
-      "src": "유튜브 공개 영상 — 2026.12.13",
-      "desc": "1983년 겨울, 충청도 어느 읍내. 석 달 뒤 문을 닫는 희망극장의 마지막 심야 동시상영 밤입니다. 달수가 쏟은 페인트 한 방울에 필름통 번호가 뭉개지고, 상영 중 로맨스 영화가 갑자기 전쟁영화로 바뀝니다. 영감은 멈출 수 없어 그냥 돌립니다. 그런데 객석 반응이 이상합니다.",
-      "lyrics": "",
-      "source": "youtube"
-    },
     {
       "no": "",
       "cat": "song",
@@ -348,6 +328,52 @@ window.MH_DATA = {
   ],
   "adultEps": [
     {
+      "no": "제1화",
+      "cat": "adult",
+      "adult": true,
+      "series": "희망극장 심야 상영",
+      "title": "희망극장 심야 상영",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/JCtAyA80ATk/maxresdefault.jpg",
+      "yt": "JCtAyA80ATk",
+      "dur": "3:08",
+      "release": "2026.12.13",
+      "published": "2026-12-13T09:00:12+00:00",
+      "singer": "만 19세 이상",
+      "mark": "극장",
+      "markSub": "심야",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "희망극장 심야 상영 · 제1화 — 폐관 전 마지막 심야 동시상영",
+      "desc": "1983년 겨울, 충청도 어느 읍내. 석 달 뒤 문을 닫는 희망극장의 마지막 심야 동시상영 밤입니다. 달수가 쏟은 페인트 한 방울에 필름통 번호가 뭉개지고, 상영 중 로맨스 영화가 갑자기 전쟁영화로 바뀝니다. 영감은 멈출 수 없어 그냥 돌립니다. 그런데 객석 반응이 이상합니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "manual"
+    },
+    {
+      "no": "제3화",
+      "cat": "adult",
+      "adult": true,
+      "mark": "303",
+      "markSub": "새 화",
+      "singer": "만 19세 이상",
+      "series": "B급 성인 연재",
+      "title": "얇은 벽 303호",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/Xj49LcsCKwc/maxresdefault.jpg",
+      "yt": "Xj49LcsCKwc",
+      "dur": null,
+      "release": "2026.12.12",
+      "published": "2026-12-12T09:00:06+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "B급 성인 연재 — 2026.12.12",
+      "desc": "밤 11시, 고시원 총무실. 오여사가 돋보기를 고쳐 쓰고 새 수첩을 펼칩니다. 사건명: 303호 쿵쾅 사건.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube"
+    },
+    {
       "no": "제2화",
       "cat": "adult",
       "adult": true,
@@ -427,13 +453,6 @@ window.MH_DATA = {
       "hook": "저 등대 앞에 깃발 꽂고 셋이 손을 높이 든다",
       "title": "'파도야 덤벼라' | 강철호 | 저 등대 앞에 깃발 꽂고 셋이 손을 높이 든다 #shorts #강철호",
       "published": "2026-12-12T09:00:13+00:00"
-    },
-    {
-      "id": "Xj49LcsCKwc",
-      "work": "'얇은 벽 303호' 3화",
-      "hook": "밤마다 304호에서 들리는 \"다리가 안 올라가…\"",
-      "title": "'얇은 벽 303호' 3화 | 오여사의 수사 일지 | 밤마다 304호에서 들리는 \"다리가 안 올라가…\"",
-      "published": "2026-12-12T09:00:06+00:00"
     },
     {
       "id": "GC8n2ejLnBE",
