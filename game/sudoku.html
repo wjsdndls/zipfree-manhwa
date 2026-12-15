@@ -31,10 +31,10 @@ body{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;backgro
  font-family:"Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;
  gap:5px;padding:6px 8px 8px;user-select:none}
 /* ===== 상단 바 ===== */
-.topbar{width:var(--s);display:flex;align-items:center;gap:6px;min-height:26px}
+.topbar{width:var(--s);display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:26px;margin:0}
 .topbar a{color:var(--mut);font-size:13px;text-decoration:none;white-space:nowrap}
-.topbar .ttl{flex:1;text-align:center;font-size:15px;font-weight:800;color:var(--acc);letter-spacing:.5px}
-.topbar .ttl small{font-weight:500;color:var(--mut);font-size:11px;margin-left:4px}
+.topbar .ttl{flex:0 0 auto;font-size:15px;font-weight:800;color:var(--acc);letter-spacing:.5px;white-space:nowrap}
+.topbar #thb{font-size:13px;padding:5px 9px;white-space:nowrap}
 /* ===== 공통 버튼 ===== */
 button,select{font:inherit;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--tx);cursor:pointer}
 button.p{background:var(--acc);color:var(--accTx);border-color:var(--acc);font-weight:700}
@@ -159,11 +159,11 @@ try{
 }catch(e){document.documentElement.dataset.theme='white'}
 </script>
 </head><body>
-<div class="topbar">
+<header class="top topbar">
  <a href="./">← 게임방</a>
- <span class="ttl">만화방 스도쿠<small>게임방</small></span>
- <button id="thb">🎨 색상</button>
-</div>
+ <span class="ttl">만화방 스도쿠</span>
+ <button id="thb" title="바탕 · 글자색 고르기">🎨 색상</button>
+</header>
 <div class="ctrls">
  <select id="lv"><option value="easy">쉬움</option><option value="mid" selected>보통</option><option value="hard">어려움</option></select>
  <button class="p" id="nw">새 판</button>
