@@ -375,6 +375,7 @@ $('nt').onclick=()=>{noteMode=!noteMode;draw()};
 $('er').onclick=()=>{if(!G||G.done||sel<0||G.puz[sel])return;hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.cur[sel]=0;G.notes[sel]=0;if(ONL){draw();ONL.cell(sel,0)}else{save();draw()}};
 $('hn').onclick=()=>{if(ONL){say('대결에서는 힌트를 쓸 수 없어요.');return}if(!G||G.done)return;if(sel<0){say('힌트를 받을 칸을 먼저 누르세요.');return}if(G.puz[sel]||G.cur[sel]===G.sol[sel]){say('이 칸은 이미 맞아요.');return}
  if(G.hint<=0){say('힌트를 다 썼어요.');return}hist.push({cur:G.cur.slice(),notes:G.notes.slice(),mist:G.mist});G.hint--;G.cur[sel]=G.sol[sel];G.notes[sel]=0;say('정답을 채웠어요.');save();draw();check()};
+$('ck').onclick=()=>{showErr=!showErr;draw()};
 $('bg').onclick=()=>{big=!big;draw()};
 $('un').onclick=()=>{if(ONL){say('대결 중에는 되돌리기를 쓸 수 없어요.');return}const h=hist.pop();if(!h||!G||G.done)return;G.cur=h.cur;G.notes=h.notes;G.mist=h.mist;save();draw()};
 $('rs').onclick=()=>{if(ONL){say('대결 중에는 처음부터 다시 할 수 없어요.');return}if(!G)return;if(!confirm('처음부터 다시 할까요?'))return;G.cur=G.puz.slice();G.notes=Array(81).fill(0);G.mist=0;G.hint=3;G.t0=Date.now();G.el=0;G.done=false;hist=[];save();draw()};
