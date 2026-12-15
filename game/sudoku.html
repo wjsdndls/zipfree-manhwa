@@ -47,10 +47,10 @@ button.on{background:var(--acc);color:var(--accTx);border-color:var(--acc)}
 .info b{color:var(--tx);font-weight:700}
 /* ===== 판 ===== */
 #bwrap{width:100%;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
-#board{display:grid;grid-template-columns:repeat(9,1fr);width:var(--s);height:var(--s);
+#board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);width:var(--s);height:var(--s);
  border:3px solid var(--thick);background:var(--card);border-radius:2px;overflow:hidden}
 .c{display:flex;align-items:center;justify-content:center;position:relative;border:1px solid var(--line);
- font-size:min(calc(var(--s)/12.5),40px);color:var(--usr);cursor:pointer;font-weight:600;
+ font-size:min(calc(var(--s)/12.5),40px);line-height:1;color:var(--usr);cursor:pointer;font-weight:600;
  background:var(--card);transition:background .08s}
 .c.g{color:var(--tx);font-weight:800}
 .c.pe{background:var(--peer)}
@@ -62,7 +62,7 @@ button.on{background:var(--acc);color:var(--accTx);border-color:var(--acc)}
 .c.rb{border-bottom:3px solid var(--thick)}
 .c .n{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);font-size:min(calc(var(--s)/40),11px);color:var(--mut);font-weight:400;line-height:1}
 .c .n i{font-style:normal;display:flex;align-items:center;justify-content:center}
-.big .c{font-size:min(calc(var(--s)/9.5),52px)}
+.big .c{font-size:min(calc(var(--s)/10),50px)}
 .big .c .n{font-size:min(calc(var(--s)/30),13px)}
 /* ===== 숫자 패드 (1~9 한 줄 + 남은 개수) ===== */
 #pad{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:var(--s)}
