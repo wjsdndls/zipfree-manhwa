@@ -15,8 +15,19 @@
  *    공개 예정(soon)·제작 중(making) 카드는 쓰지 않는다.
  *  - 긴 영상·성인 연재·쇼츠 모두 최신 공개일 내림차순(가장 최근 공개가 맨 앞)으로 정렬해 저장한다.
  *  - 이미 아는 영상은 다시 넣지 않는다(멱등).
- *  - RSS는 채널 최신 15편만 주므로, 재생목록 피드 3개(주제가·해설·쇼츠)를 함께 읽어
- *    카테고리를 정확히 가른다.
+ *  - RSS는 채널 최신 15편만 주므로, 재생목록 피드 5개(주제가·해설·쇼츠·성인 만화방(시리즈)·(단편))를
+ *    함께 읽어 카테고리를 가른다.
+ *
+ * 분류는 **재생목록이 정한다**(2026-12-15 개편). 제목에 '303호'가 들어갔는지 같은 추측 대신,
+ * 영상이 어느 재생목록에 들어 있는지를 그대로 따른다. 그래서 사용자가 스튜디오에서
+ * 재생목록만 옮기면 다음 동기화에서 홈페이지도 같은 자리로 따라간다.
+ *   ① 성인 만화방(단편) → 성인관 · 단편
+ *   ② 성인 만화방(시리즈) → 성인관 · 시리즈(연재명·화수 유지)
+ *   ③ 희귀만화 시대 해설 → 해설
+ *   ④ 립싱크 쇼츠 → 쇼츠
+ *   ⑤ 7080 만화 주제가 → 주제가
+ *   ⑥ 어느 재생목록에도 없는 영상 → 쇼츠 표시(/shorts/·#shorts)면 쇼츠, 아니면 주제가
+ * ①·②에 든 영상은 3분 미만 세로 영상이어도 쇼츠로 보내지 않는다.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -27,13 +38,17 @@ const JSON_PATH = path.join(ROOT, 'data', 'episodes.json');
 const JS_PATH = path.join(ROOT, 'data', 'episodes.js');
 
 const CHANNEL_ID = 'UCzeNqnL3yfcC_aLL22JwQkw';
+/* 재생목록 ID — 스튜디오에서 이름을 바꿔도 ID는 그대로다(2026-12-15 확인). */
 const PLAYLISTS = {
-  song: 'PLfmESz-vyNE4',
-  explain: 'PLeDBJYcfOM8E',
-  shorts: 'PLaZfE3ETOxh0',
+  song: { id: 'PLfmESz-vyNE4', label: '7080 만화 주제가' },
+  explain: { id: 'PLeDBJYcfOM8E', label: '희귀만화 시대 해설' },
+  shorts: { id: 'PLaZfE3ETOxh0', label: '립싱크 쇼츠' },
+  adultSeries: { id: 'PLNiajIw6McYk', label: '성인 만화방(시리즈)' },
+  adultOne: { id: 'PLBoMqYvq2wek', label: '성인 만화방(단편)' },
 };
 const SONG = '7080 만화 주제가';
 const EXP = '희귀만화 시대 해설';
+const ADULT_LABEL = { series: '성인 만화방(시리즈)', one: '성인 만화방(단편)' };
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
 const args = new Set(process.argv.slice(2));
@@ -134,11 +149,10 @@ async function collectVideos() {
     byId.set(v.id, cur);
   };
   channel.forEach(v => put(v));
-  for (const [name, pl] of Object.entries(PLAYLISTS)) {
-    const flag = name === 'song' ? 'inSong' : name === 'explain' ? 'inExplain' : 'inShorts';
-    const list = await readFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl}`);
-    list.forEach(v => put(v, flag));
-    log(`· ${name} 재생목록 ${list.length}편`);
+  for (const [key, pl] of Object.entries(PLAYLISTS)) {
+    const list = await readFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl.id}`);
+    list.forEach(v => put(v, `in_${key}`));
+    log(`· ${pl.label}(${pl.id}) ${list.length}편`);
   }
   log(`· 채널 피드 ${channel.length}편 · 합계 ${byId.size}편`);
   return byId;
@@ -187,61 +201,87 @@ async function durationsFromChannel() {
 }
 
 /* ------------------------------------------------------------------ classify */
-/* 성인 만화방(성인 연재)으로 보내는 표지 — 제목이든 설명이든 이 말이 있으면 성인 연재다.
-   '희망극장 심야 상영'처럼 3분 미만 세로 영상으로 올라오는 화도 쇼츠가 아니라 성인관 본편으로
-   보낸다(예전에는 세로 영상이라는 이유로 쇼츠 줄에 섞였다).
-   다만 예고·티저는 본편이 아니므로 세로 쇼츠로 올라왔으면 쇼츠 줄에 그대로 둔다. */
-const ADULT_MARK = /(희망\s*극장|성인\s*만화방|고시방|303\s*호|얇은\s*벽)/;
-const ADULT_TEASER = /(예고|티저|trailer|teaser)/i;
-
+/* 쇼츠 표시 — 재생목록에 없는 영상만 이걸로 가른다. */
 const isShortsLike = v =>
-  Boolean(v.inShorts || /\/shorts\//.test(v.link || '') || /#shorts/i.test(v.title || ''));
+  Boolean(/\/shorts\//.test(v.link || '') || /#shorts/i.test(v.title || ''));
 
+/* 재생목록이 분류를 정한다. 위에서부터 먼저 걸리는 재생목록이 이긴다.
+   성인 만화방(단편)·(시리즈)에 든 영상은 3분 미만 세로 영상이어도 쇼츠로 가지 않는다. */
 function classify(v) {
-  const t = v.title || '';
-  const text = `${t}\n${v.desc || ''}`;
-  const shortsLike = isShortsLike(v);
-  if (ADULT_MARK.test(text) && !(shortsLike && ADULT_TEASER.test(t))) return 'adult';
-  if (shortsLike) return 'shorts';
-  if (v.inExplain) return 'explain';
-  return 'song';
+  if (v.in_adultOne) return 'adultOne';
+  if (v.in_adultSeries) return 'adultSeries';
+  if (v.in_explain) return 'explain';
+  if (v.in_shorts) return 'shorts';
+  if (v.in_song) return 'song';
+  return isShortsLike(v) ? 'shorts' : 'song'; // 어느 재생목록에도 없는 영상
 }
+
+const isAdultKind = kind => kind === 'adultOne' || kind === 'adultSeries';
 
 const ytMax = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
-/* 성인관은 연재가 둘이고 앞으로 더 는다 — 희망극장은 자기 화 번호(1화·2화…)를 그대로 쓴다. */
-const ADULT_SERIES = [
+/* 성인관은 재생목록이 단편·시리즈 둘로 나뉴다. 시리즈는 연재명과 화수를 그대로 쓰고,
+   단편은 한 편으로 끝나므로 공개 순서대로 제1편·제2편으로 번호를 매긴다. */
+const ADULT_SERIES_HINT = [
   { re: /희망\s*극장/, series: '희망극장 심야 상영', mark: '극장', markSub: '심야' },
-  { re: /(303\s*호|얇은\s*벽|고시방|성인\s*만화방)/, series: 'B급 성인 연재', mark: '303', markSub: '새 화' },
+  { re: /(303\s*호|얇은\s*벽|고시방)/, series: '얇은 벽 303호', mark: '303', markSub: '새 화' },
 ];
 
-function adultSeriesOf(v) {
+function adultMeta(v, type) {
+  if (type === 'one') return { series: ADULT_LABEL.one, mark: '단편', markSub: '한 편' };
   const text = `${v.title || ''}\n${v.desc || ''}`;
-  return ADULT_SERIES.find(s => s.re.test(text)) || ADULT_SERIES[1];
+  const hit = ADULT_SERIES_HINT.find(s => s.re.test(text));
+  if (hit) return hit;
+  const first = stripTags(String(v.title || '').split('|')[0].replace(/\s*\d+\s*화\s*$/, ''));
+  return { series: first || ADULT_LABEL.series, mark: (first || '성인').slice(0, 3), markSub: '연재' };
 }
 
-/* "'희망극장 심야 상영' 2화 | …" → 제2화. 화 번호가 없으면 그 시리즈의 다음 번호를 쓴다. */
-function adultNoOf(v, series, adultEps) {
+/* "'얇은 벽 303호' 2화 | …" → 2. 화 번호가 없으면 null. */
+function adultEpNum(v) {
   const m = String(v.title || '').match(/(\d+)\s*화/);
-  if (m) return `제${Number(m[1])}화`;
-  const used = adultEps
-    .filter(e => (e.series || '') === series)
-    .map(e => Number(String(e.no || '').replace(/[^0-9]/g, '')) || 0);
-  return `제${(used.length ? Math.max(...used) : 0) + 1}화`;
+  return m ? Number(m[1]) : null;
+}
+
+/* 연재물은 화 부제를 제목으로 쓴다("'희망극장 심야 상영' 1화 | 동시상영 두 편, 오백 원 | …"
+   → 「동시상영 두 편, 오백 원」). 화 표시가 없는 제목은 앞 조각을 그대로 쓴다. */
+function adultTitle(v) {
+  const segs = String(v.title || '').split('|').map(s => s.trim());
+  if (/\d+\s*화/.test(segs[0] || '') && segs[1]) return stripTags(segs[1]);
+  return splitTitle(v.title).name || stripTags(v.title);
+}
+
+/* 단편·시리즈 공통 번호 정리 — 몇 번 돌려도 같은 결과가 나온다(멱등). */
+function numberAdult(list) {
+  const asc = (a, b) => String(a.published || a.release || '').localeCompare(String(b.published || b.release || ''));
+  list.filter(e => e.adultType === 'one').sort(asc).forEach((e, i) => { e.no = `제${i + 1}편`; });
+  const groups = new Map();
+  list.filter(e => e.adultType !== 'one').forEach(e => {
+    const key = e.series || ADULT_LABEL.series;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  });
+  for (const arr of groups.values()) {
+    arr.sort(asc);
+    let max = 0;
+    arr.forEach(e => { if (Number.isFinite(e.epNum) && e.epNum > max) max = e.epNum; });
+    arr.forEach(e => {
+      if (!Number.isFinite(e.epNum) || e.epNum <= 0) e.epNum = ++max;
+      e.no = `제${e.epNum}화`;
+    });
+  }
 }
 
 function makeLongEntry(v, kind, dur) {
   const { name, singer, tagline } = splitTitle(v.title);
   const release = kstDate(v.published);
-  const cat = kind === 'adult' ? 'adult' : kind;
-  const adultPick = cat === 'adult' ? adultSeriesOf(v) : null;
-  return {
+  const adultType = kind === 'adultOne' ? 'one' : kind === 'adultSeries' ? 'series' : null;
+  const meta = adultType ? adultMeta(v, adultType) : null;
+  const entry = {
     no: '',
-    cat,
-    ...(adultPick ? { adult: true, mark: adultPick.mark, markSub: adultPick.markSub, singer: '만 19세 이상' } : {}),
-    series: cat === 'explain' ? EXP : adultPick ? adultPick.series : SONG,
-    title: name || stripTags(v.title),
-    singer: cat === 'adult' ? '만 19세 이상' : singer,
+    cat: adultType ? 'adult' : kind,
+    series: adultType ? meta.series : kind === 'explain' ? EXP : SONG,
+    title: adultType ? adultTitle(v) : name || stripTags(v.title),
+    singer: adultType ? '만 19세 이상' : singer,
     status: 'live',
     st: '공개 중',
     img: null,
@@ -250,12 +290,22 @@ function makeLongEntry(v, kind, dur) {
     dur: dur || null,
     release: release || '',
     published: v.published,
-    note: (cat === 'adult' ? '만화 컷 · 대사 보이스 · 효과음' : (tagline || v.desc.split('\n')[0] || '')).slice(0, 80),
-    src: (adultPick ? `${adultPick.series} — ` : '유튜브 공개 영상 — ') + (release || ''),
+    note: adultType ? '만화 컷 · 대사 보이스 · 효과음' : (tagline || v.desc.split('\n')[0] || '').slice(0, 80),
+    src: adultType
+      ? `${adultType === 'one' ? ADULT_LABEL.one : `${ADULT_LABEL.series} · ${meta.series}`} — ${release || ''}`
+      : `유튜브 공개 영상 — ${release || ''}`,
     desc: firstParagraph(v.desc) || tagline || '',
-    lyrics: cat === 'adult' ? '만화 컷 · 대사 보이스 · 효과음' : '',
+    lyrics: adultType ? '만화 컷 · 대사 보이스 · 효과음' : '',
     source: 'youtube',
   };
+  if (adultType) {
+    entry.adult = true;
+    entry.adultType = adultType;
+    entry.mark = meta.mark;
+    entry.markSub = meta.markSub;
+    entry.epNum = adultType === 'series' ? adultEpNum(v) : null;
+  }
+  return entry;
 }
 
 function makeShortEntry(v) {
@@ -270,9 +320,6 @@ function makeShortEntry(v) {
 /* ------------------------------------------------------------------ merge */
 function merge(data, videos, durations) {
   const changes = [];
-  const known = new Set();
-  [...data.eps, ...data.adultEps].forEach(e => e.yt && known.add(e.yt));
-  data.shorts.forEach(s => known.add(s.id));
 
   // 0) 공개 예정·제작 중 카드는 두지 않는다 — 유튜브에 실제 공개된(yt가 있는) 항목만 남긴다.
   const before = data.eps.length + data.adultEps.length;
@@ -281,65 +328,135 @@ function merge(data, videos, durations) {
   const pruned = before - (data.eps.length + data.adultEps.length);
   if (pruned) changes.push(`정리: 공개 예정·제작 중 카드 ${pruned}건 제거`);
 
-  // 0-b) 표지가 성인 연재인데 주제가·쇼츠로 잘못 들어간 편을 제자리(성인 만화방)로 돌린다.
-  //      손으로 쓴 항목(source: "manual")과 예고·티저 쇼츠는 건드리지 않는다.
-  const movedEps = [];
-  for (const e of data.eps) {
-    if (e.source === 'manual' || e.adult) { movedEps.push(e); continue; }
-    if (!ADULT_MARK.test(`${e.title || ''}\n${e.desc || ''}`)) { movedEps.push(e); continue; }
-    const pick = adultSeriesOf(e);
-    const moved = {
-      ...e,
-      cat: 'adult',
-      adult: true,
-      series: pick.series,
-      mark: pick.mark,
-      markSub: pick.markSub,
-      singer: '만 19세 이상',
-      src: `${pick.series} — ${e.release || ''}`,
-    };
-    moved.no = adultNoOf(e, pick.series, data.adultEps);
-    data.adultEps.push(moved);
-    changes.push(`성인으로 바로잡음: ${e.yt} 「${e.title}」`);
-  }
-  data.eps = movedEps;
+  const known = new Set();
+  [...data.eps, ...data.adultEps].forEach(e => e.yt && known.add(e.yt));
+  data.shorts.forEach(s => known.add(s.id));
 
-  const keptShorts = [];
+  const out = { eps: [], adultEps: [], shorts: [] };
+  const movedEntry = (v, old, kind) => {
+    const entry = makeLongEntry(v, kind, durations.get(v.id));
+    if (old && old.img) entry.img = old.img;      // 손으로 붙인 스틸컷은 그대로 살린다
+    return entry;
+  };
+  const typeOf = kind => (kind === 'adultOne' ? 'one' : 'series');
+  const srcOf = (type, series, release) => type === 'one'
+    ? `${ADULT_LABEL.one} — ${release || ''}`
+    : `${ADULT_LABEL.series} · ${series} — ${release || ''}`;
+  /* 연재명이 일반명일 때만 새 연재명으로 바꾼다 — 손으로 쓴 연재명은 그대로 둔다. */
+  const GENERIC_SERIES = new Set(['', SONG, EXP, 'B급 성인 연재', ADULT_LABEL.series, ADULT_LABEL.one]);
+
+  /* 1) 주제가·해설로 들어 있던 편 — 재생목록이 성인관을 가리키면 그리로, 아니면 제자리. */
+  for (const e of data.eps) {
+    const v = videos.get(e.yt);
+    const want = v ? classify(v) : null;
+    if (want === 'adultOne' || want === 'adultSeries') {
+      const type = typeOf(want);
+      const meta = adultMeta(v, type);
+      const entry = { ...e, cat: 'adult', adult: true, adultType: type, singer: '만 19세 이상' };
+      if (GENERIC_SERIES.has(entry.series)) entry.series = meta.series;
+      entry.mark = meta.mark;
+      entry.markSub = meta.markSub;
+      entry.epNum = type === 'series' ? (adultEpNum(v) ?? null) : null;
+      entry.src = srcOf(type, entry.series, entry.release);
+      out.adultEps.push(entry);
+      changes.push(`성인 만화방(${type === 'one' ? '단편' : '시리즈'})으로 이동: ${e.yt} 「${e.title}」`);
+      continue;
+    }
+    if (e.source === 'manual') { out.eps.push(e); continue; }
+    if (want === 'shorts') {
+      out.shorts.push(makeShortEntry(v));
+      changes.push(`쇼츠로 이동: ${e.yt} 「${e.title}」`);
+      continue;
+    }
+    if (want === 'explain' && e.cat !== 'explain') {
+      e.cat = 'explain'; e.series = EXP;
+      changes.push(`해설로 바로잡음: ${e.yt} 「${e.title}」`);
+    } else if (want === 'song' && e.cat !== 'song') {
+      e.cat = 'song'; e.series = SONG;
+      changes.push(`주제가로 바로잡음: ${e.yt} 「${e.title}」`);
+    }
+    out.eps.push(e);
+  }
+
+  /* 2) 성인관에 있던 편 — 단편·시리즈 구분을 재생목록에 맞추고, 아니면 성인관에서 내린다. */
+  for (const e of data.adultEps) {
+    const v = videos.get(e.yt);
+    const want = v ? classify(v) : null;
+    const wantType = want === 'adultOne' ? 'one' : want === 'adultSeries' ? 'series' : null;
+    if (wantType) {
+      const meta = adultMeta(v, wantType);
+      if (e.adultType !== wantType) {
+        e.adultType = wantType;
+        changes.push(`성인 만화방 구분 변경(${wantType === 'one' ? '단편' : '시리즈'}): ${e.yt} 「${e.title}」`);
+      }
+      if (GENERIC_SERIES.has(e.series)) e.series = meta.series;
+      e.mark = meta.mark;
+      e.markSub = meta.markSub;
+      if (wantType === 'one') e.epNum = null;
+      else if (!Number.isFinite(e.epNum)) e.epNum = adultEpNum(v);
+      e.src = srcOf(wantType, e.series, e.release);
+      out.adultEps.push(e);
+      continue;
+    }
+    if (want === 'explain' || want === 'song') {
+      const entry = { ...e };
+      ['adult', 'adultType', 'mark', 'markSub', 'epNum'].forEach(k => delete entry[k]);
+      entry.cat = want;
+      entry.series = want === 'explain' ? EXP : SONG;
+      entry.singer = splitTitle(v.title).singer || '';
+      out.eps.push(entry);
+      changes.push(`${want === 'explain' ? '해설' : '주제가'}로 되돌림: ${e.yt} 「${e.title}」`);
+      continue;
+    }
+    if (want === 'shorts') {
+      out.shorts.push(makeShortEntry(v));
+      changes.push(`쇼츠로 되돌림: ${e.yt} 「${e.title}」`);
+      continue;
+    }
+    out.adultEps.push(e); // 재생목록 피드에 아직 안 잡히는 편은 그대로 둔다
+  }
+
+  /* 3) 쇼츠로 들어 있던 편 — 성인관 재생목록에 들어갔으면 본편으로 올린다. */
   for (const s of data.shorts) {
     const v = videos.get(s.id);
-    const text = `${s.title || ''} ${s.work || ''}`;
-    if (!v || ADULT_TEASER.test(s.title || '') || !ADULT_MARK.test(text)) { keptShorts.push(s); continue; }
-    const entry = makeLongEntry(v, 'adult', durations.get(v.id));
-    entry.no = adultNoOf(v, entry.series, data.adultEps);
-    data.adultEps.push(entry);
-    changes.push(`성인으로 바로잡음(쇼츠에서): ${v.id} 「${entry.title}」`);
+    const want = v ? classify(v) : null;
+    if (want === 'adultOne' || want === 'adultSeries') {
+      const entry = movedEntry(v, null, want);
+      out.adultEps.push(entry);
+      changes.push(`성인 만화방(${typeOf(want) === 'one' ? '단편' : '시리즈'})으로 이동(쇼츠에서): ${s.id} 「${entry.title}」`);
+      continue;
+    }
+    out.shorts.push(s);
   }
-  data.shorts = keptShorts;
 
-  // 1) 처음 보는 영상 추가
+  /* 4) 처음 보는 영상 — 재생목록이 말하는 자리에 넣는다. */
   const fresh = [...videos.values()].filter(v => !known.has(v.id));
-  const added = { song: 0, explain: 0, adult: 0, shorts: 0 };
+  const added = { song: 0, explain: 0, adultOne: 0, adultSeries: 0, shorts: 0 };
   for (const v of fresh) {
     const kind = classify(v);
     if (kind === 'shorts') {
-      data.shorts.push(makeShortEntry(v));
+      out.shorts.push(makeShortEntry(v));
       added.shorts++;
       changes.push(`쇼츠: ${v.id} 「${stripTags(v.title)}」`);
       continue;
     }
     const entry = makeLongEntry(v, kind, durations.get(v.id));
-    if (kind === 'adult') {
-      entry.no = adultNoOf(v, entry.series, data.adultEps);
-      data.adultEps.push(entry);
-      added.adult++;
-    } else {
-      data.eps.push(entry);
-      added[kind]++;
-    }
-    changes.push(`${kind === 'explain' ? '해설' : kind === 'adult' ? '성인' : '주제가'}: ${v.id} 「${entry.title}」 ${entry.dur || ''}`);
+    added[kind]++;
+    if (isAdultKind(kind)) out.adultEps.push(entry);
+    else out.eps.push(entry);
+    const label = kind === 'explain' ? '해설'
+      : kind === 'adultOne' ? '성인(단편)'
+      : kind === 'adultSeries' ? '성인(시리즈)'
+      : '주제가';
+    changes.push(`${label}: ${v.id} 「${entry.title}」 ${entry.dur || ''}`);
   }
 
-  // 2) 모든 목록을 최신 공개일 내림차순으로 — 가장 최근 공개된 편이 맨 앞/맨 위.
+  data.eps = out.eps;
+  data.adultEps = out.adultEps;
+  data.shorts = out.shorts;
+
+  // 5) 성인관 화수·편수 정리, 모든 목록을 최신 공개일 내림차순으로.
+  numberAdult(data.adultEps);
   const byLatest = (a, b) => String(b.published || b.release || '').localeCompare(String(a.published || a.release || ''));
   data.eps.sort(byLatest);
   data.adultEps.sort(byLatest);
@@ -363,6 +480,7 @@ async function loadData() {
 
 async function writeData(data, stamp = true) {
   if (stamp) data.updated = new Date().toISOString();
+  data.playlists = Object.fromEntries(Object.entries(PLAYLISTS).map(([key, pl]) => [key, pl.id]));
   const json = JSON.stringify(data, null, 2) + '\n';
   const js = jsFor(data);
   if (DRY) {
@@ -396,7 +514,7 @@ async function main() {
   const durations = await durationsFromChannel();
   const { changes, added, checked } = merge(data, videos, durations);
 
-  log(`확인 ${checked}편 · 신규 주제가 ${added.song} / 해설 ${added.explain} / 성인 ${added.adult} / 쇼츠 ${added.shorts}`);
+  log(`확인 ${checked}편 · 신규 주제가 ${added.song} / 해설 ${added.explain} / 성인(시리즈) ${added.adultSeries} / 성인(단편) ${added.adultOne} / 쇼츠 ${added.shorts}`);
   changes.forEach(c => log('  + ' + c));
 
   const r = await writeData(data, changes.length > 0);

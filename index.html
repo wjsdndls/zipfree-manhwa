@@ -466,6 +466,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .adult-go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;font-weight:800;color:#fff;border-bottom:1px solid rgba(255,255,255,.32);padding-bottom:2px}
 .adult-foot{margin-top:18px;font-size:12px;color:#7E8697;line-height:1.75;border-top:1px solid var(--line);padding-top:14px;max-width:72em}
 .adult-foot b{color:#C9CFDA;font-weight:800}
+/* 성인관은 재생목록 그대로 두 갈래 — 단편과 시리즈를 소제목으로 나눠 놓는다(2026-12-15). */
+.adult-group+.adult-group{margin-top:clamp(26px,3vw,40px)}
+.adult-group-head{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:clamp(14px,1.8vw,20px)}
+.adult-group-head h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(19px,2.1vw,25px);line-height:1.2;letter-spacing:-.005em;margin:0;color:#fff}
+.adult-group-head .cnt{display:inline-block;font-family:inherit;font-size:11.5px;font-weight:800;color:#FF8FA0;background:rgba(255,59,87,.12);border:1px solid rgba(255,59,87,.3);border-radius:999px;padding:3px 9px;margin-left:9px;vertical-align:3px;letter-spacing:0}
+.adult-group-head p{margin:0;flex:1 1 280px;font-size:12.5px;color:#8F97A6;line-height:1.6}
+.adult-list{display:grid;gap:clamp(14px,1.8vw,22px)}
+.adult-empty{margin:0;padding:20px 0 4px;font-size:13px;color:#7E8697;line-height:1.7}
 
 /* ---------- gate (19+) ---------- */
 .gate{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px;background:rgba(5,6,9,.94);backdrop-filter:blur(10px)}
@@ -821,14 +829,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   <div class="wrap view-pad">
     <div class="sec-head">
       <div>
-        <span class="lbl">ADULT SERIAL · 19</span>
-        <h2 tabindex="-1">B급 성인 연재관</h2>
-        <p>그림에 대사 보이스와 효과음이 담긴 긴 호흡 연재 — 만 19세 이상 성인만 이용할 수 있습니다.</p>
+        <span class="lbl">ADULT HALL · 19</span>
+        <h2 tabindex="-1">성인 만화방</h2>
+        <p>한 편으로 끝나는 <b>단편</b>과 여러 화로 이어지는 <b>시리즈</b>, 두 갈래로 나눠 올립니다 — 만 19세 이상 성인만 이용할 수 있습니다.</p>
       </div>
       <div class="adult-legend"><span class="n19">19</span>성인 취향 연재</div>
     </div>
     <div id="adultRow"></div>
-    <p class="adult-foot"><b>B급 성인 연재관</b>은 본편 만화방과 따로 도는 성인 취향 연재 코너입니다. 한 화가 길게 이어지고, 만화 컷 위에 대사 보이스와 효과음이 얹혀 영상으로 올라갑니다. 공개된 화는 유튜브에서 바로 재생됩니다.</p>
+    <p class="adult-foot"><b>성인 만화방</b>은 본편 만화방과 따로 도는 성인 취향 코너입니다. 한 편으로 끝나는 <b>성인 만화방(단편)</b>과, 한 화씩 이어지는 <b>성인 만화방(시리즈)</b>로 나눠 놓았고, 만화 컷 위에 대사 보이스와 효과음이 얹혀 영상으로 올라갑니다. 공개된 편은 유튜브에서 바로 재생됩니다.</p>
     <noscript><p class="empty">연재관을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
   </div>
 </section>
@@ -931,8 +939,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
     <span class="gate-19" aria-hidden="true">19</span>
     <p class="gate-k">ADULT · AGE CHECK</p>
     <h2 id="gateH">성인 만화방</h2>
-    <p id="gateD">만 19세 이상 성인만 이용할 수 있는 B급 성인 연재관입니다</p>
-    <p class="gate-sub">그림에 대사 보이스와 효과음이 담긴 성인 취향 연재가 올라갑니다. 입장 여부는 이번 방문 동안만 기억합니다.</p>
+    <p id="gateD">만 19세 이상 성인만 이용할 수 있는 성인 만화방 — 단편과 시리즈로 나뉘어 있습니다</p>
+    <p class="gate-sub">한 편으로 끝나는 단편과 화마다 이어지는 시리즈가 올라갑니다. 입장 여부는 이번 방문 동안만 기억합니다.</p>
     <div class="gate-actions">
       <button class="ghost" id="gateHome" type="button">홈으로 돌아가기</button>
       <button class="primary" id="gateEnter" type="button">만 19세 이상 · 입장하기</button>
@@ -1235,6 +1243,18 @@ document.querySelectorAll('[data-open]').forEach(el => {
 /* ---------- adult hall ---------- */
 const adultRow = document.getElementById('adultRow');
 
+/* 성인관은 유튜브 재생목록 그대로 단편과 시리즈 둘로 나뉜다 — data/adultEps 의 adultType.
+   단편은 제1편·제2편, 시리즈는 연재별 제1화·제2화 번호를 그대로 쓴다. */
+const ADULT_GROUPS = [
+  { key: 'series', title: '성인 만화방(시리즈)',
+    note: '한 편이 여러 화로 이어지는 연재 — 화 번호를 따라 이어 봅니다.',
+    empty: '시리즈 연재는 다음 화를 준비하고 있습니다.' },
+  { key: 'one', title: '성인 만화방(단편)',
+    note: '한 편으로 끝나는 짧은 이야기 모음 — 시리즈와 따로 모읍니다.',
+    empty: '단편은 아직 올라오지 않았습니다.' },
+];
+const adultTypeOf = e => (e.adultType === 'one' ? 'one' : 'series');
+
 function adultCardHTML(e){
   const badge = '<span class="pill live">공개 중</span>';
   const img = epImage(e);
@@ -1271,16 +1291,39 @@ function adultShotError(img){
 
 function renderAdult(){
   adultRow.innerHTML = '';
-  ADULT_EPS.forEach(e => {
-    const b = document.createElement('button');
-    b.className = 'adult-card';
-    b.type = 'button';
-    b.dataset.adultNo = e.no;
-    b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-label', `「${cleanTitle(e.title)}」 — 공개 중, 재생`);
-    b.innerHTML = adultCardHTML(e);
-    b.addEventListener('click', () => openEp(e));
-    adultRow.appendChild(b);
+  ADULT_GROUPS.forEach(g => {
+    const list = ADULT_EPS.filter(e => adultTypeOf(e) === g.key);
+    const sec = document.createElement('section');
+    sec.className = 'adult-group';
+    sec.dataset.adultGroup = g.key;
+
+    const head = document.createElement('div');
+    head.className = 'adult-group-head';
+    head.innerHTML = `<h3>${g.title}<span class="cnt">${list.length}편</span></h3><p>${g.note}</p>`;
+    sec.appendChild(head);
+
+    if (list.length){
+      const grid = document.createElement('div');
+      grid.className = 'adult-list';
+      list.forEach(e => {
+        const b = document.createElement('button');
+        b.className = 'adult-card';
+        b.type = 'button';
+        b.dataset.adultNo = e.no;
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.setAttribute('aria-label', `「${cleanTitle(e.title)}」 — 공개 중, 재생`);
+        b.innerHTML = adultCardHTML(e);
+        b.addEventListener('click', () => openEp(e));
+        grid.appendChild(b);
+      });
+      sec.appendChild(grid);
+    } else {
+      const p = document.createElement('p');
+      p.className = 'adult-empty';
+      p.textContent = g.empty;
+      sec.appendChild(p);
+    }
+    adultRow.appendChild(sec);
   });
 }
 
