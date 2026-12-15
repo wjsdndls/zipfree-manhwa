@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-15T04:33:14.235Z",
+  "updated": "2026-12-15T08:00:49.100Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -329,6 +329,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제1화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "동시상영 두 편, 오백 원",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/_-R_pUZ2Les/maxresdefault.jpg",
+      "yt": "_-R_pUZ2Les",
+      "dur": "3:08",
+      "release": "2026.12.15",
+      "published": "2026-12-15T06:00:06+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.15",
+      "desc": "1983년 겨울, 충청도 어느 읍내. 석 달 뒤 문을 닫는 희망극장의 마지막 심야 동시상영 밤입니다. 달수가 쏟은 페인트 한 방울에 필름통 번호가 뭉개지고, 상영 중 로맨스 영화가 갑자기 전쟁영화로 바뀝니다. 영감은 멈출 수 없어 그냥 돌립니다. 그런데 객석 반응이 이상합니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 1
+    },
     {
       "no": "제2화",
       "cat": "adult",
