@@ -474,6 +474,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
 .adult-group-head p{margin:0;flex:1 1 280px;font-size:12.5px;color:#8F97A6;line-height:1.6}
 .adult-list{display:grid;gap:clamp(14px,1.8vw,22px)}
 .adult-empty{margin:0;padding:20px 0 4px;font-size:13px;color:#7E8697;line-height:1.7}
+/* 성인관 갈래 버튼 — 시리즈와 단편을 한 번에 오가도록 목록 위에 붙여 둔다(2026-12-15).
+   목록이 길어 아래까지 내려가도 버튼이 머리글 밑에 남아 있어 바로 전환할 수 있다. */
+.adult-filter{position:sticky;top:calc(var(--header-h) + 10px);z-index:30;display:flex;gap:7px;flex-wrap:nowrap;margin:0 0 clamp(16px,2vw,22px);padding:7px;border:1px solid rgba(255,59,87,.3);border-radius:999px;background:rgba(11,12,16,.9);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.adult-tab{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 clamp(8px,2vw,18px);font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;color:#E7CBD0;background:transparent;border:1px solid transparent;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.adult-tab:hover{color:#fff;background:rgba(255,59,87,.16);border-color:rgba(255,59,87,.32)}
+.adult-tab:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.adult-tab .n{font-size:12px;font-weight:900;color:#FF8FA0;background:rgba(255,59,87,.18);border:1px solid rgba(255,59,87,.26);border-radius:999px;padding:1px 8px;letter-spacing:0}
+.adult-tab[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 8px 22px rgba(255,59,87,.34)}
+.adult-tab[aria-pressed="true"] .n{color:#fff;background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.24)}
+
+/* 맨 위로 — 오른쪽 아래(유하네·이바돔과 같은 자리), 320px 넘게 내려가면 나타난다. */
+.top-btn{position:fixed;right:16px;bottom:20px;z-index:80;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(16,18,25,.94);color:#fff;font-size:12px;font-weight:900;line-height:1.1;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.52);cursor:pointer;display:none;align-items:center;justify-content:center;flex-direction:column;gap:1px;backdrop-filter:blur(6px)}
+.top-btn span{font-size:10.5px;letter-spacing:.08em}
+.top-btn.show{display:flex}
+.top-btn:hover{background:var(--red);border-color:var(--red)}
+.top-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+body.locked .top-btn{display:none!important}
 
 /* ---------- gate (19+) ---------- */
 .gate{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px;background:rgba(5,6,9,.94);backdrop-filter:blur(10px)}
@@ -570,6 +587,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
   .hero-dot{width:26px;height:36px}
 }
 @media (max-width:420px){
+  .adult-filter{padding:5px;gap:5px}
+  .adult-tab{min-height:44px;padding:0 6px;font-size:13.5px;gap:6px}
+  .adult-tab .n{font-size:11px;padding:1px 7px}
   .btn-sub{padding:8px 12px;font-size:12.5px}
   .hero .sub{font-size:13.5px}
   .meta-row{font-size:12px;gap:8px}
@@ -835,6 +855,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
       </div>
       <div class="adult-legend"><span class="n19">19</span>성인 취향 연재</div>
     </div>
+    <div class="adult-filter" id="adultFilter" role="group" aria-label="성인 만화방 보기 — 전체·시리즈·단편">
+      <button class="adult-tab" type="button" data-adult-tab="all" aria-pressed="true">전체 <span class="n" data-cnt="all">0</span></button>
+      <button class="adult-tab" type="button" data-adult-tab="series" aria-pressed="false">시리즈 <span class="n" data-cnt="series">0</span></button>
+      <button class="adult-tab" type="button" data-adult-tab="one" aria-pressed="false">단편 <span class="n" data-cnt="one">0</span></button>
+    </div>
     <div id="adultRow"></div>
     <p class="adult-foot"><b>성인 만화방</b>은 본편 만화방과 따로 도는 성인 취향 코너입니다. 한 편으로 끝나는 <b>성인 만화방(단편)</b>과, 한 화씩 이어지는 <b>성인 만화방(시리즈)</b>로 나눠 놓았고, 만화 컷 위에 대사 보이스와 효과음이 얹혀 영상으로 올라갑니다. 공개된 편은 유튜브에서 바로 재생됩니다.</p>
     <noscript><p class="empty">연재관을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
@@ -909,6 +934,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px;color:var(--muted);f
     </div>
   </div>
 </footer>
+
+<!-- 맨 위로 — 오른쪽 아래 고정 버튼 -->
+<button type="button" class="top-btn" id="topBtn" aria-label="맨 위로"><span aria-hidden="true">▲</span><span>TOP</span></button>
 
 <!-- ================= MODAL ================= -->
 <div class="modal" id="modal" aria-hidden="true">
@@ -1289,9 +1317,32 @@ function adultShotError(img){
   img.remove();
 }
 
+/* 상단 갈래 버튼(전체·시리즈·단편) 상태 — 목록은 고른 갈래만 그린다.
+   새 편이 들어오면 data/adultEps 의 adultType 으로 개수와 목록이 저절로 따라온다. */
+let adultTab = 'all';
+const adultFilter = document.getElementById('adultFilter');
+
+function adultCounts(){
+  const n = { all: ADULT_EPS.length, series: 0, one: 0 };
+  ADULT_EPS.forEach(e => { n[adultTypeOf(e)] += 1; });
+  return n;
+}
+
+function syncAdultTabs(){
+  if (!adultFilter) return;
+  const n = adultCounts();
+  adultFilter.querySelectorAll('[data-cnt]').forEach(el => {
+    el.textContent = String(n[el.dataset.cnt] || 0);
+  });
+  adultFilter.querySelectorAll('.adult-tab').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.adultTab === adultTab ? 'true' : 'false');
+  });
+}
+
 function renderAdult(){
   adultRow.innerHTML = '';
-  ADULT_GROUPS.forEach(g => {
+  syncAdultTabs();
+  ADULT_GROUPS.filter(g => adultTab === 'all' || g.key === adultTab).forEach(g => {
     const list = ADULT_EPS.filter(e => adultTypeOf(e) === g.key);
     const sec = document.createElement('section');
     sec.className = 'adult-group';
@@ -1324,6 +1375,22 @@ function renderAdult(){
       sec.appendChild(p);
     }
     adultRow.appendChild(sec);
+  });
+}
+
+/* 갈래 버튼 — 한 번 누르면 그 목록만 다시 그린다.
+   이미 목록 아래쪽까지 내려와 있으면 바꾼 목록의 첫 카드가 바로 보이도록 목록 첫머리로 올린다. */
+if (adultFilter){
+  adultFilter.addEventListener('click', ev => {
+    const b = ev.target.closest('.adult-tab');
+    if (!b || b.dataset.adultTab === adultTab) return;
+    adultTab = b.dataset.adultTab;
+    const listTop = adultRow.getBoundingClientRect().top + window.scrollY;
+    renderAdult();
+    const hdr = document.getElementById('hdr');
+    const headH = (hdr ? hdr.getBoundingClientRect().height : 0) + adultFilter.getBoundingClientRect().height + 20;
+    const target = Math.max(listTop - headH, 0);
+    if (window.scrollY > target) window.scrollTo({ top: target, behavior: 'smooth' });
   });
 }
 
@@ -1978,6 +2045,18 @@ const SITE_API_READY = !SITE_API.includes('PLACEHOLDER');
 
   loadMore();
 })();
+
+/* ---------- 맨 위로 ---------- */
+/* 오른쪽 아래 고정 버튼 — 320px 넘게 내려가면 나타나고, 누르면 맨 위로 부드럽게 올라간다.
+   성인관 입장 확인창이나 작품 창이 열려 있는 동안(body.locked)에는 CSS로 숨긴다. */
+const topBtn = document.getElementById('topBtn');
+if (topBtn){
+  const syncTop = () => { topBtn.classList.toggle('show', window.scrollY > 320); };
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  addEventListener('scroll', syncTop, { passive: true });
+  addEventListener('resize', syncTop);
+  syncTop();
+}
 
 </script>
 </body>
