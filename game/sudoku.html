@@ -73,8 +73,8 @@ button.on{background:var(--acc);color:var(--accTx);border-color:var(--acc)}
 #pad button.dn{opacity:.28}
 #pad button:active{background:var(--peer)}
 /* ===== 도구 버튼 ===== */
-.act{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:var(--s)}
-.act button{font-size:14px;padding:10px 2px;line-height:1.1}
+.act{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:var(--s)}
+.act button{font-size:13.5px;padding:10px 1px;line-height:1.1;white-space:nowrap}
 .act.small{grid-template-columns:repeat(5,1fr)}
 .act.small button{font-size:12.5px;padding:8px 1px;color:var(--mut);border-color:var(--line);background:transparent}
 #msg{width:var(--s);height:34px;font-size:12.5px;line-height:17px;color:var(--mut);overflow:hidden;
@@ -185,6 +185,7 @@ try{
  <button id="er">지우기</button>
  <button id="nt">메모 끔</button>
  <button id="hn">힌트</button>
+ <button id="ck" class="on">실수표시</button>
 </div>
 <div class="act small">
  <button id="bg">글씨 크게</button>
@@ -334,6 +335,7 @@ function draw(){
  $('lvnow').textContent=(LN[G.level]||'보통')+(G.daily?' · 오늘의 판':'');
  document.body.classList.toggle('big',big);
  $('nt').textContent=noteMode?'메모 켬':'메모 끔';$('nt').classList.toggle('on',noteMode);
+ $('ck').classList.toggle('on',showErr);
  $('bg').classList.toggle('on',big);
 }
 </script>
