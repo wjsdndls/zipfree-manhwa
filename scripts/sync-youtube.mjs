@@ -151,14 +151,24 @@ async function collectVideos() {
     byId.set(v.id, cur);
   };
   channel.forEach(v => put(v));
+  /* 재생목록 피드 하나가 죽어도(유튜브 503) 전체를 버리지 않는다. 그 재생목록이 정할 자리는
+     이번 실행에서 판단하지 않고 미룬다 — 잘못된 자리에 넣는 것보다 낫다. */
+  const missing = new Set();
   for (const [key, pl] of Object.entries(PLAYLISTS)) {
-    const list = await readFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl.id}`);
+    let list;
+    try {
+      list = await readFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl.id}`);
+    } catch (err) {
+      missing.add(key);
+      log(`! ${pl.label}(${pl.id}) 피드 실패(${err.message}) — 이번 실행은 이 재생목록 판단을 미룹니다`);
+      continue;
+    }
     list.forEach(v => put(v, `in_${key}`));
     log(`· ${pl.label}(${pl.id}) ${list.length}편`);
     await new Promise(r => setTimeout(r, 2000)); // 연속 호출로 503이 붙지 않게 간격을 둔다
   }
-  log(`· 채널 피드 ${channel.length}편 · 합계 ${byId.size}편`);
-  return byId;
+  log(`· 채널 피드 ${channel.length}편 · 합계 ${byId.size}편${missing.size ? ` · 못 읽은 재생목록 ${[...missing].map(k => PLAYLISTS[k].label).join('·')}` : ''}`);
+  return { videos: byId, missing };
 }
 
 /** 채널 /videos 페이지에서 영상 길이(배지)만 가져온다. 실패해도 치명적이지 않다. */
@@ -220,6 +230,13 @@ function classify(v) {
 }
 
 const isAdultKind = kind => kind === 'adultOne' || kind === 'adultSeries';
+
+/* 분류 우선순위 — 앞에 있는 재생목록이 이긴다. */
+const KIND_RANK = { adultOne: 0, adultSeries: 1, explain: 2, shorts: 3, song: 4 };
+
+/* 못 읽은 재생목록이 이 영상의 분류보다 위에 있으면, 이번 실행에서는 자리를 정하지 않는다. */
+const undecided = (kind, missing) =>
+  [...missing].some(key => KIND_RANK[key] < KIND_RANK[kind]);
 
 const ytMax = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
@@ -321,7 +338,7 @@ function makeShortEntry(v) {
 }
 
 /* ------------------------------------------------------------------ merge */
-function merge(data, videos, durations) {
+function merge(data, videos, durations, missing = new Set()) {
   const changes = [];
 
   // 0) 공개 예정·제작 중 카드는 두지 않는다 — 유튜브에 실제 공개된(yt가 있는) 항목만 남긴다.
@@ -352,6 +369,7 @@ function merge(data, videos, durations) {
   for (const e of data.eps) {
     const v = videos.get(e.yt);
     const want = v ? classify(v) : null;
+    if (want && undecided(want, missing)) { out.eps.push(e); continue; }
     if (want === 'adultOne' || want === 'adultSeries') {
       const type = typeOf(want);
       const meta = adultMeta(v, type);
@@ -385,6 +403,7 @@ function merge(data, videos, durations) {
   for (const e of data.adultEps) {
     const v = videos.get(e.yt);
     const want = v ? classify(v) : null;
+    if (want && undecided(want, missing)) { out.adultEps.push(e); continue; }
     const wantType = want === 'adultOne' ? 'one' : want === 'adultSeries' ? 'series' : null;
     if (wantType) {
       const meta = adultMeta(v, wantType);
@@ -435,8 +454,10 @@ function merge(data, videos, durations) {
   /* 4) 처음 보는 영상 — 재생목록이 말하는 자리에 넣는다. */
   const fresh = [...videos.values()].filter(v => !known.has(v.id));
   const added = { song: 0, explain: 0, adultOne: 0, adultSeries: 0, shorts: 0 };
+  let deferred = 0;
   for (const v of fresh) {
     const kind = classify(v);
+    if (undecided(kind, missing)) { deferred++; continue; } // 못 읽은 재생목록이 위에 있으면 다음 실행으로 미룬다
     if (kind === 'shorts') {
       out.shorts.push(makeShortEntry(v));
       added.shorts++;
@@ -467,7 +488,7 @@ function merge(data, videos, durations) {
   // 쇼츠는 60편까지만 사이트에 남긴다(무한 증식 방지). data/shorts-archive.json 은 만들지 않는다.
   if (data.shorts.length > 60) data.shorts.length = 60;
 
-  return { changes, added, checked: videos.size };
+  return { changes, added, checked: videos.size, deferred };
 }
 
 /* ------------------------------------------------------------------ write */
@@ -507,25 +528,24 @@ async function main() {
   }
 
   log('유튜브 피드 확인 중…');
-  let videos;
+  let feed;
   try {
-    videos = await collectVideos();
+    feed = await collectVideos();
   } catch (err) {
-    /* 유튜브가 잠간 503을 돌려주는 경우가 있다 — 20초 쉬었다가 한 번 더 시도한다.
-       일부 재생목록만 읽고 분류하는 일은 없다(잘못된 자리에 들어가면 홈페이지가 틀어진다). */
+    /* 채널 피드가 통째로 실패하면 유튜브가 잠간 503을 주는 경우가 있다 — 20초 뒤 한 번 더. */
     log(`! 피드 조회 실패: ${err.message} — 20초 뒤 한 번 더 시도합니다`);
     await new Promise(r => setTimeout(r, 20000));
     try {
-      videos = await collectVideos();
+      feed = await collectVideos();
     } catch (err2) {
       log(`! 피드 조회 실패: ${err2.message} — 이번 실행은 건너뜁니다`);
       process.exit(0);
     }
   }
   const durations = await durationsFromChannel();
-  const { changes, added, checked } = merge(data, videos, durations);
+  const { changes, added, checked, deferred } = merge(data, feed.videos, durations, feed.missing);
 
-  log(`확인 ${checked}편 · 신규 주제가 ${added.song} / 해설 ${added.explain} / 성인(시리즈) ${added.adultSeries} / 성인(단편) ${added.adultOne} / 쇼츠 ${added.shorts}`);
+  log(`확인 ${checked}편 · 신규 주제가 ${added.song} / 해설 ${added.explain} / 성인(시리즈) ${added.adultSeries} / 성인(단편) ${added.adultOne} / 쇼츠 ${added.shorts}${deferred ? ` · 재생목록 확인 전이라 미룬 영상 ${deferred}편` : ''}`);
   changes.forEach(c => log('  + ' + c));
 
   const r = await writeData(data, changes.length > 0);
