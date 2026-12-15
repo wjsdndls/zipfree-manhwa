@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-15T08:00:49.100Z",
+  "updated": "2026-12-15T09:16:58.117Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -326,6 +326,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제1편",
+      "cat": "adult",
+      "series": "성인 만화방(단편)",
+      "title": "1986년 반상회 날, 위생교육 테이프 대신 「앵두부인」이 틀어졌다… 동네 아줌마들의 반응은",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/RRYT5d2gVWo/maxresdefault.jpg",
+      "yt": "RRYT5d2gVWo",
+      "dur": "3:40",
+      "release": "2026.12.15",
+      "published": "2026-12-15T09:00:08+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(단편) — 2026.12.15",
+      "desc": "컬러 TV에 비디오 한 대면 동네 부자 소리 듣던 1986년.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "one",
+      "mark": "단편",
+      "markSub": "한 편",
+      "epNum": null
+    },
     {
       "no": "제1화",
       "cat": "adult",
