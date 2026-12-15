@@ -99,7 +99,9 @@ const firstParagraph = (desc = '') => {
 };
 
 async function get(url, timeout = 25000) {
-  for (let i = 0; i < 3; i++) {
+  /* 유튜브 RSS는 한 IP에서 연속으로 여러 번 받으면 잠간 503을 돌려준다.
+     재생목록이 5개로 늘어 요청이 6번이 되었으니, 횟수와 간격을 넉넉히 잡는다. */
+  for (let i = 0; i < 5; i++) {
     try {
       const res = await fetch(url, {
         headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9,en;q=0.6' },
@@ -108,8 +110,8 @@ async function get(url, timeout = 25000) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (err) {
-      if (i === 2) throw err;
-      await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+      if (i === 4) throw err;
+      await new Promise(r => setTimeout(r, 2000 * (i + 1)));
     }
   }
 }
@@ -153,6 +155,7 @@ async function collectVideos() {
     const list = await readFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl.id}`);
     list.forEach(v => put(v, `in_${key}`));
     log(`· ${pl.label}(${pl.id}) ${list.length}편`);
+    await new Promise(r => setTimeout(r, 2000)); // 연속 호출로 503이 붙지 않게 간격을 둔다
   }
   log(`· 채널 피드 ${channel.length}편 · 합계 ${byId.size}편`);
   return byId;
@@ -508,8 +511,16 @@ async function main() {
   try {
     videos = await collectVideos();
   } catch (err) {
-    log(`! 피드 조회 실패: ${err.message} — 이번 실행은 건너뜁니다`);
-    process.exit(0);
+    /* 유튜브가 잠간 503을 돌려주는 경우가 있다 — 20초 쉬었다가 한 번 더 시도한다.
+       일부 재생목록만 읽고 분류하는 일은 없다(잘못된 자리에 들어가면 홈페이지가 틀어진다). */
+    log(`! 피드 조회 실패: ${err.message} — 20초 뒤 한 번 더 시도합니다`);
+    await new Promise(r => setTimeout(r, 20000));
+    try {
+      videos = await collectVideos();
+    } catch (err2) {
+      log(`! 피드 조회 실패: ${err2.message} — 이번 실행은 건너뜁니다`);
+      process.exit(0);
+    }
   }
   const durations = await durationsFromChannel();
   const { changes, added, checked } = merge(data, videos, durations);
