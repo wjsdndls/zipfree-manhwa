@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-17T09:00:21.928Z",
+  "updated": "2026-12-17T09:30:56.518Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -349,6 +349,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제3편",
+      "cat": "adult",
+      "series": "성인 만화방(단편)",
+      "title": "\"가게가 망했다\"는 68세 시어머니의 말에 등 돌린 큰며느리… 변호사 사무실에서 밝혀진 상가 두 채의 주인",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/GRM4txDJABY/maxresdefault.jpg",
+      "yt": "GRM4txDJABY",
+      "dur": "3:39",
+      "release": "2026.12.17",
+      "published": "2026-12-17T09:00:22+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(단편) — 2026.12.17",
+      "desc": "추석 다음 날, 30년 동안 시장에서 반찬가게를 꾸려 온 시어머니 한말순 여사가 두 아들 내외를 불러 앉힙니다. \"얘들아… 가게가 망했다. 빚 갚고 나니 남은 게 없어.\"",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "one",
+      "mark": "단편",
+      "markSub": "한 편",
+      "epNum": null
+    },
     {
       "no": "제3화",
       "cat": "adult",
