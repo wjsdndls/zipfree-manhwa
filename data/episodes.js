@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-16T14:09:00.271Z",
+  "updated": "2026-12-17T09:00:21.928Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -350,6 +350,31 @@ window.MH_DATA = {
   ],
   "adultEps": [
     {
+      "no": "제3화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "달수의 간판",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/IqcEAJ089As/maxresdefault.jpg",
+      "yt": "IqcEAJ089As",
+      "dur": "3:07",
+      "release": "2026.12.17",
+      "published": "2026-12-17T06:00:17+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.17",
+      "desc": "1983년 3월, 개봉을 앞둔 희망극장. 박 사장은 간판 가득 여배우 얼굴을 그리라고 시킵니다. 달수에게 있는 건 흐릿한 잡지 사진 한 장뿐. 사흘 밤을 새워 붓질하는 동안 매일 밤 국수를 가져다주는 미자 누님을 곁눈질하다 보니, 완성된 얼굴은 어느새 미자 누님이 되어 있었습니다. 간판이 올라간 아침, 읍내는 발칵 뒤집히고 미자 누님은 화를 냅니다. 그런데 극장 앞에는 줄이 한 바퀴를 돌기 시작합니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 3
+    },
+    {
       "no": "제2편",
       "cat": "adult",
       "series": "성인 만화방(단편)",
@@ -499,6 +524,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "p2WUXh4LfRs",
+      "work": "11한바탕 풍류 강철호&윤보라 shorts01",
+      "hook": "",
+      "title": "11한바탕 풍류 강철호&윤보라 shorts01",
+      "published": "2026-12-17T09:00:02+00:00"
+    },
     {
       "id": "rO4QRHTB21s",
       "work": "무쇠주먹 꼬마장사",
