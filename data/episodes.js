@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-17T09:30:56.518Z",
+  "updated": "2026-12-18T08:00:39.380Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -349,6 +349,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제4화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "정전의 밤",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/_KeM4cNSB7U/maxresdefault.jpg",
+      "yt": "_KeM4cNSB7U",
+      "dur": "3:05",
+      "release": "2026.12.18",
+      "published": "2026-12-18T06:00:05+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.18",
+      "desc": "1983년 3월, 토요일 심야 상영. 영화가 가장 달아오른 대목에서 읍내 전체가 정전됩니다. 박 사장은 환불 걱정에 허둥대고, 어둠 속 객석에서는 수상한 소리가 들립니다. 이때 장 영감이 촛불 하나를 들고 변사로 나섭니다. 미자 누님의 입담, 달수의 빨개진 귀, 그리고 문을 박차고 들어온 고 순경. 불이 다시 켜졌을 때 모두가 어정쩡한 자세로 굳어 있었습니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 4
+    },
     {
       "no": "제3편",
       "cat": "adult",
