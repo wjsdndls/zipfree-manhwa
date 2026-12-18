@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-18T08:00:39.380Z",
+  "updated": "2026-12-18T10:00:27.853Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -349,6 +349,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제4편",
+      "cat": "adult",
+      "series": "성인 만화방(단편)",
+      "title": "40년 만의 동창회에 택시 몰고 온 66세 친구를 무시한 대기업 상무… 계산서가 나오자 지배인이 한 말",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/HIBCTBtjKDI/maxresdefault.jpg",
+      "yt": "HIBCTBtjKDI",
+      "dur": "3:38",
+      "release": "2026.12.18",
+      "published": "2026-12-18T09:00:36+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(단편) — 2026.12.18",
+      "desc": "졸업 사십 년 만에 열린 고등학교 동창회. 고급 한정식집 연회실에 반가운 얼굴들이 하나둘 모입니다. 대기업 상무 출신 오태수는 금장 시계를 보란 듯이 걷어 올리며 동창들의 감탄을 받고 있었죠.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "one",
+      "mark": "단편",
+      "markSub": "한 편",
+      "epNum": null
+    },
     {
       "no": "제4화",
       "cat": "adult",
