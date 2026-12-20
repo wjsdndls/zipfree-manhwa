@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-20T09:00:25.537Z",
+  "updated": "2026-12-20T10:41:46.710Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -11,6 +11,26 @@
     "adultOne": "PLBoMqYvq2wek"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "explain",
+      "series": "희귀만화 시대 해설",
+      "title": "맹꽁이서당",
+      "singer": "윤승운 · 1982",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/N_Gx2xeBtL4/maxresdefault.jpg",
+      "yt": "N_Gx2xeBtL4",
+      "dur": "5:45",
+      "release": "2026.12.20",
+      "published": "2026-12-20T09:00:25+00:00",
+      "note": "서당에서 웃던 그 시절, 25년 연재의 추억",
+      "src": "유튜브 공개 영상 — 2026.12.20",
+      "desc": "서당 훈장님 회초리보다 무서운 건 꾸벅꾸벅 조는 학동의 고개였습니다. 그런데 그 서당에서 조선 오백 년 역사가 술술 풀려 나왔습니다.",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "song",
