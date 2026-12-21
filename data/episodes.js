@@ -785,13 +785,6 @@ window.MH_DATA = {
   ],
   "shorts": [
     {
-      "id": "p2WUXh4LfRs",
-      "work": "11한바탕 풍류 강철호&윤보라 shorts01",
-      "hook": "",
-      "title": "11한바탕 풍류 강철호&윤보라 shorts01",
-      "published": "2026-12-17T09:00:02+00:00"
-    },
-    {
       "id": "rO4QRHTB21s",
       "work": "무쇠주먹 꼬마장사",
       "hook": "모래판 위에 웃음 꽃피네",
