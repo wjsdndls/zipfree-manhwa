@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-20T10:41:46.710Z",
+  "updated": "2026-12-21T12:52:48.466Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -11,6 +11,46 @@
     "adultOne": "PLBoMqYvq2wek"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "explain",
+      "series": "희귀만화 시대 해설",
+      "title": "만리종",
+      "singer": "박기당 · 1959",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/-SC7o68Tk6g/maxresdefault.jpg",
+      "yt": "-SC7o68Tk6g",
+      "dur": "5:29",
+      "release": "2026.12.21",
+      "published": "2026-12-21T09:00:11+00:00",
+      "note": "고조선의 종을 지켜라, 그림소설체의 추억",
+      "src": "유튜브 공개 영상 — 2026.12.21",
+      "desc": "종이 울리면 성이 살고, 종이 사라지면 나라가 흔들립니다.",
+      "lyrics": "",
+      "source": "youtube"
+    },
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "1968년 서울 청구동",
+      "singer": "그때 그 시절 그 골목",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/uSr7Ox-TUM4/maxresdefault.jpg",
+      "yt": "uSr7Ox-TUM4",
+      "dur": "3:04",
+      "release": "2026.12.21",
+      "published": "2026-12-21T06:00:05+00:00",
+      "note": "만화가게 골목의 하루",
+      "src": "유튜브 공개 영상 — 2026.12.21",
+      "desc": "1968년 서울 청구동, 약수 언덕 골목의 하루입니다. 아침 연탄 연기부터 방과후 사복 아이들, 해질녘 돌계단, 밤 만화가게 불빛까지. 대사 없이 배경음악만으로 그 시절 골목을 천천히 걸어봅니다.",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "explain",
@@ -366,6 +406,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제7화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "마지막 상영 첫 관객",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/dYpOoQAiFgg/maxresdefault.jpg",
+      "yt": "dYpOoQAiFgg",
+      "dur": "3:06",
+      "release": "2026.12.21",
+      "published": "2026-12-21T06:00:29+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.21",
+      "desc": "삼 월 삼십일 폐관을 선언한 박 사장. 달수는 관객이 화면 속 대사 대신 목소리를 넣는 실루엣 더빙 상영회를 기획하고 포스터에는 무와 오이와 가지만 그린다. 객석은 만원이 되지만 수입은 딱 한 장이 모자라고 그때 맨 앞줄 한가운데 앉은 손님이 봉투 하나를 남긴다. 봉투에 찍힌 도장을 본 장 영감의 손이 굳는다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 7
+    },
     {
       "no": "제6편",
       "cat": "adult",
