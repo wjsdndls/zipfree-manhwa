@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-21T12:52:48.466Z",
+  "updated": "2026-12-22T09:00:41.073Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -409,6 +409,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제8화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "대관 문의",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/bwNiHxhX0RA/maxresdefault.jpg",
+      "yt": "bwNiHxhX0RA",
+      "dur": "3:06",
+      "release": "2026.12.22",
+      "published": "2026-12-22T06:00:04+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.22",
+      "desc": "폐관이 철회된 직후, 정장 차림의 낯선 남자가 명함과 쪽지로만 하룻밤 대관을 문의한다. 대관료에 눈이 먼 박 사장은 흔쾌히 승낙하고, 밤 대관이라는 말만 들은 고 순경은 극장 앞에 잠복한다. 상영이 시작되자 미자는 교육영화 해설이 야릇하게 들린다며 웃고, 문 밖의 고 순경은 그 한마디만 듣고 오해를 키운다. 문을 박차고 들어간 고 순경이 본 것은 채소 단면도와 조용히 필기하는 중년 부부들뿐이었다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 8
+    },
     {
       "no": "제7화",
       "cat": "adult",
