@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-22T09:00:41.073Z",
+  "updated": "2026-12-23T10:44:18.805Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -406,6 +406,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제9화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "필름 속의 극장",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/suGWqyIHovQ/maxresdefault.jpg",
+      "yt": "suGWqyIHovQ",
+      "dur": "3:06",
+      "release": "2026.12.23",
+      "published": "2026-12-23T06:00:16+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.23",
+      "desc": "장 영감이 몰래 돌린 필름에서 천구백육십 년대의 희망극장이 흑백으로 흘러나옵니다. 젊은 시절 얼굴들이 스크린에 비치자 극장 사람들은 소리 없는 화면에 즉석 변사로 나서서 자기 자랑과 변명만 늘어놓습니다. 고 순경은 압수령을 외치다가 화면 속 젊은 순경이 하품하는 장면에 말문이 막힙니다. 필름 마지막에는 오늘 아침의 로비와 맨 앞줄 첫 번째 좌석, 그리고 아직 오지 않은 날짜가 찍힌 라벨이 남습니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 9
+    },
     {
       "no": "제8화",
       "cat": "adult",
