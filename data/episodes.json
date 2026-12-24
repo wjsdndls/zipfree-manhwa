@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-23T10:44:18.805Z",
+  "updated": "2026-12-24T09:00:37.672Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -406,6 +406,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제10화",
+      "cat": "adult",
+      "series": "희망극장 심야 상영",
+      "title": "관람객 1번",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/tUabjGLQXlo/maxresdefault.jpg",
+      "yt": "tUabjGLQXlo",
+      "dur": "3:06",
+      "release": "2026.12.24",
+      "published": "2026-12-24T06:00:03+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 희망극장 심야 상영 — 2026.12.24",
+      "desc": "삼 월 삼십일 일 밤 열두 시, 라벨에 오늘 날짜가 적힌 필름이 돌아갑니다. 화면에는 지금 이 극장과 객석이 그대로 비치고, 첫 번째 자리에는 이미 누군가 앉아 있습니다. 몰래카메라를 찾아 나선 고 순경이 발견한 것은 립스틱 거울 조각과 오래된 필름 이음 자국뿐입니다. 소리가 몇 초 늦게 도착하는 바람에 미자 누님의 한마디가 엉뚱한 사람에게 떨어지고, 마지막 밤 이십육 년 만에 돌아온 관람객 1번이 장 영감 곁에 앉습니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "극장",
+      "markSub": "심야",
+      "epNum": 10
+    },
     {
       "no": "제9화",
       "cat": "adult",
