@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-24T09:00:37.672Z",
+  "updated": "2026-12-25T09:00:36.611Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -409,6 +409,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제1화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "반납 기한은 어제까지",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/29W4eXj1czI/maxresdefault.jpg",
+      "yt": "29W4eXj1czI",
+      "dur": "3:10",
+      "release": "2026.12.25",
+      "published": "2026-12-25T06:00:14+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2026.12.25",
+      "desc": "천구백팔십오 년 십이 월, 눈 내리는 새벽 네 시. 골목 끝 만화 대여점에 꼬마 철이가 삼 주 늦게 만화책을 들고 옵니다. 오 할머니는 연체료 대신 이야기 한 토막을 받아 장부에 적습니다. 책은 짝꿍에서 반장으로, 동생의 낙서를 거쳐 담임 선생님 손까지 모두 여덟 손을 돌고 왔다는데, 마지막에 선생님이 남긴 한마디가 할머니를 웃게 만듭니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 1
+    },
     {
       "no": "제10화",
       "cat": "adult",
