@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-25T09:00:36.611Z",
+  "updated": "2026-12-26T09:39:17.144Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -11,6 +11,26 @@
     "adultOne": "PLBoMqYvq2wek"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "explain",
+      "series": "희귀만화 시대 해설",
+      "title": "도깨비감투",
+      "singer": "신문수 · 1974",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/QF-Z8Z92dVg/maxresdefault.jpg",
+      "yt": "QF-Z8Z92dVg",
+      "dur": "5:31",
+      "release": "2026.12.26",
+      "published": "2026-12-26T09:00:18+00:00",
+      "note": "감투 쓰면 사라진다, 어깨동무 별책부록의 추억",
+      "src": "유튜브 공개 영상 — 2026.12.26",
+      "desc": "이 시대 분위기가 좋았다면 → 새벽 4시 만화 대여점 1화 https://youtu.be/29W4eXj1czI",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "explain",
@@ -407,6 +427,31 @@
   ],
   "adultEps": [
     {
+      "no": "제2화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "병식의 일 번 출동",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/oXSdNDcpx1I/maxresdefault.jpg",
+      "yt": "oXSdNDcpx1I",
+      "dur": "3:17",
+      "release": "2026.12.26",
+      "published": "2026-12-26T06:00:18+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2026.12.26",
+      "desc": "1985년 겨울, 새벽 네 시 골목에 신문 배달 청년 병식이 나타납니다. 지붕 위 고양이를 구하겠다며 의기양양하게 달리던 그는 자전거와 함께 눈밭에 나뒹굴고, 신문은 골목 가득 흩날립니다. 오 할머니는 그 소동을 연체료 대신 이야기 한 토막으로 장부에 적어 주고, 철이는 형의 과장된 영웅담에 정확한 태클을 걸지요. 작은 실수도 웃음으로 덮어 주는 골목의 아침이 오늘도 시작됩니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 2
+    },
+    {
       "no": "제1화",
       "cat": "adult",
       "series": "새벽 4시 만화 대여점",
@@ -427,7 +472,7 @@
       "source": "youtube",
       "adult": true,
       "adultType": "series",
-      "mark": "새벽 ",
+      "mark": "삼 주",
       "markSub": "연재",
       "epNum": 1
     },
