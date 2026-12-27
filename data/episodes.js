@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-27T09:00:20.702Z",
+  "updated": "2026-12-27T11:00:42.120Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -14,6 +14,46 @@ window.MH_DATA = {
     "adultOne": "PLBoMqYvq2wek"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "2027(丁未年) 羊의 해 시간여행",
+      "singer": "광화문에서 을미사변까지, 132년",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/dRTv21W3j_0/maxresdefault.jpg",
+      "yt": "dRTv21W3j_0",
+      "dur": "1:10",
+      "release": "2026.12.27",
+      "published": "2026-12-27T09:30:26+00:00",
+      "note": "2026년 겨울 눈 내리는 광화문에서 시작해, 양의 해를 거슬러 1895년 을미사변으로.",
+      "src": "유튜브 공개 영상 — 2026.12.27",
+      "desc": "2026년 겨울 눈 내리는 광화문에서 시작해, 양의 해를 거슬러 1895년 을미사변으로. 그리고 다시, 2027년 정미년 새해로.",
+      "lyrics": "",
+      "source": "youtube"
+    },
+    {
+      "no": "",
+      "cat": "explain",
+      "series": "희귀만화 시대 해설",
+      "title": "도전자",
+      "singer": "박기정 · 1964",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/wXLAHlIHDXw/maxresdefault.jpg",
+      "yt": "wXLAHlIHDXw",
+      "dur": "5:05",
+      "release": "2026.12.27",
+      "published": "2026-12-27T09:00:29+00:00",
+      "note": "훈이의 주먹, 만화방을 울리던 그 시절",
+      "src": "유튜브 공개 영상 — 2026.12.27",
+      "desc": "이 시대 분위기가 좋았다면 → 새벽 4시 만화 대여점 1화 https://youtu.be/29W4eXj1czI",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "song",
