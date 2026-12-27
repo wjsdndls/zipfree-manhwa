@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-26T09:39:17.144Z",
+  "updated": "2026-12-27T09:00:20.702Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -11,6 +11,46 @@
     "adultOne": "PLBoMqYvq2wek"
   },
   "eps": [
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "외상 만화 한 권",
+      "singer": "성인 만화방 단편 (재개발 골목 마지막 만화방)",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/PZOIZ4G8Kx4/maxresdefault.jpg",
+      "yt": "PZOIZ4G8Kx4",
+      "dur": "5:38",
+      "release": "2026.12.27",
+      "published": "2026-12-27T09:00:05+00:00",
+      "note": "재개발이 확정된 골목, 마지막까지 남은 별빛만화방. 어느 날 낡은 가죽 가방을 든 신사가 찾아와 묻습니다. \"이 집 외상 장부, 아직 있습니까?",
+      "src": "유튜브 공개 영상 — 2026.12.27",
+      "desc": "재개발이 확정된 골목, 마지막까지 남은 별빛만화방. 어느 날 낡은 가죽 가방을 든 신사가 찾아와 묻습니다. \"이 집 외상 장부, 아직 있습니까?\" 비 오는 1976년 겨울, 외상으로 만화를 읽던 신문 배달 소년과 장부에 이름을 적게 해 준 만화방 주인의 사십 년 이야기입니다.",
+      "lyrics": "",
+      "source": "youtube"
+    },
+    {
+      "no": "",
+      "cat": "song",
+      "series": "7080 만화 주제가",
+      "title": "1966년 부산 대신동",
+      "singer": "그때 그 시절 그 골목",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/yp2DBdDQcvA/maxresdefault.jpg",
+      "yt": "yp2DBdDQcvA",
+      "dur": "3:12",
+      "release": "2026.12.27",
+      "published": "2026-12-27T06:15:01+00:00",
+      "note": "전차 한 대의 하루",
+      "src": "유튜브 공개 영상 — 2026.12.27",
+      "desc": "이 시대 분위기가 좋았다면 → 새벽 4시 만화 대여점 1화 https://youtu.be/29W4eXj1czI",
+      "lyrics": "",
+      "source": "youtube"
+    },
     {
       "no": "",
       "cat": "explain",
@@ -426,6 +466,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제3화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "곽 씨의 마지막 장",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/fnmmfY3WwOQ/maxresdefault.jpg",
+      "yt": "fnmmfY3WwOQ",
+      "dur": "3:02",
+      "release": "2026.12.27",
+      "published": "2026-12-27T06:00:33+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2026.12.27",
+      "desc": "연탄 배달 곽 씨는 눈물이 많은 사람입니다. 몇 달째 같은 만화 시리즈의 마지막 권을 기다리지만 출판사는 번번이 미루기만 하지요. 그런 곽 씨를 위해 오 할머니가 창고 서가 깊숙이 숨겨 둔 마지막 권을 꺼내 옵니다. 철이가 건넨 몽땅 뭉치 휴지 한 장이 곽 씨의 오늘을 따뜻하게 마무리합니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 3
+    },
     {
       "no": "제2화",
       "cat": "adult",
