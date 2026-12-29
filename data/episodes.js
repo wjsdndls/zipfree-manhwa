@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-28T09:01:19.070Z",
+  "updated": "2026-12-29T08:00:31.147Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -529,6 +529,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제5화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "분실된 3권",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/JMy2qBmDZ7A/maxresdefault.jpg",
+      "yt": "JMy2qBmDZ7A",
+      "dur": "3:08",
+      "release": "2026.12.29",
+      "published": "2026-12-29T06:00:02+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2026.12.29",
+      "desc": "눈 내린 새벽, 만화 대여점 책장에서 인기 전집 삼 권이 감쪽같이 사라집니다. 철이, 병식, 곽 씨, 윤 선생은 서로를 의심하며 골목과 학교, 지붕까지 뒤집니다. 하지만 책은 도둑맞은 게 아니라 눈에 젖어 난로 옆에서 말라가고 있었습니다. 따뜻한 오해와 웃음으로 끝나는 다섯 번째 이야기입니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 5
+    },
     {
       "no": "제11화",
       "cat": "adult",
