@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-29T08:00:31.147Z",
+  "updated": "2026-12-30T08:00:33.519Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -526,6 +526,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제6화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "눈 오는 새벽",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/MQq3EJ20-Q4/maxresdefault.jpg",
+      "yt": "MQq3EJ20-Q4",
+      "dur": null,
+      "release": "2026.12.30",
+      "published": "2026-12-30T06:00:19+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2026.12.30",
+      "desc": "눈이 무릎까지 쌓인 새벽, 골목 끝 만화 대여점에 다섯 사람이 모여듭니다. 연탄불 하나를 가운데 두고 돌아가며 만화책을 한 줄씩 읽는 밤. 효과음 담당 병식, 감정 과잉 곽 씨, 발음 만점 윤 선생, 그리고 끝내 마지막 줄을 읽는 철이까지. 웃다가 졸다가 맞이한 새벽의 온도가 담긴 여섯 번째 이야기입니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 6
+    },
     {
       "no": "제5화",
       "cat": "adult",
