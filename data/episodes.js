@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-31T08:00:23.805Z",
+  "updated": "2026-12-31T12:00:27.858Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -1179,6 +1179,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "BgZvue515YA",
+      "work": "삼 주 연체한 만화책이 여덟 손을 돌고 돌아왔다",
+      "hook": "",
+      "title": "삼 주 연체한 만화책이 여덟 손을 돌고 돌아왔다 #Shorts",
+      "published": "2026-12-31T11:00:18+00:00"
+    },
     {
       "id": "Iluy0Msp6FQ",
       "work": "필름통 번호가 뭉개지자 로맨스가 전쟁영화가 됐다",
