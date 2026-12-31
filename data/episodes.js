@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-30T08:00:33.519Z",
+  "updated": "2026-12-31T03:33:03.541Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -1154,6 +1154,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "Iluy0Msp6FQ",
+      "work": "필름통 번호가 뭉개지자 로맨스가 전쟁영화가 됐다",
+      "hook": "",
+      "title": "필름통 번호가 뭉개지자 로맨스가 전쟁영화가 됐다 #Shorts",
+      "published": "2026-12-31T03:00:34+00:00"
+    },
     {
       "id": "rO4QRHTB21s",
       "work": "무쇠주먹 꼬마장사",
