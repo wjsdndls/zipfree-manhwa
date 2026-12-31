@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2026-12-31T03:33:03.541Z",
+  "updated": "2026-12-31T08:00:23.805Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -526,6 +526,31 @@
     }
   ],
   "adultEps": [
+    {
+      "no": "제7화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "장부에 없는 이름",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/FPiQmO8NgnE/maxresdefault.jpg",
+      "yt": "FPiQmO8NgnE",
+      "dur": "3:08",
+      "release": "2026.12.31",
+      "published": "2026-12-31T06:00:10+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2026.12.31",
+      "desc": "매일 새벽, 반납함에는 이름 없는 만화책 한 권이 놓입니다. 장부를 뒤적이던 오 할머니는 그 손님이 누구인지 몰라 고개를 갸웃합니다. 범인은 다름 아닌 신문배달 청년 병식, 만화를 좋아한다는 말이 창피해서 숨기고 있었어요. 할머니는 모르는 척, 조용히 장부 첫 장에 그의 이름을 적어 줍니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 7
+    },
     {
       "no": "제6화",
       "cat": "adult",
