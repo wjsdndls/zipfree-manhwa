@@ -1,7 +1,7 @@
 {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2027-01-01T08:00:17.481Z",
+  "updated": "2027-01-01T12:00:41.853Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -1201,6 +1201,13 @@
     }
   ],
   "shorts": [
+    {
+      "id": "D9RYtWsNPEE",
+      "work": "지붕 위 고양이를 구하려던 신문 배달 청년",
+      "hook": "",
+      "title": "지붕 위 고양이를 구하려던 신문 배달 청년 #Shorts",
+      "published": "2027-01-01T11:00:29+00:00"
+    },
     {
       "id": "B_Dq3SxPQh8",
       "work": "서른 해 동안 잘라 낸 필름 속, 사 초짜리 웃음",
