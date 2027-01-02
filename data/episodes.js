@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2027-01-02T08:00:46.049Z",
+  "updated": "2027-01-02T12:00:32.328Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -1229,6 +1229,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "xz_46dTWzx4",
+      "work": "몇 달 기다린 마지막 권, 할머니가 숨겨 둔 책",
+      "hook": "",
+      "title": "몇 달 기다린 마지막 권, 할머니가 숨겨 둔 책 #Shorts",
+      "published": "2027-01-02T11:00:29+00:00"
+    },
     {
       "id": "bDY5hsdo3Uo",
       "work": "사흘 밤 그린 여배우 얼굴이 미자 누님이 됐다",
