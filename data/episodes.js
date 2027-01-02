@@ -4,7 +4,7 @@
 window.MH_DATA = {
   "channelId": "UCzeNqnL3yfcC_aLL22JwQkw",
   "channelHandle": "@zipfree-manhwa",
-  "updated": "2027-01-01T12:00:41.853Z",
+  "updated": "2027-01-02T08:00:46.049Z",
   "generatedBy": "scripts/sync-youtube.mjs",
   "playlists": {
     "song": "PLfmESz-vyNE4",
@@ -529,6 +529,31 @@ window.MH_DATA = {
     }
   ],
   "adultEps": [
+    {
+      "no": "제9화",
+      "cat": "adult",
+      "series": "새벽 4시 만화 대여점",
+      "title": "할머니의 연체",
+      "singer": "만 19세 이상",
+      "status": "live",
+      "st": "공개 중",
+      "img": null,
+      "thumb": "https://i.ytimg.com/vi/XxgPQKwE_sg/maxresdefault.jpg",
+      "yt": "XxgPQKwE_sg",
+      "dur": "3:02",
+      "release": "2027.01.02",
+      "published": "2027-01-02T06:00:09+00:00",
+      "note": "만화 컷 · 대사 보이스 · 효과음",
+      "src": "성인 만화방(시리즈) · 새벽 4시 만화 대여점 — 2027.01.02",
+      "desc": "낡은 만화책 사이에서 사십 년 묵은 쪽지가 툭 떨어집니다. 반납일은 오늘. 연체료 대신 이야기를 받아 적던 장부가, 오늘만은 철이의 손에 넘어갑니다. 골목 첫 손님이었던 젊은 날의 기억이 연탄불처럼 따뜻하게 피어오르고, 사십 년 만의 반납이 조용히 끝납니다.",
+      "lyrics": "만화 컷 · 대사 보이스 · 효과음",
+      "source": "youtube",
+      "adult": true,
+      "adultType": "series",
+      "mark": "새벽 ",
+      "markSub": "연재",
+      "epNum": 9
+    },
     {
       "no": "제8화",
       "cat": "adult",
@@ -1204,6 +1229,13 @@ window.MH_DATA = {
     }
   ],
   "shorts": [
+    {
+      "id": "bDY5hsdo3Uo",
+      "work": "사흘 밤 그린 여배우 얼굴이 미자 누님이 됐다",
+      "hook": "",
+      "title": "사흘 밤 그린 여배우 얼굴이 미자 누님이 됐다 #Shorts",
+      "published": "2027-01-02T03:00:30+00:00"
+    },
     {
       "id": "D9RYtWsNPEE",
       "work": "지붕 위 고양이를 구하려던 신문 배달 청년",
